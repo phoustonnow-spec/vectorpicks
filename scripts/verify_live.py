@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Check the live site after a merge. A local build is not a publish.
 
-Exit 0 only when https://www.vectorpicks.com serves the Week 12 card
-(GB @ LAR graded WIN, 15 pending, KC +2.5 highlighted, no Best Bets), the Week 12 AI board,
-the graded Week 11 Thursday card (6-7, including Monday night), and the
-tracked-weeks record with that one Lean win counted.
-Exit 1 when production is still the rankings-only page or is missing a marker.
+Exit 0 only when https://www.vectorpicks.com serves the Week 12 Saturday update
+(early games 3-2, 11 pending, SEA +3 Best Bet highlight, Wednesday card unchanged),
+the Week 12 AI board still ungraded, the graded Week 11 Thursday card (6-7),
+and the tracked-weeks record at 13-10 / 18-25 / 13-15-1 / 45-51-1.
+Exit 1 when production is still an older card or is missing a marker.
 
   python3 scripts/verify_live.py
 """
@@ -29,25 +29,30 @@ LIVE_MARKERS = (
 )
 HOME_MARKERS = (
     "Week 12",
-    "Thursday, Nov 26, 2026 PT",
+    "Saturday, Nov 28, 2026 PT",
     'id="highlight"',
-    "Thanksgiving night",
-    "KC @ BUF",
-    "KC +2.5",
-    "Thursday Nov 26, 5:20 PM PT",
-    "Westgate KC +2.5 (BUF \u22122.5)",
-    "Our Spread BUF \u22122.2",
-    "Gap 0.3",
-    "Card, near coin flip.",
+    "Saturday Best Bet",
+    "SEA @ SF",
+    "SEA +3",
+    "Sun Nov 29, 1:25 PM PT",
+    "Westgate SEA +3 (SF \u22123)",
+    "Our Spread SEA \u22123.8",
+    "Gap 6.8",
+    "Saturday update (Nov 28, 2026)",
+    'id="week-12-saturday"',
     "GB @ LAR: LAR \u22122.5 WIN",
     "GB 13, LAR 26",
+    "CHI 39, DET 35",
+    "PHI 39, DAL 38",
+    "KC 10, BUF 13",
+    "DEN 5, PIT 27",
     "CHI \u22122.5 at DET (10:00 AM PT, Card, coin flip)",
     "No Best Bets",
     "No Best Bets this week so far. Updates Saturday.",
     "Leans: LAR \u22122.5, ATL +7, IND +7.",
     "Model side only, not a recommendation: PHI +8.5 at DAL, MIA +3.5 vs NYJ.",
-    "1 of 16 graded. 15 games pending.",
-    "Week 12 so far 1-0 (Leans 1-0; Best Bets 0-0; Card 0-0).",
+    "5 of 16 graded. 11 games pending.",
+    "Week 12 so far 3-2 (Leans 1-0; Best Bets 0-0; Card 2-2).",
     "not a fresh fully reconciled rerun",
     "Tiers are confidence labels, not proven probabilities.",
     "Wednesday picks, Saturday update.",
@@ -70,24 +75,28 @@ HOME_MARKERS = (
     "<b>ARI</b></td><td>\u22129.8</td>",
     "13-10-0",
     "18-25-0",
-    "11-13-1",
-    "43-49-1",
+    "13-15-1",
+    "45-51-1",
     "+3u",
     "-7u",
     "-2u",
     "-6u",
     "0 pending",
     "2 pending",
-    "13 pending",
-    "15 pending",
+    "9 pending",
+    "11 pending",
     "Tracked weeks",
+    "0NC66TPywiY",
+    'data-yt="0NC66TPywiY"',
+    "Week 12 Saturday Update: Purdy Out, SEA +3 Now a Best Bet | Vector Picks #Shorts",
     "VMwVPQtbbeo",
-    'data-yt="VMwVPQtbbeo"',
     "Week 12 NFL AI Picks: LAR -2.5 Tonight (GB @ LAR) | Week 11 Recap",
     "Entertainment only, not betting advice",
     "Entertainment and opinion only. Not betting advice.",
 )
 SHORTS_MARKERS = (
+    "0NC66TPywiY",
+    "Week 12 Saturday Update: Purdy Out, SEA +3 Now a Best Bet | Vector Picks #Shorts",
     "VMwVPQtbbeo",
     "Week 12 NFL AI Picks: LAR -2.5 Tonight (GB @ LAR) | Week 11 Recap",
     "aXnadwU-Z7U",
@@ -142,13 +151,20 @@ SHORTS_MARKERS = (
 CARD_MARKERS = (
     "Wed 2026-11-25 ~7:15 AM PT",
     "https://www.youtube.com/shorts/VMwVPQtbbeo",
+    "https://www.youtube.com/shorts/0NC66TPywiY",
+    "Saturday update (Nov 28, 2026)",
     'id="highlight"',
+    "Saturday Best Bet",
+    "SEA +3",
     "Thanksgiving night",
-    "Thursday Nov 26, 5:20 PM PT",
     "KC +2.5",
     "GB @ LAR",
     "LAR \u22122.5",
     "GB 13, LAR 26",
+    "CHI 39, DET 35",
+    "PHI 39, DAL 38",
+    "KC 10, BUF 13",
+    "DEN 5, PIT 27",
     "Our Spread LAR \u22125.6",
     "No Best Bets",
     "ATL +7",
@@ -212,6 +228,8 @@ RECORD_MARKERS = (
     "11-13-1",
     "42-49-1",
     "43-49-1",
+    "13-15-1",
+    "45-51-1",
     "+3u",
     "-2u",
     "-6u",
@@ -222,7 +240,16 @@ RECORD_MARKERS = (
     "Saturday tier changes are not folded in.",
     "GB@LAR",
     "GB 13, LAR 26",
+    "CHI@DET",
+    "CHI 39, DET 35",
+    "PHI@DAL",
+    "PHI 39, DAL 38",
+    "KC@BUF",
+    "KC 10, BUF 13",
+    "DEN@PIT",
+    "DEN 5, PIT 27",
     "15 pending",
+    "11 pending",
 )
 W11_URL = "https://www.vectorpicks.com/ai-picks-2026-w11.html"
 W11_MARKERS = (
@@ -312,7 +339,7 @@ STALE = (
 
 
 def fetch(url):
-    bust = url + ("&" if "?" in url else "?") + "cb=20261126w12thu"
+    bust = url + ("&" if "?" in url else "?") + "cb=20261128w12sat"
     request = urllib.request.Request(bust, headers={
         "Cache-Control": "no-cache",
         "Pragma": "no-cache",
@@ -335,18 +362,19 @@ def check(name, status, body, markers):
             if edge in body:
                 present.append(edge)
     if name == "homepage":
-        if '<ul class="picks big">' in body:
-            present.append("home published a Best Bet list")
+        week_card = body.split('class="panel week-card"', 1)[-1].split("</section>", 1)[0]
+        if '<ul class="picks big">' in week_card:
+            present.append("Wednesday home card published a Best Bet list")
         leans = body.split("Leans:", 1)[-1].split("</p>", 1)[0]
         if "LAR" not in leans or "ATL +7" not in leans or "IND +7" not in leans or "PHI" in leans or "MIA" in leans:
             present.append("home Leans are not LAR, ATL, and IND")
         if "13 games pending. Not graded." in body or "1 of 13 graded. 12 games pending." in body or "7-7-1" in body or "36-42-1" in body or "12-10-0" in body:
             present.append("home still shows a pending or pre-grade Week 11 record")
-        if "16 games pending. Not graded." in body or "17-25-0" in body or "42-49-1" in body or "Lean, not a Best Bet." in body or "Wednesday Nov 25, 5:00 PM PT" in body:
-            present.append("home still shows Wednesday night GB @ LAR as the live pick")
+        if "16 games pending. Not graded." in body or "1 of 16 graded. 15 games pending." in body or "17-25-0" in body or "42-49-1" in body or "11-13-1" in body or "43-49-1" in body or "Wednesday Nov 25, 5:00 PM PT" in body or "Thursday Nov 26, 5:20 PM PT" in body:
+            present.append("home still shows the pre-Saturday Week 12 record")
         highlight = body.split('id="highlight"', 1)[-1].split("</div>", 1)[0]
-        if "KC @ BUF" not in highlight or "GB @ LAR" in highlight or "PHI" in highlight:
-            present.append("home highlight is not KC +2.5 at BUF")
+        if "SEA @ SF" not in highlight or "SEA +3" not in highlight or "GB @ LAR" in highlight or "PHI" in highlight or "MIA" in highlight:
+            present.append("home highlight is not SEA +3 at SF")
         if "TB +7 at DET (QB status pending)" in body or "Vector numbers are provisional: injury layer still being reconciled" in body:
             present.append("home Week 11 block still reads as pending or provisional")
         if "Week 12 card pending" in body or "No Week 12 picks, edges, or line comparisons" in body:
@@ -354,17 +382,19 @@ def check(name, status, body, markers):
     card_table = body.split("Full card: Market vs Our Spread", 1)[-1] if name == "card" else ""
     gb_row = card_table.split("GB @ LAR", 1)[-1].split("</tr>", 1)[0] if name == "card" else ""
     if name == "card" and (
-        card_table.count("PENDING") != 15
-        or card_table.count('res-win">WIN') != 1
-        or 'res-loss">LOSS' in card_table
+        card_table.count("PENDING") != 11
+        or card_table.count('res-win">WIN') != 3
+        or card_table.count('res-loss">LOSS') != 2
         or "Model side only, not a recommendation" not in card_table
         or "WIN" not in gb_row
         or "GB 13, LAR 26" not in gb_row
         or "PENDING" in gb_row
+        or "CHI 39, DET 35" not in card_table
+        or "DEN 5, PIT 27" not in card_table
     ):
-        present.append("Week 12 card is not GB @ LAR win plus 15 pending rows")
-    if name == "homepage" and ('data-yt="VMwVPQtbbeo"' not in body or 'data-yt="aXnadwU-Z7U"' in body or 'data-yt="Qd7DWqq_jy8"' in body):
-        present.append("home latest Short is not the Week 12 Short")
+        present.append("Week 12 card is not 3 wins, 2 losses, and 11 pending rows")
+    if name == "homepage" and ('data-yt="0NC66TPywiY"' not in body or 'data-yt="VMwVPQtbbeo"' in body or 'data-yt="aXnadwU-Z7U"' in body or 'data-yt="Qd7DWqq_jy8"' in body):
+        present.append("home latest Short is not the Saturday Short")
     if name == "live" and ("Week 12 has no card in the repo" in body or "Week 12 card pending" in body or "Our Spread is the Week 11" in body):
         present.append("live board is still the unpublished Week 12 notice")
     if name in ("card", "record"):
@@ -404,7 +434,8 @@ def check(name, status, body, markers):
     if name == "week10-card" and ("Week 11" in body or "IND +12.5" in body or "WAS +6.5" in body or "LqjTjbZOWb4" in body or "aXnadwU-Z7U" in body):
         present.append("week 11 card leaked into the week 10 archive")
     order_bad = name == "shorts" and (
-        body.find("VMwVPQtbbeo") > body.find("aXnadwU-Z7U")
+        body.find("0NC66TPywiY") > body.find("VMwVPQtbbeo")
+        or body.find("VMwVPQtbbeo") > body.find("aXnadwU-Z7U")
         or body.find("aXnadwU-Z7U") > body.find("Qd7DWqq_jy8")
         or body.find("Qd7DWqq_jy8") > body.find("LqjTjbZOWb4")
         or body.find("LqjTjbZOWb4") > body.find("8cZ7qpdWyvU")

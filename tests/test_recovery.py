@@ -69,28 +69,31 @@ def test_built_pages():
     assert "Week 11 final 6-7 (Best Bets 1-0, Leans 1-1, Card 4-6)." in home
     assert "CIN 20, WAS 22" in home
     assert "IND +12.5" in home and "IND 3, HOU 26" in home
-    assert 'id="highlight"' in home and "KC @ BUF" in home and "KC +2.5" in home
-    assert "Thanksgiving night" in home and "Thursday Nov 26, 5:20 PM PT" in home
+    assert 'id="highlight"' in home and "SEA @ SF" in home and "SEA +3" in home
+    assert "Saturday Best Bet" in home and "Sun Nov 29, 1:25 PM PT" in home
+    assert "Saturday update (Nov 28, 2026)" in home and 'id="week-12-saturday"' in home
     assert "GB @ LAR: LAR \u22122.5 WIN" in home and "GB 13, LAR 26" in home
+    assert "CHI 39, DET 35" in home and "PHI 39, DAL 38" in home and "KC 10, BUF 13" in home and "DEN 5, PIT 27" in home
     assert "CHI \u22122.5 at DET (10:00 AM PT, Card, coin flip)" in home
     assert "No Best Bets" in home and "Leans: LAR \u22122.5, ATL +7, IND +7." in home
     assert "Model side only, not a recommendation: PHI +8.5 at DAL, MIA +3.5 vs NYJ." in home
-    assert "1 of 16 graded. 15 games pending." in home
-    assert "Week 12 so far 1-0 (Leans 1-0; Best Bets 0-0; Card 0-0)." in home
-    assert "16 games pending. Not graded." not in home
+    assert "5 of 16 graded. 11 games pending." in home
+    assert "Week 12 so far 3-2 (Leans 1-0; Best Bets 0-0; Card 2-2)." in home
+    assert "16 games pending. Not graded." not in home and "1 of 16 graded. 15 games pending." not in home
     assert "TB +7 at DET (QB status pending)" not in home
     assert "Vector numbers are provisional: injury layer still being reconciled" not in home
     assert "1 of 13 graded. 12 games pending." not in home
     assert "Week 12 card pending" not in home and "No Week 12 picks, edges, or line comparisons" not in home
     assert "Wednesday picks, Saturday update." in home
     assert "Week 11 card pending" not in home and "No Week 11 picks, edges, or line comparisons" not in home
-    assert "13-10-0" in home and "18-25-0" in home and "11-13-1" in home and "43-49-1" in home
+    assert "13-10-0" in home and "18-25-0" in home and "13-15-1" in home and "45-51-1" in home
+    assert "11-13-1" not in home and "43-49-1" not in home
     assert "17-25-0" not in home and "42-49-1" not in home
     assert "+3u" in home and "-2u" in home and "-7u" in home and "-6u" in home
     assert "-8u" not in home
     assert "7-7-1" not in home and "36-42-1" not in home and "12-10-0" not in home
-    assert "0 pending" in home and "2 pending" in home and "13 pending" in home and "15 pending" in home
-    assert "12 pending" not in home and "10 pending" not in home and "16 pending" not in home
+    assert "0 pending" in home and "2 pending" in home and "9 pending" in home and "11 pending" in home
+    assert "12 pending" not in home and "10 pending" not in home and "13 pending" not in home and "15 pending" not in home and "16 pending" not in home
     assert "Official Westgate standings thru Week 11" in home and "LAMBDA LAMBDA LAMBDA-1 39-15-1" in home
     assert "Official Westgate Week 10 standings" in home and "THREAD CLOD FOOL-1 33-17-0" in home
     assert 'id="rankings"' in home and "<b>BUF</b>" in home and "5.2" in home
@@ -102,12 +105,15 @@ def test_built_pages():
     assert "Vector power rankings entering Week 10" not in home
     assert "Vector power rankings entering Week 11" not in home
     shorts = open(os.path.join(root, "shorts.html"), encoding="utf-8").read()
-    assert "VMwVPQtbbeo" in home and 'data-yt="VMwVPQtbbeo"' in home
+    assert "0NC66TPywiY" in home and 'data-yt="0NC66TPywiY"' in home
+    assert "VMwVPQtbbeo" in home and 'data-yt="VMwVPQtbbeo"' not in home
     assert 'data-yt="aXnadwU-Z7U"' not in home and 'data-yt="Qd7DWqq_jy8"' not in home
+    assert "Week 12 Saturday Update: Purdy Out, SEA +3 Now a Best Bet | Vector Picks #Shorts" in home
     assert "Week 12 NFL AI Picks: LAR -2.5 Tonight (GB @ LAR) | Week 11 Recap" in home
     assert "Entertainment only, not betting advice" in home
     assert "MATTLEGEND27-1 34-16" in shorts and "RJ551155-3 33-17" in shorts and "TB +7 (4 of 5)" in shorts
     assert "Contest-leader rows are not Vector picks" in shorts
+    assert "0NC66TPywiY" in shorts and shorts.find("0NC66TPywiY") < shorts.find("VMwVPQtbbeo")
     assert "VMwVPQtbbeo" in shorts and shorts.find("VMwVPQtbbeo") < shorts.find("aXnadwU-Z7U")
     assert "aXnadwU-Z7U" in shorts and shorts.find("aXnadwU-Z7U") < shorts.find("Qd7DWqq_jy8")
     assert "Qd7DWqq_jy8" in shorts and shorts.find("Qd7DWqq_jy8") < shorts.find("LqjTjbZOWb4")
@@ -157,10 +163,12 @@ def test_built_pages():
     assert "Week 11 final 6-7" in card and "CIN 20, WAS 22" in card
     assert "Week 12 card pending" not in card and "No Week 12 picks, edges, or line comparisons" not in card
     card_table = card.split("Full card: Market vs Our Spread", 1)[-1]
-    assert card_table.count("PENDING") == 15
-    assert card_table.count('res-win">WIN') == 1
+    assert card_table.count("PENDING") == 11
+    assert card_table.count('res-win">WIN') == 3
+    assert card_table.count('res-loss">LOSS') == 2
     gb_row = card_table.split("GB @ LAR", 1)[-1].split("</tr>", 1)[0]
     assert "WIN" in gb_row and "GB 13, LAR 26" in gb_row and "PENDING" not in gb_row
+    assert "Saturday update (Nov 28, 2026)" in card and "0NC66TPywiY" in card
     assert "Model side only, not a recommendation" in card_table.split("PHI @ DAL", 1)[-1].split("</tr>", 1)[0]
     assert "Model side only, not a recommendation" in card_table.split("NYJ @ MIA", 1)[-1].split("</tr>", 1)[0]
     w11_card = open(os.path.join(root, "card-2026-w11.html"), encoding="utf-8").read()
@@ -178,7 +186,9 @@ def test_built_pages():
     hero = w11_card.split("<h1>", 1)[1].split('id="tnf"', 1)[0]
     assert "Qd7DWqq_jy8" in hero and "aXnadwU-Z7U" not in hero
     assert "Model side only, not a recommendation" in card
-    assert "https://www.youtube.com/shorts/VMwVPQtbbeo" in card.split('id="highlight"', 1)[0]
+    hero = card.split('id="highlight"', 1)[0]
+    assert "https://www.youtube.com/shorts/VMwVPQtbbeo" in hero
+    assert "https://www.youtube.com/shorts/0NC66TPywiY" in hero and 'data-yt="0NC66TPywiY"' in hero
     w11 = open(os.path.join(root, "ai-picks-2026-w11.html"), encoding="utf-8").read()
     assert "cXnzFQPN7mE" not in home + ai + card + shorts + archive + w11
     assert "<title>AI Picks Week 12 2026 |" in ai

@@ -1,5 +1,5 @@
 {
-  "_comment": "Public YouTube Shorts only. never_embed ids are refused by the build even if a URL is added later. Weeks 3, 4, and 8 are archive. Week 9 shorts stay listed. The Week 12 Short is the latest. The Week 11 leaders, Saturday, and Thursday Shorts stay listed. The Week 10 leaders, Saturday, and Thursday Shorts stay listed. Dates order the home page. 2026-11-25 is the Week 12 Short. 2026-11-22 is the Week 11 leaders Short. 2026-11-21 is the Week 11 Saturday Short. 2026-11-19 is the Week 11 Thursday Short. leader_results is the unofficial Week 9 contest grade shown on the Shorts page. It is not a Vector record.",
+  "_comment": "Public YouTube Shorts only. never_embed ids are refused by the build even if a URL is added later. Weeks 3, 4, and 8 are archive. Week 9 shorts stay listed. The Week 12 Saturday Short is the latest. The Week 12 Wednesday Short stays listed. The Week 11 leaders, Saturday, and Thursday Shorts stay listed. The Week 10 leaders, Saturday, and Thursday Shorts stay listed. Dates order the home page. 2026-11-28 is the Week 12 Saturday Short. 2026-11-25 is the Week 12 Wednesday Short. 2026-11-22 is the Week 11 leaders Short. 2026-11-21 is the Week 11 Saturday Short. 2026-11-19 is the Week 11 Thursday Short. leader_results is the unofficial Week 9 contest grade shown on the Shorts page. It is not a Vector record.",
   "never_embed": ["cXnzFQPN7mE"],
   "placeholder_slots": 0,
   "leader_results": {
@@ -151,6 +151,14 @@
     ]
   },
   "shorts": [
+    {
+      "title": "Week 12 Saturday Update: Purdy Out, SEA +3 Now a Best Bet | Vector Picks #Shorts",
+      "date": "2026-11-28",
+      "week": 12,
+      "role": "current",
+      "youtube_url": "https://www.youtube.com/shorts/0NC66TPywiY",
+      "note": "Posted Sat Nov 28, 2026. Saturday update. Best Bet: SEA +3 at SF. Leans: ATL +7 at MIN, IND +7 vs NYG, NE +1.5 at LAC. Side changes: NYJ -3.5 replaces the Wednesday model side, CLE -4.5 replaces LV +4.5, CAR +3 replaces TB -3. The Wednesday card is unchanged. Early results through Friday: GB @ LAR WIN, CHI @ DET WIN, PHI @ DAL WIN (model side only, not a recommendation), KC @ BUF LOSS, DEN @ PIT LOSS. Vector numbers are provisional: Tuesday model build plus Wednesday and Saturday injury-status adjustments, not a fresh full rerun. Entertainment only. Not betting advice. AI-generated voice and opinions."
+    },
     {
       "title": "Week 12 NFL AI Picks: LAR -2.5 Tonight (GB @ LAR) | Week 11 Recap",
       "date": "2026-11-25",
