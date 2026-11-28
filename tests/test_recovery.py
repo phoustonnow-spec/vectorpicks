@@ -75,7 +75,10 @@ def test_built_pages():
     assert "GB @ LAR: LAR \u22122.5 WIN" in home and "GB 13, LAR 26" in home
     assert "CHI 39, DET 35" in home and "PHI 39, DAL 38" in home and "KC 10, BUF 13" in home and "DEN 5, PIT 27" in home
     assert "CHI \u22122.5 at DET (10:00 AM PT, Card, coin flip)" in home
-    assert "No Best Bets" in home and "Leans: LAR \u22122.5, ATL +7, IND +7." in home
+    assert "Wednesday card: no Best Bets" in home and "The Wednesday card had no Best Bets. Saturday update: SEA +3 at SF is the Best Bet (see Saturday update below)." in home
+    assert "No Best Bets this week so far. Updates Saturday." not in home
+    assert "Saturday update posted Nov 28." in home
+    assert "Leans: LAR \u22122.5, ATL +7, IND +7." in home
     assert "Model side only, not a recommendation: PHI +8.5 at DAL, MIA +3.5 vs NYJ." in home
     assert "5 of 16 graded. 11 games pending." in home
     assert "Week 12 so far 3-2 (Leans 1-0; Best Bets 0-0; Card 2-2)." in home
@@ -159,7 +162,8 @@ def test_built_pages():
     assert "Week 10 Saturday update (Nov 14, 2026)" in w10_card
     assert "WAS 24, NYG 21" in w10_card and "WAS +0.3" in w10_card
     assert "Week 11" not in w10_card and "IND +12.5" not in w10_card and "WAS +6.5" not in w10_card and "LqjTjbZOWb4" not in w10_card and "aXnadwU-Z7U" not in w10_card
-    assert "GB @ LAR" in card and "No Best Bets" in card and "LAR \u22122.5" in card
+    assert "GB @ LAR" in card and "Wednesday card: no Best Bets" in card and "LAR \u22122.5" in card
+    assert "No Best Bets this week so far. Updates Saturday." not in card
     assert "Week 11 final 6-7" in card and "CIN 20, WAS 22" in card
     assert "Week 12 card pending" not in card and "No Week 12 picks, edges, or line comparisons" not in card
     card_table = card.split("Full card: Market vs Our Spread", 1)[-1]

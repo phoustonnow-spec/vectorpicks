@@ -47,8 +47,9 @@ HOME_MARKERS = (
     "KC 10, BUF 13",
     "DEN 5, PIT 27",
     "CHI \u22122.5 at DET (10:00 AM PT, Card, coin flip)",
-    "No Best Bets",
-    "No Best Bets this week so far. Updates Saturday.",
+    "Wednesday card: no Best Bets",
+    "The Wednesday card had no Best Bets. Saturday update: SEA +3 at SF is the Best Bet (see Saturday update below).",
+    "Saturday update posted Nov 28.",
     "Leans: LAR \u22122.5, ATL +7, IND +7.",
     "Model side only, not a recommendation: PHI +8.5 at DAL, MIA +3.5 vs NYJ.",
     "5 of 16 graded. 11 games pending.",
@@ -165,8 +166,8 @@ CARD_MARKERS = (
     "PHI 39, DAL 38",
     "KC 10, BUF 13",
     "DEN 5, PIT 27",
-    "Our Spread LAR \u22125.6",
-    "No Best Bets",
+    "LAR \u22125.6",
+    "Wednesday card: no Best Bets",
     "ATL +7",
     "IND +7",
     "PHI +8.5",
@@ -248,7 +249,7 @@ RECORD_MARKERS = (
     "KC 10, BUF 13",
     "DEN@PIT",
     "DEN 5, PIT 27",
-    "15 pending",
+    "15 games pending",
     "11 pending",
 )
 W11_URL = "https://www.vectorpicks.com/ai-picks-2026-w11.html"
@@ -407,6 +408,8 @@ def check(name, status, body, markers):
         ):
             if edge in body:
                 present.append(edge)
+    if name in ("homepage", "card") and "No Best Bets this week so far. Updates Saturday." in body:
+        present.append("stale No Best Bets wording")
     if name in ("homepage", "card"):
         for edge in ("Leans 19-23", "Card tier 9-7-1", "Full card 39-39-1"):
             if edge in body:
