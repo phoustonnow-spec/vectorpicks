@@ -1,0 +1,50 @@
+{
+  "captured": "2026-11-28",
+  "timezone": "source times are ESPN competition timestamps; card dates stay the US game date",
+  "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?week=12&seasontype=2&dates=2026",
+  "note": "Fetched Sat Nov 28, 2026, 9:22 AM PT. CHI @ DET, PHI @ DAL, KC @ BUF, and DEN @ PIT are final. GB @ LAR was already final on the Nov 26 snapshot. The other Week 12 games are still pregame and are not given scores here.",
+  "weeks": {
+    "12": [
+      {
+        "game": "CHI@DET",
+        "away_abbr": "CHI",
+        "home_abbr": "DET",
+        "away_score": 39,
+        "home_score": 35,
+        "state": "post",
+        "detail": "Final",
+        "final": "CHI 39, DET 35"
+      },
+      {
+        "game": "PHI@DAL",
+        "away_abbr": "PHI",
+        "home_abbr": "DAL",
+        "away_score": 39,
+        "home_score": 38,
+        "state": "post",
+        "detail": "Final",
+        "final": "PHI 39, DAL 38"
+      },
+      {
+        "game": "KC@BUF",
+        "away_abbr": "KC",
+        "home_abbr": "BUF",
+        "away_score": 10,
+        "home_score": 13,
+        "state": "post",
+        "detail": "Final",
+        "final": "KC 10, BUF 13"
+      },
+      {
+        "game": "DEN@PIT",
+        "away_abbr": "DEN",
+        "home_abbr": "PIT",
+        "away_score": 5,
+        "home_score": 27,
+        "state": "post",
+        "detail": "Final",
+        "final": "DEN 5, PIT 27"
+      }
+    ]
+  }
+}
