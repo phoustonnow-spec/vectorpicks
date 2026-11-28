@@ -59,7 +59,8 @@
   },
   "summary": {
     "best_bets": [],
-    "best_bets_note": "No Best Bets this week so far. Updates Saturday.",
+    "best_bets_heading": "Wednesday card: no Best Bets",
+    "best_bets_note": "The Wednesday card had no Best Bets. Saturday update: SEA +3 at SF is the Best Bet (see Saturday update below).",
     "leans": [
       "LAR -2.5",
       "ATL +7",
@@ -83,7 +84,7 @@
       "MIA +3.5 vs NYJ"
     ],
     "flags": [
-      "No Best Bets this week so far. Updates Saturday.",
+      "Saturday update posted Nov 28.",
       "LAC QB Justin Herbert is in concussion protocol (status pending); re-check before Sunday.",
       "Seattle QB Sam Darnold's status is pending.",
       "Tiers are confidence labels, not proven probabilities"

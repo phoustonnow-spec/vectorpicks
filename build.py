@@ -506,12 +506,16 @@ def highlight_html(w, row=None):
     )
 
 def best_bets_home(s, items_html):
-    """Empty Best Bets render as the words No Best Bets, plus the week's note."""
+    """Empty Best Bets render as a heading plus the week's note.
+
+    best_bets_heading overrides the default label. Earlier weeks leave it unset.
+    """
     note = (s.get("best_bets_note") or "").strip()
     note_html = f'<p class="note">{e(note)}</p>\n' if note else ""
     bets = s.get("best_bets") or []
     if not bets:
-        return f'<p class="kicker">No Best Bets</p>\n{note_html}'
+        heading = (s.get("best_bets_heading") or "No Best Bets").strip() or "No Best Bets"
+        return f'<p class="kicker">{e(heading)}</p>\n{note_html}'
     noun = "Best Bet" if len(bets) == 1 else "Best Bets"
     return f'<p class="kicker">{len(bets)} {noun}</p><ul class="picks big">{items_html}</ul>\n{note_html}'
 
@@ -920,7 +924,8 @@ def build_card(w, tidx, fname, preface=""):
         bets_panel = f'<div class="panel"><h2>{tier_badge("Best Bet")} Best Bets</h2><ul class="picks big">{li(s["best_bets"])}</ul></div>'
     else:
         bets_note = (s.get("best_bets_note") or "No Best Bets").strip()
-        bets_panel = f'<div class="panel"><h2>No Best Bets</h2><p class="note">{e(bets_note)}</p></div>'
+        bets_heading = (s.get("best_bets_heading") or "No Best Bets").strip() or "No Best Bets"
+        bets_panel = f'<div class="panel"><h2>{e(bets_heading)}</h2><p class="note">{e(bets_note)}</p></div>'
     update = f'<p class="note">{e(w["update_note"])}</p>' if w.get("update_note") else ""
     short_html = card_short_html(w)
     p5_html = pick5_note(w)
@@ -3778,6 +3783,12 @@ def validate_sources(weeks, rows, shorts):
                 raise SystemExit("week 12 card published a Best Bet")
             if card["summary"].get("leans") != ["LAR -2.5", "ATL +7", "IND +7"]:
                 raise SystemExit("week 12 leans are not LAR -2.5, ATL +7, IND +7")
+            if card["summary"].get("best_bets_heading") != "Wednesday card: no Best Bets":
+                raise SystemExit("week 12 Best Bets heading is not the Wednesday card label")
+            if card["summary"].get("best_bets_note") != "The Wednesday card had no Best Bets. Saturday update: SEA +3 at SF is the Best Bet (see Saturday update below).":
+                raise SystemExit("week 12 Best Bets note still reads as if Saturday has not posted")
+            if (card["summary"].get("flags") or [None])[0] != "Saturday update posted Nov 28.":
+                raise SystemExit("week 12 flags still say Updates Saturday")
             model_games = [g["game"] for g in card["games"] if g.get("model_only")]
             if model_games != ["PHI@DAL", "NYJ@MIA"]:
                 raise SystemExit(f"week 12 model-only games are {model_games}")
@@ -4376,8 +4387,9 @@ def validate_week12():
         "KC 10, BUF 13",
         "DEN 5, PIT 27",
         "CHI \u22122.5 at DET (10:00 AM PT, Card, coin flip)",
-        "No Best Bets",
-        "No Best Bets this week so far. Updates Saturday.",
+        "Wednesday card: no Best Bets",
+        "The Wednesday card had no Best Bets. Saturday update: SEA +3 at SF is the Best Bet (see Saturday update below).",
+        "Saturday update posted Nov 28.",
         "Leans: LAR \u22122.5, ATL +7, IND +7.",
         "Model side only, not a recommendation: PHI +8.5 at DAL, MIA +3.5 vs NYJ.",
         "5 of 16 graded. 11 games pending.",
@@ -4622,8 +4634,9 @@ def validate_week12():
         "PHI 39, DAL 38",
         "KC 10, BUF 13",
         "DEN 5, PIT 27",
-        "No Best Bets",
-        "No Best Bets this week so far. Updates Saturday.",
+        "Wednesday card: no Best Bets",
+        "The Wednesday card had no Best Bets. Saturday update: SEA +3 at SF is the Best Bet (see Saturday update below).",
+        "Saturday update posted Nov 28.",
         "LAR \u22122.5",
         "ATL +7",
         "IND +7",
@@ -4649,8 +4662,10 @@ def validate_week12():
     card_leans = card.split('tier-lean">Lean</span> Leans</h2><ul class="picks">', 1)[1].split("</ul>", 1)[0]
     if card_leans.count("<li>") != 3 or "PHI" in card_leans or "MIA" in card_leans or "LAR" not in card_leans:
         raise SystemExit("card Leans are not LAR, ATL, and IND")
-    if "<h2>No Best Bets</h2>" not in card:
-        raise SystemExit("card does not say No Best Bets")
+    if "<h2>Wednesday card: no Best Bets</h2>" not in card:
+        raise SystemExit("card does not label the empty Wednesday Best Bets")
+    if "No Best Bets this week so far. Updates Saturday." in card or "No Best Bets this week so far. Updates Saturday." in home:
+        raise SystemExit("stale No Best Bets wording is still on the home page or card")
     table = card.split("Full card: Market vs Our Spread", 1)[-1].split("</section>", 1)[0]
     if table.count("PENDING") != 11 or table.count('res-win">WIN') != 3 or table.count('res-loss">LOSS') != 2:
         raise SystemExit("Week 12 card table is not 3 wins, 2 losses, and 11 pending rows")
