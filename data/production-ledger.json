@@ -514,6 +514,33 @@
         "The Wednesday AI board stays its own board and is not graded here",
         "Earlier Shorts stay listed, including the Wednesday Short VMwVPQtbbeo"
       ]
+    },
+    {
+      "week": 12,
+      "season": 2026,
+      "published_at_pt": "2026-11-29",
+      "dedup_key": "2026-w12-leaders-short",
+      "source": "Public YouTube Short https://www.youtube.com/shorts/vrJB_xGHe2o on Vector Picks. Leader records and Week 12 picks are the supplied Westgate contest-line figures through Week 11. Fourth place is a 2-way tie at 36-19, so the top five is exactly five entries. No Sunday games were graded. The Saturday and Wednesday Shorts stay listed.",
+      "included": [
+        "Week 12 Westgate SuperContest Top 5 Leaders Short",
+        "Saturday YouTube Short kept",
+        "Wednesday YouTube Short kept"
+      ],
+      "public_video_ids": [
+        "vrJB_xGHe2o"
+      ],
+      "never_embed": [
+        "cXnzFQPN7mE"
+      ],
+      "gaps": [
+        "Contest-leader rows are not Vector picks and are not on the record",
+        "No Sunday games were graded from this Short",
+        "Week 12 to date stays 3-2 with 11 games pending",
+        "Shorts contest-leader block stays the Sunday Nov 8 unofficial snapshot",
+        "Saturday card is not folded into the graded rows",
+        "Vector numbers are provisional, not a fresh full rerun",
+        "Entertainment only, not betting advice"
+      ]
     }
   ]
 }

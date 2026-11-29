@@ -29,7 +29,7 @@ LIVE_MARKERS = (
 )
 HOME_MARKERS = (
     "Week 12",
-    "Saturday, Nov 28, 2026 PT",
+    "Sunday, Nov 29, 2026 PT",
     'id="highlight"',
     "Saturday Best Bet",
     "SEA @ SF",
@@ -87,8 +87,17 @@ HOME_MARKERS = (
     "9 pending",
     "11 pending",
     "Tracked weeks",
+    "vrJB_xGHe2o",
+    'data-yt="vrJB_xGHe2o"',
+    "Week 12 Westgate SuperContest Top 5 Leaders",
+    "Seahawks &amp; Patriots on 3 of 5",
+    "Also this week",
+    "TEAM SNOOZE-1 36-19",
+    "NEOPOLITAN-1 36-18-1",
+    "RIGGED NFL-1 37-17-1",
+    "SEA +3 and NE +1.5 (3 of 5 each)",
+    "Fourth place is a 2-way tie at 36-19",
     "0NC66TPywiY",
-    'data-yt="0NC66TPywiY"',
     "Week 12 Saturday Update: Purdy Out, SEA +3 Now a Best Bet | Vector Picks #Shorts",
     "VMwVPQtbbeo",
     "Week 12 NFL AI Picks: LAR -2.5 Tonight (GB @ LAR) | Week 11 Recap",
@@ -96,6 +105,14 @@ HOME_MARKERS = (
     "Entertainment and opinion only. Not betting advice.",
 )
 SHORTS_MARKERS = (
+    "vrJB_xGHe2o",
+    "Week 12 Westgate SuperContest Top 5 Leaders",
+    "Seahawks &amp; Patriots on 3 of 5",
+    "TEAM SNOOZE-1 36-19",
+    "NEOPOLITAN-1 36-18-1",
+    "RIGGED NFL-1 37-17-1",
+    "SEA +3 and NE +1.5 (3 of 5 each)",
+    "Fourth place is a 2-way tie at 36-19",
     "0NC66TPywiY",
     "Week 12 Saturday Update: Purdy Out, SEA +3 Now a Best Bet | Vector Picks #Shorts",
     "VMwVPQtbbeo",
@@ -153,6 +170,9 @@ CARD_MARKERS = (
     "Wed 2026-11-25 ~7:15 AM PT",
     "https://www.youtube.com/shorts/VMwVPQtbbeo",
     "https://www.youtube.com/shorts/0NC66TPywiY",
+    "https://www.youtube.com/shorts/vrJB_xGHe2o",
+    "TEAM SNOOZE-1 36-19",
+    "Contest-leader rows are not Vector picks",
     "Saturday update (Nov 28, 2026)",
     'id="highlight"',
     "Saturday Best Bet",
@@ -340,7 +360,7 @@ STALE = (
 
 
 def fetch(url):
-    bust = url + ("&" if "?" in url else "?") + "cb=20261128w12sat"
+    bust = url + ("&" if "?" in url else "?") + "cb=20261129w12sun"
     request = urllib.request.Request(bust, headers={
         "Cache-Control": "no-cache",
         "Pragma": "no-cache",
@@ -394,8 +414,12 @@ def check(name, status, body, markers):
         or "DEN 5, PIT 27" not in card_table
     ):
         present.append("Week 12 card is not 3 wins, 2 losses, and 11 pending rows")
-    if name == "homepage" and ('data-yt="0NC66TPywiY"' not in body or 'data-yt="VMwVPQtbbeo"' in body or 'data-yt="aXnadwU-Z7U"' in body or 'data-yt="Qd7DWqq_jy8"' in body):
-        present.append("home latest Short is not the Saturday Short")
+    if name == "homepage" and ('data-yt="vrJB_xGHe2o"' not in body or 'data-yt="0NC66TPywiY"' in body or 'data-yt="VMwVPQtbbeo"' in body or 'data-yt="aXnadwU-Z7U"' in body or 'data-yt="Qd7DWqq_jy8"' in body):
+        present.append("home latest Short is not the Week 12 leaders Short")
+    if name == "card":
+        hero = body.split('id="highlight"', 1)[0]
+        if 'data-yt="0NC66TPywiY"' not in hero or "vrJB_xGHe2o" in hero:
+            present.append("card Latest Short is not the Saturday Short")
     if name == "live" and ("Week 12 has no card in the repo" in body or "Week 12 card pending" in body or "Our Spread is the Week 11" in body):
         present.append("live board is still the unpublished Week 12 notice")
     if name in ("card", "record"):
@@ -437,7 +461,8 @@ def check(name, status, body, markers):
     if name == "week10-card" and ("Week 11" in body or "IND +12.5" in body or "WAS +6.5" in body or "LqjTjbZOWb4" in body or "aXnadwU-Z7U" in body):
         present.append("week 11 card leaked into the week 10 archive")
     order_bad = name == "shorts" and (
-        body.find("0NC66TPywiY") > body.find("VMwVPQtbbeo")
+        body.find("vrJB_xGHe2o") > body.find("0NC66TPywiY")
+        or body.find("0NC66TPywiY") > body.find("VMwVPQtbbeo")
         or body.find("VMwVPQtbbeo") > body.find("aXnadwU-Z7U")
         or body.find("aXnadwU-Z7U") > body.find("Qd7DWqq_jy8")
         or body.find("Qd7DWqq_jy8") > body.find("LqjTjbZOWb4")
@@ -456,7 +481,7 @@ def check(name, status, body, markers):
         if present:
             print("forbidden: " + ", ".join(present))
         if order_bad:
-            print("Week 11 leaders Short is not before the Saturday, Thursday, and Week 10 Shorts")
+            print("Week 12 leaders Short is not before the Saturday, Wednesday, and older Shorts")
         return False
     print(f"Live {name} contains the expected markers.")
     return True
