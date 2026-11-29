@@ -4420,8 +4420,17 @@ def validate_week12():
         "9 pending",
         "11 pending",
         "Tracked weeks",
+        "vrJB_xGHe2o",
+        'data-yt="vrJB_xGHe2o"',
+        "Week 12 Westgate SuperContest Top 5 Leaders",
+        "Seahawks &amp; Patriots on 3 of 5",
+        "Also this week",
+        "TEAM SNOOZE-1 36-19",
+        "NEOPOLITAN-1 36-18-1",
+        "RIGGED NFL-1 37-17-1",
+        "SEA +3 and NE +1.5 (3 of 5 each)",
+        "Fourth place is a 2-way tie at 36-19",
         "0NC66TPywiY",
-        'data-yt="0NC66TPywiY"',
         "Week 12 Saturday Update: Purdy Out, SEA +3 Now a Best Bet | Vector Picks #Shorts",
         "VMwVPQtbbeo",
         "Week 12 NFL AI Picks: LAR -2.5 Tonight (GB @ LAR) | Week 11 Recap",
@@ -4446,8 +4455,8 @@ def validate_week12():
     highlight = home.split('id="highlight"', 1)[1].split("</div>", 1)[0]
     if "SEA @ SF" not in highlight or "SEA +3" not in highlight or "Best Bet" not in highlight or "GB @ LAR" in highlight or "PHI" in highlight or "MIA" in highlight or "KC @ BUF" in highlight:
         raise SystemExit("home highlight is not SEA +3 at SF")
-    if 'data-yt="0NC66TPywiY"' not in home or 'data-yt="VMwVPQtbbeo"' in home or 'data-yt="aXnadwU-Z7U"' in home or 'data-yt="Qd7DWqq_jy8"' in home or 'data-yt="LqjTjbZOWb4"' in home:
-        raise SystemExit("home latest Short is not the Saturday Short")
+    if 'data-yt="vrJB_xGHe2o"' not in home or 'data-yt="0NC66TPywiY"' in home or 'data-yt="VMwVPQtbbeo"' in home or 'data-yt="aXnadwU-Z7U"' in home or 'data-yt="Qd7DWqq_jy8"' in home or 'data-yt="LqjTjbZOWb4"' in home:
+        raise SystemExit("home latest Short is not the Week 12 leaders Short")
     if "13 games pending. Not graded." in home or "1 of 13 graded. 12 games pending." in home or "7-7-1" in home or "36-42-1" in home or "10 pending" in home or "12-10-0" in home:
         raise SystemExit("home still shows a pending or pre-grade Week 11 record")
     week_card = home.split('class="panel week-card"', 1)[1].split("</section>", 1)[0]
@@ -4659,6 +4668,8 @@ def validate_week12():
     hero = card.split('id="highlight"', 1)[0]
     if "https://www.youtube.com/shorts/VMwVPQtbbeo" not in hero or "https://www.youtube.com/shorts/0NC66TPywiY" not in hero or 'data-yt="0NC66TPywiY"' not in hero:
         raise SystemExit("Week 12 card is missing the Saturday or Wednesday Short")
+    if "vrJB_xGHe2o" in hero:
+        raise SystemExit("Week 12 card Latest Short is not the Saturday Short")
     card_leans = card.split('tier-lean">Lean</span> Leans</h2><ul class="picks">', 1)[1].split("</ul>", 1)[0]
     if card_leans.count("<li>") != 3 or "PHI" in card_leans or "MIA" in card_leans or "LAR" not in card_leans:
         raise SystemExit("card Leans are not LAR, ATL, and IND")
@@ -4711,6 +4722,8 @@ def validate_week12():
     sat_block = card.split('id="week-12-saturday"', 1)[1].split("Full card: Market vs Our Spread", 1)[0]
     if "The Wednesday card is preserved unchanged." not in sat_block or "SEA +3 at SF" not in sat_block:
         raise SystemExit("Saturday section is missing the preserved-card line or the Best Bet")
+    if "vrJB_xGHe2o" not in sat_block or "TEAM SNOOZE-1 36-19" not in sat_block or "Contest-leader rows are not Vector picks" not in sat_block or "SEA +3 and NE +1.5 (3 of 5 each)" not in sat_block:
+        raise SystemExit("Week 12 card is missing the SuperContest leaders section")
     if sat_block.count('<tr class="') != 11:
         raise SystemExit("Saturday table is not 11 rows")
     for needle in (
@@ -4990,7 +5003,14 @@ def validate_week12():
     if "Week 11" in w10_ai and "ai-picks-2026-w11.html" not in w10_ai:
         raise SystemExit("Week 10 AI archive picked up the Week 11 board")
     for needle in (
-        "0NC66TPywiY", "VMwVPQtbbeo", "aXnadwU-Z7U", "Qd7DWqq_jy8", "LqjTjbZOWb4", "8cZ7qpdWyvU", "fvn8h67Mze0", "1cY3MSjjkzE", "4-NrBHuRlUE", "q2OazIWZ5vE",
+        "vrJB_xGHe2o", "0NC66TPywiY", "VMwVPQtbbeo", "aXnadwU-Z7U", "Qd7DWqq_jy8", "LqjTjbZOWb4", "8cZ7qpdWyvU", "fvn8h67Mze0", "1cY3MSjjkzE", "4-NrBHuRlUE", "q2OazIWZ5vE",
+        "Week 12 Westgate SuperContest Top 5 Leaders",
+        "Seahawks &amp; Patriots on 3 of 5",
+        "TEAM SNOOZE-1 36-19",
+        "NEOPOLITAN-1 36-18-1",
+        "RIGGED NFL-1 37-17-1",
+        "SEA +3 and NE +1.5 (3 of 5 each)",
+        "Fourth place is a 2-way tie at 36-19",
         "Week 12 Saturday Update: Purdy Out, SEA +3 Now a Best Bet | Vector Picks #Shorts",
         "Week 12 NFL AI Picks: LAR -2.5 Tonight (GB @ LAR) | Week 11 Recap",
         "Week 11 Westgate SuperContest Top 5 Leaders",
@@ -5009,7 +5029,8 @@ def validate_week12():
         if needle not in shorts:
             raise SystemExit(f"shorts page is missing {needle}")
     if (
-        shorts.find("0NC66TPywiY") > shorts.find("VMwVPQtbbeo")
+        shorts.find("vrJB_xGHe2o") > shorts.find("0NC66TPywiY")
+        or shorts.find("0NC66TPywiY") > shorts.find("VMwVPQtbbeo")
         or shorts.find("VMwVPQtbbeo") > shorts.find("aXnadwU-Z7U")
         or shorts.find("aXnadwU-Z7U") > shorts.find("Qd7DWqq_jy8")
         or shorts.find("Qd7DWqq_jy8") > shorts.find("LqjTjbZOWb4")
@@ -5018,7 +5039,7 @@ def validate_week12():
         or shorts.find("fvn8h67Mze0") > shorts.find("1cY3MSjjkzE")
         or shorts.find("1cY3MSjjkzE") > shorts.find("4-NrBHuRlUE")
     ):
-        raise SystemExit("Week 12 Saturday Short is not ahead of the Wednesday Short and the older archive")
+        raise SystemExit("Week 12 leaders Short is not ahead of the Saturday Short, the Wednesday Short, and the older archive")
     week = json.load(open(os.path.join(DATA, "weeks", "2026-w10.json")))
     thu_game = next(g for g in week["games"] if g["game"] == "WAS@NYG")
     if thu_game["pick"] != "WAS +2.5" or thu_game["our"] != "WAS +0.3" or thu_game["tier"] != "Lean" or thu_game["gap"] != 2.2:
@@ -5048,15 +5069,52 @@ def validate_week12():
         raise SystemExit("shorts.json Week 11 Thursday Short does not match the card")
     shorts_data = json.load(open(os.path.join(DATA, "shorts.json")))
     latest_short = (shorts_data.get("shorts") or [None])[0] or {}
-    if "0NC66TPywiY" not in (latest_short.get("youtube_url") or "") or latest_short.get("date") != "2026-11-28" or int(latest_short.get("week") or 0) != 12:
-        raise SystemExit("shorts.json latest Short is not the Week 12 Saturday Short")
-    if latest_short.get("title") != "Week 12 Saturday Update: Purdy Out, SEA +3 Now a Best Bet | Vector Picks #Shorts":
+    leaders_title_w12 = "Week 12 Westgate SuperContest Top 5 Leaders | Seahawks & Patriots on 3 of 5 #Shorts"
+    if "vrJB_xGHe2o" not in (latest_short.get("youtube_url") or "") or latest_short.get("date") != "2026-11-29" or int(latest_short.get("week") or 0) != 12:
+        raise SystemExit("shorts.json latest Short is not the Week 12 leaders Short")
+    if latest_short.get("title") != leaders_title_w12:
+        raise SystemExit("Week 12 leaders Short title does not match")
+    leaders_note = latest_short.get("note") or ""
+    for needle in (
+        "TEAM SNOOZE-1 36-19",
+        "MATTLEGEND27-1 36-19",
+        "NEOPOLITAN-1 36-18-1",
+        "RIGGED NFL-1 37-17-1",
+        "LAMBDA LAMBDA LAMBDA-1 39-15-1",
+        "SEA +3 and NE +1.5 (3 of 5 each)",
+        "NO +10 and GB +2.5 (2 of 5 each)",
+        "Fourth place is a 2-way tie at 36-19",
+        "LAR 26, GB 13",
+        "Contest-leader rows are not Vector picks",
+        "Entertainment only, not betting advice",
+    ):
+        if needle not in leaders_note:
+            raise SystemExit(f"Week 12 leaders Short note is missing {needle}")
+    for bad in ("draftkings", "fanduel", "betmgm", "pff", "walter", "dr. bob", "dr bob", "unexpected points", "kevin cole", "sharp", "splash", "bman"):
+        if bad in leaders_note.lower():
+            raise SystemExit(f"Week 12 leaders Short note names a source that stays off the site: {bad}")
+    saturday_w12_short = next(s for s in shorts_data["shorts"] if "0NC66TPywiY" in (s.get("youtube_url") or ""))
+    if saturday_w12_short.get("date") != "2026-11-28" or int(saturday_w12_short.get("week") or 0) != 12:
+        raise SystemExit("Week 12 Saturday Short was moved")
+    if saturday_w12_short.get("title") != "Week 12 Saturday Update: Purdy Out, SEA +3 Now a Best Bet | Vector Picks #Shorts":
         raise SystemExit("Week 12 Saturday Short title does not match")
+    if shorts_data["shorts"][1].get("youtube_url") != saturday_w12_short.get("youtube_url"):
+        raise SystemExit("Week 12 Saturday Short is not second")
+    if latest_short.get("date") <= saturday_w12_short.get("date"):
+        raise SystemExit("Week 12 leaders Short is not dated after the Saturday Short")
     wednesday_short = next(s for s in shorts_data["shorts"] if "VMwVPQtbbeo" in (s.get("youtube_url") or ""))
     if wednesday_short.get("date") != "2026-11-25" or wednesday_short.get("title") != "Week 12 NFL AI Picks: LAR -2.5 Tonight (GB @ LAR) | Week 11 Recap":
         raise SystemExit("Week 12 Wednesday Short was changed")
-    if shorts_data["shorts"][1].get("youtube_url") != wednesday_short.get("youtube_url"):
-        raise SystemExit("Week 12 Wednesday Short is not second")
+    if shorts_data["shorts"][2].get("youtube_url") != wednesday_short.get("youtube_url"):
+        raise SystemExit("Week 12 Wednesday Short is not third")
+    week12_card = json.load(open(os.path.join(DATA, "weeks", "2026-w12.json")))
+    saturday12 = week12_card.get("saturday_update") or {}
+    if saturday12.get("leaders_video_url") != latest_short.get("youtube_url") or saturday12.get("leaders_video_title") != leaders_title_w12:
+        raise SystemExit("Week 12 card is missing the leaders Short link")
+    if "TEAM SNOOZE-1 36-19" not in (saturday12.get("leaders_video_note") or "") or "Contest-leader rows are not Vector picks" not in (saturday12.get("leaders_video_note") or "") or "Entertainment only, not betting advice" not in (saturday12.get("leaders_video_note") or ""):
+        raise SystemExit("Week 12 leaders note is missing the supplied records")
+    if saturday12.get("folded_into_grades") or not saturday12.get("latest_on_card"):
+        raise SystemExit("Saturday update must stay separate and be the card's latest Short")
     leaders_short = next(s for s in shorts_data["shorts"] if "aXnadwU-Z7U" in (s.get("youtube_url") or ""))
     leaders_title = "Week 11 Westgate SuperContest Top 5 Leaders | Bucs +7 on 4 of 5 #Shorts"
     if leaders_short.get("date") != "2026-11-22" or int(leaders_short.get("week") or 0) != 11:
