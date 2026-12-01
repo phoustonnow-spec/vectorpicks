@@ -26,6 +26,8 @@ def test_calendar():
     assert build.nfl_week(date(2026, 11, 24)) == 12
     assert build.nfl_week(date(2026, 11, 25)) == 12
     assert build.nfl_week(date(2026, 11, 30)) == 12
+    assert build.nfl_week(date(2026, 12, 1)) == 13
+    assert build.nfl_week(date(2026, 12, 3)) == 13
     assert build.nfl_week(date(2026, 11, 4)) == 9  # gap day belongs to the next week
     assert build.nfl_week(date(2026, 11, 2)) == 8
     assert build.nfl_week(date(2026, 10, 8)) == 5
@@ -64,8 +66,8 @@ def test_built_pages():
     ai = open(os.path.join(root, "ai-picks.html"), encoding="utf-8").read()
     card = open(os.path.join(root, "card.html"), encoding="utf-8").read()
     archive_card = open(os.path.join(root, "card-2026-w09.html"), encoding="utf-8").read()
-    assert build.nfl_week(build.today_pt()) == 12
-    assert "Week 12" in home and build.stamp_pt(build.today_pt()) in home
+    assert build.nfl_week(build.today_pt()) == 13
+    assert "Week 13" in home and build.stamp_pt(build.today_pt()) in home
     assert "Week 11 final 6-7 (Best Bets 1-0, Leans 1-1, Card 4-6)." in home
     assert "CIN 20, WAS 22" in home
     assert "IND +12.5" in home and "IND 3, HOU 26" in home
@@ -74,14 +76,16 @@ def test_built_pages():
     assert "Saturday update (Nov 28, 2026)" in home and 'id="week-12-saturday"' in home
     assert "GB @ LAR: LAR \u22122.5 WIN" in home and "GB 13, LAR 26" in home
     assert "CHI 39, DET 35" in home and "PHI 39, DAL 38" in home and "KC 10, BUF 13" in home and "DEN 5, PIT 27" in home
-    assert "CHI \u22122.5 at DET (10:00 AM PT, Card, coin flip)" in home
+    assert "CHI @ DET: CHI \u22122.5 WIN" in home and "CAR @ TB: TB \u22123" in home
     assert "Wednesday card: no Best Bets" in home and "The Wednesday card had no Best Bets. Saturday update: SEA +3 at SF is the Best Bet (see Saturday update below)." in home
     assert "No Best Bets this week so far. Updates Saturday." not in home
-    assert "Saturday update posted Nov 28." in home
+    assert "Saturday update (Nov 28, 2026)" in home
+    assert "Saturday update posted Nov 28." in card
     assert "Leans: LAR \u22122.5, ATL +7, IND +7." in home
     assert "Model side only, not a recommendation: PHI +8.5 at DAL, MIA +3.5 vs NYJ." in home
-    assert "5 of 16 graded. 11 games pending." in home
-    assert "Week 12 so far 3-2 (Leans 1-0; Best Bets 0-0; Card 2-2)." in home
+    assert "Week 12 final 6-8-2 (Best Bets 0-0-0, Leans 2-1-0, Card 4-7-2)." in home
+    assert "5 of 16 graded. 11 games pending." not in home
+    assert "Week 12 so far" not in home and "Week 12 to date" not in home and "through Friday" not in home
     assert "16 games pending. Not graded." not in home and "1 of 16 graded. 15 games pending." not in home
     assert "TB +7 at DET (QB status pending)" not in home
     assert "Vector numbers are provisional: injury layer still being reconciled" not in home
@@ -89,20 +93,24 @@ def test_built_pages():
     assert "Week 12 card pending" not in home and "No Week 12 picks, edges, or line comparisons" not in home
     assert "Wednesday picks, Saturday update." in home
     assert "Week 11 card pending" not in home and "No Week 11 picks, edges, or line comparisons" not in home
-    assert "13-10-0" in home and "18-25-0" in home and "13-15-1" in home and "45-51-1" in home
+    assert "13-10-0" in home and "19-26-0" in home and "15-20-3" in home and "48-57-3" in home
+    assert "18-25-0" not in home and "13-15-1" not in home and "45-51-1" not in home
     assert "11-13-1" not in home and "43-49-1" not in home
     assert "17-25-0" not in home and "42-49-1" not in home
-    assert "+3u" in home and "-2u" in home and "-7u" in home and "-6u" in home
-    assert "-8u" not in home
+    assert "+3u" in home and "-5u" in home and "-7u" in home and "-9u" in home
+    assert "-8u" not in home and "-2u" not in home and "-6u" not in home
     assert "7-7-1" not in home and "36-42-1" not in home and "12-10-0" not in home
-    assert "0 pending" in home and "2 pending" in home and "9 pending" in home and "11 pending" in home
+    assert "0 pending" in home
+    assert "2 pending" not in home and "9 pending" not in home and "11 pending" not in home
     assert "12 pending" not in home and "10 pending" not in home and "13 pending" not in home and "15 pending" not in home and "16 pending" not in home
     assert "Official Westgate standings thru Week 11" in home and "LAMBDA LAMBDA LAMBDA-1 39-15-1" in home
     assert "Official Westgate Week 10 standings" in home and "THREAD CLOD FOOL-1 33-17-0" in home
     assert 'id="rankings"' in home and "<b>BUF</b>" in home and "5.2" in home
     assert "Injury adjustments are built player by player" in home
     assert "Injury adjustments are provisional this week" not in home
-    assert "Vector power rankings entering Week 12" in home
+    assert "Vector power rankings entering Week 13" in home
+    assert "<b>BUF</b></td><td>5.6</td>" in home and "<b>MIA</b></td><td>\u221210.6</td>" in home
+    assert "Vector power rankings entering Week 12" not in home
     assert "1 of 14 graded" not in home and "11-9-0" not in home
     assert "NYJ +8.5" not in home and "Week 10 early look" not in home
     assert "Vector power rankings entering Week 10" not in home
@@ -172,11 +180,13 @@ def test_built_pages():
     assert "GB @ LAR" in card and "Wednesday card: no Best Bets" in card and "LAR \u22122.5" in card
     assert "No Best Bets this week so far. Updates Saturday." not in card
     assert "Week 11 final 6-7" in card and "CIN 20, WAS 22" in card
+    assert "Week 13 card pending" in card and "No Week 13 picks, edges, or line comparisons" in card
     assert "Week 12 card pending" not in card and "No Week 12 picks, edges, or line comparisons" not in card
     card_table = card.split("Full card: Market vs Our Spread", 1)[-1]
-    assert card_table.count("PENDING") == 11
-    assert card_table.count('res-win">WIN') == 3
-    assert card_table.count('res-loss">LOSS') == 2
+    assert card_table.count("PENDING") == 0
+    assert card_table.count('res-win">WIN') == 6
+    assert card_table.count('res-loss">LOSS') == 8
+    assert card_table.count('res-push">PUSH') == 2
     gb_row = card_table.split("GB @ LAR", 1)[-1].split("</tr>", 1)[0]
     assert "WIN" in gb_row and "GB 13, LAR 26" in gb_row and "PENDING" not in gb_row
     assert "Saturday update (Nov 28, 2026)" in card and "0NC66TPywiY" in card
@@ -204,12 +214,12 @@ def test_built_pages():
     assert "vrJB_xGHe2o" in card and "TEAM SNOOZE-1 36-19" in card and "Contest-leader rows are not Vector picks" in card
     w11 = open(os.path.join(root, "ai-picks-2026-w11.html"), encoding="utf-8").read()
     assert "cXnzFQPN7mE" not in home + ai + card + shorts + archive + w11
-    assert "<title>AI Picks Week 12 2026 |" in ai
-    assert "All 16 games are pending." in ai and "Westgate line" in ai and "No Best Bets" in ai
-    assert "Week 12 AI picks pending" not in ai and "No sides were invented" not in ai
-    assert "Week 12 card pending" not in ai
-    assert "1:16 PM PT" not in ai and "All 13 games are pending." not in ai and "DraftKings line" not in ai
-    assert "GB @ LAR" in ai and "KC @ BUF" in ai
+    assert "<title>AI Picks Week 13 pending |" in ai
+    assert "No sides were invented." in ai and "Week 13 card pending" in ai
+    assert "All 16 games are pending." not in ai and "GB @ LAR" not in ai
+    w12_ai = open(os.path.join(root, "ai-picks-2026-w12.html"), encoding="utf-8").read()
+    assert "All 16 games are pending." in w12_ai and "Westgate line" in w12_ai and "No Best Bets" in w12_ai
+    assert "Final:" not in w12_ai
     assert "PROVISIONAL" in w11 and "DraftKings line" in w11 and "Not a Westgate card." in w11
     assert "IND +12.5" in w11 and "Final:" not in w11
     assert "PROVISIONAL" in w10 and "DraftKings line" in w10 and "Not a Westgate card." in w10

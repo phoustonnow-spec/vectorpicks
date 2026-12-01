@@ -541,6 +541,36 @@
         "Vector numbers are provisional, not a fresh full rerun",
         "Entertainment only, not betting advice"
       ]
+    },
+    {
+      "week": 13,
+      "season": 2026,
+      "published_at_pt": "2026-12-01",
+      "dedup_key": "2026-w13-tuesday-rankings",
+      "source": "Tuesday public package generated 2026-12-01 ~10:00 AM PT. Week 12 is 16 of 16 at the Wednesday Nov 25 contest lines, including Monday night CAR 38, TB 20. No Week 13 contest card was in the package.",
+      "included": [
+        "Week 12 Wednesday card graded at its original contest lines, 16 of 16",
+        "Week 12 full card 6-8-2, Best Bets 0-0-0, Leans 2-1-0, Card 4-7-2",
+        "Tracked weeks through Week 12: Best Bets 13-10-0, Leans 19-26-0, Card tier 15-20-3, full card 48-57-3",
+        "Week 13 power rankings, 1 through 32, with the provisional injury note",
+        "Week 13 status: the contest sheet was not posted as of Tue Dec 1, 2026 8:59 AM PT",
+        "Week 13 schedule and byes, with no sides"
+      ],
+      "public_video_ids": [],
+      "never_embed": [
+        "cXnzFQPN7mE"
+      ],
+      "gaps": [
+        "No Week 13 card, so no Week 13 picks, edges, or line comparisons were added",
+        "Injury adjustments are provisional until Week 13 practice reports; not a fresh full rerun",
+        "Saturday Week 12 tier and side changes stay a note and are not folded into the graded rows",
+        "PHI +8.5 and MIA +3.5 stay model side only, not a recommendation",
+        "The Wednesday AI board stays its own board and is not graded from this package",
+        "Week 4's 13 unpublished model sides stay off the record",
+        "Contest-leader shared sides are graded in the existing note and are not on the Vector record",
+        "The record is the audited tracker since Week 3, not a full-season total",
+        "Entertainment only, not betting advice"
+      ]
     }
   ]
 }

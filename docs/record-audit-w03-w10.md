@@ -76,3 +76,19 @@ Best Bet: WAS +6.5 win (CIN 20, WAS 22). Leans: NO +11.5 win (NO 13, CHI 21) and
 Adding Week 11 to the Weeks 3–10 total is Best Bets 13-10-0 (+3u), Leans 17-25-0 (−8u), Card tier 11-13-1 (−2u), full card 42-49-1 (−7u). That full card includes the Week 5 Hold 1-0 and Provisional 0-1. Week 4's 13 unpublished model sides stay excluded. A pass is not a pick. Weeks 1 and 2 are not in this tracker. This is not a full-season total.
 
 Saturday update replaced CAR −2.5 with BAL +2.5 (Card). BAL lost 33-35, so BAL +2.5 would have covered. TB +7 moved from Lean to Best Bet and lost 21-31. Applied, Saturday tiers would read Best Bets 1-1, Leans 1-0, Card 5-5, full card 7-6. Graded rows stay the Thursday card, the same rule as Weeks 8 and 10.
+
+## Week 12 addendum
+
+The Weeks 3-11 table above is unchanged. On Sat Nov 28, 2026 the graded Week 12 rows were 3-2-0 through Friday, and the tracked box was Best Bets 13-10-0, Leans 18-25-0, Card tier 13-15-1, full card 45-51-1, with 11 pending. Those 11 are graded here.
+
+Graded Tue Dec 1, 2026 from the Wednesday Nov 25 card in `data/weeks/2026-w12.json` and `data/ats-tracker.csv`, against `data/verified-finals-2026-12-01.json`. All 16 games are final, including Monday night CAR 38, TB 20. The Wednesday card is the card of record. Saturday tier and side notes are not folded in. Every stored grade matched the score arithmetic at that row's posted contest line.
+
+| Week | Best Bets | Leans | Card | Other | Full | Pending |
+|---|---|---|---|---|---|---|
+| 12 | 0-0-0 | 2-1-0 | 4-7-2 | — | 6-8-2 | 0 |
+
+The Wednesday card had no Best Bets. Leans: LAR −2.5 win (GB 13, LAR 26), IND +7 win (NYG 34, IND 30), ATL +7 loss (ATL 14, MIN 28). Card wins: CHI −2.5, PHI +8.5, NE +1.5, LV +4.5. Card losses: KC +2.5, DEN −2.5, HOU −6.5, TEN +14.5, MIA +3.5, ARI +7.5, TB −3. Pushes: NO +10 (NO 9, CIN 19) and SEA +3 (SEA 17, SF 20). PHI +8.5 and MIA +3.5 stay model side only, not a recommendation, and they stay on the full card.
+
+Adding Week 12 to the Weeks 3–11 total is Best Bets 13-10-0 (+3u), Leans 19-26-0 (−7u), Card tier 15-20-3 (−5u), full card 48-57-3 (−9u). That full card includes the Week 5 Hold 1-0 and Provisional 0-1. Week 4's 13 unpublished model sides stay excluded. A pass is not a pick. Weeks 1 and 2 are not in this tracker. This is not a full-season total.
+
+Saturday update changed NYJ@MIA to NYJ −3.5 (win), LV@CLE to CLE −4.5 (loss), and CAR@TB to CAR +3 (win), moved NE +1.5 from Card to Lean (win), and moved SEA +3 from Card to Best Bet (push). Applied, Saturday tiers would read Best Bets 0-0-1, Leans 3-1-0, Card 4-6-1, full card 7-7-2. Graded rows stay the Wednesday card, the same rule as Weeks 8, 10, and 11. Shared contest-leader sides at the same fixed lines, not Vector picks: GB +2.5 loss (already graded Wednesday), NO +10 push, NE +1.5 win, SEA +3 push.

@@ -8,7 +8,7 @@
   "line_source": "Westgate SuperContest Week 12 selection sheet (posted Tue Nov 24, 2026, 1:31 PM PT)",
   "market_source": "no separate market table on this Wednesday card (blank, not invented)",
   "hfa_note": "Home field is about 2 points, and 0 at a neutral site. The injury layer is player by player but not a fresh fully reconciled rerun.",
-  "update_note": "Wednesday Nov 25, 2026 card. Injury layer is player by player but not a fresh fully reconciled rerun; several quarterback statuses (LAC, SEA) are pending. Pittsburgh benched its starting quarterback for Friday's game and Vector's side flipped from PIT +2.5 to DEN -2.5. Every game has a side; no passes. Tiers are confidence labels, not proven probabilities. Wednesday picks, Saturday update. Entertainment only, not betting advice.",
+  "update_note": "Wednesday Nov 25, 2026 card. Injury layer is player by player but not a fresh fully reconciled rerun. Pittsburgh benched its starting quarterback for Friday's game and Vector's side flipped from PIT +2.5 to DEN -2.5. Every game has a side; no passes. Tiers are confidence labels, not proven probabilities. Wednesday picks, Saturday update. Week 12 is complete: 16 of 16 graded. Entertainment only, not betting advice.",
   "video_url": "https://www.youtube.com/shorts/VMwVPQtbbeo",
   "video_url_note": "Verified public YouTube Short on @VectorPicks, published Wed Nov 25, 2026.",
   "short": {
@@ -85,9 +85,8 @@
     ],
     "flags": [
       "Saturday update posted Nov 28.",
-      "LAC QB Justin Herbert is in concussion protocol (status pending); re-check before Sunday.",
-      "Seattle QB Sam Darnold's status is pending.",
-      "Tiers are confidence labels, not proven probabilities"
+      "Tiers are confidence labels, not proven probabilities",
+      "Week 12 is complete: 16 of 16 graded, including Monday night CAR 38, TB 20."
     ],
     "passes": []
   },
@@ -378,17 +377,171 @@
       "note"
     ],
     "card": [
-      ["ATL @ MIN", "MIN -7", "MIN -1.8", "ATL +7", 5.2, "Lean", "ATL +7", "Lean", 4.3, "Lean, not a Best Bet: our edge comes mostly from one input. Vikings lose LT Christian Darrisaw; Kyler Murray practiced fully.", "Sun 11/29 10:00 AM PT"],
-      ["BAL @ HOU", "HOU -6.5", "HOU -7.4", "HOU -6.5", 0.9, "Card", "HOU -6.5", "Card", 0.3, "Coin flip. Texans DE Danielle Hunter and G Keylan Rutledge are out and are not in our number; counting them would tip it to Baltimore.", "Sun 11/29 10:00 AM PT"],
-      ["NO @ CIN", "CIN -10", "CIN -7.9", "NO +10", 2.1, "Card", "NO +10", "Card", 0.8, "Saints offensive line mostly back; Bengals WR Tee Higgins questionable.", "Sun 11/29 10:00 AM PT"],
-      ["NYG @ IND", "NYG -7", "NYG -1.4", "IND +7", 5.6, "Lean", "IND +7", "Lean", 5.7, "Lean, not a Best Bet: quarterback uncertainty (Anthony Richardson) and the line has already moved toward Indianapolis.", "Sun 11/29 10:00 AM PT"],
-      ["TEN @ JAX", "JAX -14.5", "JAX -14.2", "TEN +14.5", 0.3, "Card", "TEN +14.5", "Card", 0.6, "Big spread. Bottom-tier defense underdog: Card only.", "Sun 11/29 10:00 AM PT"],
-      ["NYJ @ MIA", "NYJ -3.5", "NYJ -4.3", "NYJ -3.5", 0.8, "Card", "MIA +3.5", "Card", 0.6, "Side change from the Wednesday model side (Miami). Jets interior linemen cleared; Dolphins CB Julius Brents out. Thin edge.", "Sun 11/29 10:00 AM PT"],
-      ["NE @ LAC", "LAC -1.5", "NE -1.8", "NE +1.5", 3.3, "Lean", "NE +1.5", "Card", 1.0, "Justin Herbert is out; DJ Uiagalelei makes his first career start for the Chargers. New England starts backup Tommy DeVito, so this stays a Lean.", "Sun 11/29 1:05 PM PT"],
-      ["WAS @ ARI", "WAS -7.5", "WAS -5.1", "ARI +7.5", 2.4, "Card", "ARI +7.5", "Card", 2.4, "Veteran Josh Johnson starts again for Arizona. Bottom-tier defense underdog with a backup QB: Card only.", "Sun 11/29 1:25 PM PT"],
-      ["SEA @ SF", "SF -3", "SEA -3.8", "SEA +3", 6.8, "Best Bet", "SEA +3", "Card", 1.4, "Best Bet. Brock Purdy is out (Mac Jones starts) and Sam Darnold is back for Seattle. Our number is Seattle by 3.8 against a fixed contest line of Seattle +3. The Purdy adjustment is our own estimate.", "Sun 11/29 1:25 PM PT"],
-      ["LV @ CLE", "CLE -4.5", "CLE -5.3", "CLE -4.5", 0.8, "Card", "LV +4.5", "Card", 0.6, "Side change. Raiders lose G Jackson Powers-Johnson and three defensive tackles. Thin edge. Sunday night.", "Sun 11/29 5:20 PM PT"],
-      ["CAR @ TB", "TB -3", "TB -2.9", "CAR +3", 0.1, "Card", "TB -3", "Card", 0.5, "Side change, coin flip: Bucs S Antoine Winfield Jr. and CB Benjamin Morrison ruled out. Monday game; final statuses not posted yet, so this may move.", "Mon 11/30 5:15 PM PT"]
+      [
+        "ATL @ MIN",
+        "MIN -7",
+        "MIN -1.8",
+        "ATL +7",
+        5.2,
+        "Lean",
+        "ATL +7",
+        "Lean",
+        4.3,
+        "Lean, not a Best Bet: our edge comes mostly from one input. Vikings lose LT Christian Darrisaw; Kyler Murray practiced fully.",
+        "Sun 11/29 10:00 AM PT",
+        "LOSS",
+        "ATL 14, MIN 28"
+      ],
+      [
+        "BAL @ HOU",
+        "HOU -6.5",
+        "HOU -7.4",
+        "HOU -6.5",
+        0.9,
+        "Card",
+        "HOU -6.5",
+        "Card",
+        0.3,
+        "Coin flip. Texans DE Danielle Hunter and G Keylan Rutledge are out and are not in our number; counting them would tip it to Baltimore.",
+        "Sun 11/29 10:00 AM PT",
+        "LOSS",
+        "BAL 23, HOU 26"
+      ],
+      [
+        "NO @ CIN",
+        "CIN -10",
+        "CIN -7.9",
+        "NO +10",
+        2.1,
+        "Card",
+        "NO +10",
+        "Card",
+        0.8,
+        "Saints offensive line mostly back; Bengals WR Tee Higgins questionable.",
+        "Sun 11/29 10:00 AM PT",
+        "PUSH",
+        "NO 9, CIN 19"
+      ],
+      [
+        "NYG @ IND",
+        "NYG -7",
+        "NYG -1.4",
+        "IND +7",
+        5.6,
+        "Lean",
+        "IND +7",
+        "Lean",
+        5.7,
+        "Lean, not a Best Bet: quarterback uncertainty (Anthony Richardson) and the line has already moved toward Indianapolis.",
+        "Sun 11/29 10:00 AM PT",
+        "WIN",
+        "NYG 34, IND 30"
+      ],
+      [
+        "TEN @ JAX",
+        "JAX -14.5",
+        "JAX -14.2",
+        "TEN +14.5",
+        0.3,
+        "Card",
+        "TEN +14.5",
+        "Card",
+        0.6,
+        "Big spread. Bottom-tier defense underdog: Card only.",
+        "Sun 11/29 10:00 AM PT",
+        "LOSS",
+        "TEN 20, JAX 37"
+      ],
+      [
+        "NYJ @ MIA",
+        "NYJ -3.5",
+        "NYJ -4.3",
+        "NYJ -3.5",
+        0.8,
+        "Card",
+        "MIA +3.5",
+        "Card",
+        0.6,
+        "Side change from the Wednesday model side (Miami). Jets interior linemen cleared; Dolphins CB Julius Brents out. Thin edge.",
+        "Sun 11/29 10:00 AM PT",
+        "WIN",
+        "NYJ 23, MIA 12"
+      ],
+      [
+        "NE @ LAC",
+        "LAC -1.5",
+        "NE -1.8",
+        "NE +1.5",
+        3.3,
+        "Lean",
+        "NE +1.5",
+        "Card",
+        1.0,
+        "Justin Herbert is out; DJ Uiagalelei makes his first career start for the Chargers. New England starts backup Tommy DeVito, so this stays a Lean.",
+        "Sun 11/29 1:05 PM PT",
+        "WIN",
+        "NE 35, LAC 10"
+      ],
+      [
+        "WAS @ ARI",
+        "WAS -7.5",
+        "WAS -5.1",
+        "ARI +7.5",
+        2.4,
+        "Card",
+        "ARI +7.5",
+        "Card",
+        2.4,
+        "Veteran Josh Johnson starts again for Arizona. Bottom-tier defense underdog with a backup QB: Card only.",
+        "Sun 11/29 1:25 PM PT",
+        "LOSS",
+        "WAS 27, ARI 17"
+      ],
+      [
+        "SEA @ SF",
+        "SF -3",
+        "SEA -3.8",
+        "SEA +3",
+        6.8,
+        "Best Bet",
+        "SEA +3",
+        "Card",
+        1.4,
+        "Best Bet. Brock Purdy is out (Mac Jones starts) and Sam Darnold is back for Seattle. Our number is Seattle by 3.8 against a fixed contest line of Seattle +3. The Purdy adjustment is our own estimate.",
+        "Sun 11/29 1:25 PM PT",
+        "PUSH",
+        "SEA 17, SF 20"
+      ],
+      [
+        "LV @ CLE",
+        "CLE -4.5",
+        "CLE -5.3",
+        "CLE -4.5",
+        0.8,
+        "Card",
+        "LV +4.5",
+        "Card",
+        0.6,
+        "Side change. Raiders lose G Jackson Powers-Johnson and three defensive tackles. Thin edge. Sunday night.",
+        "Sun 11/29 5:20 PM PT",
+        "LOSS",
+        "LV 16, CLE 13"
+      ],
+      [
+        "CAR @ TB",
+        "TB -3",
+        "TB -2.9",
+        "CAR +3",
+        0.1,
+        "Card",
+        "TB -3",
+        "Card",
+        0.5,
+        "Side change, coin flip: Bucs S Antoine Winfield Jr. and CB Benjamin Morrison ruled out. Monday game; final statuses not posted yet, so this may move.",
+        "Mon 11/30 5:15 PM PT",
+        "WIN",
+        "CAR 38, TB 20"
+      ]
     ],
     "changes": {
       "side_changes": [
@@ -449,17 +602,10 @@
     ],
     "season_tracker": {
       "best_bets": "13-10",
-      "leans": "18-25",
-      "card_tier": "13-15-1",
-      "full_card": "45-51-1",
-      "note": "Weeks 3-12 through Friday's game; passes excluded; includes Week 5 Hold 1-0 and Provisional 0-1. Graded at the Westgate line."
-    },
-    "week_to_date": {
-      "graded": "5 of 16",
-      "full_card": "3-2",
-      "card": "2-2",
-      "leans": "1-0",
-      "best_bets": "0-0"
+      "leans": "19-26",
+      "card_tier": "15-20-3",
+      "full_card": "48-57-3",
+      "note": "Weeks 3-12 complete; passes excluded; includes Week 5 Hold 1-0 and Provisional 0-1. Graded at each row's posted contest line."
     },
     "video_url": "https://www.youtube.com/shorts/0NC66TPywiY",
     "video_title": "Week 12 Saturday Update: Purdy Out, SEA +3 Now a Best Bet | Vector Picks #Shorts",
@@ -467,16 +613,18 @@
     "prior_video_url": "https://www.youtube.com/shorts/VMwVPQtbbeo",
     "leaders_video_url": "https://www.youtube.com/shorts/vrJB_xGHe2o",
     "leaders_video_title": "Week 12 Westgate SuperContest Top 5 Leaders | Seahawks & Patriots on 3 of 5 #Shorts",
-    "leaders_video_note": "Separate public Short, not a line change and not folded into the graded rows. Posted Sun Nov 29, 2026. Standings through Week 11. Fourth place is a 2-way tie at 36-19, so the top five is exactly five entries. Top 5 SuperContest entries and their Week 12 picks at the Westgate SuperContest Week 12 contest lines. These contest-leader rows are not Vector picks. #1 LAMBDA LAMBDA LAMBDA-1 39-15-1: ATL +7, CIN -10, JAX -14.5, NE +1.5, SEA +3. #2 RIGGED NFL-1 37-17-1: GB +2.5, CHI -2.5, KC +2.5, IND +7, SEA +3. #3 NEOPOLITAN-1 36-18-1: DEN -2.5, BAL +6.5, NYJ -3.5, NE +1.5, ARI +7.5. #4T TEAM SNOOZE-1 36-19: GB +2.5, DET +2.5, NO +10, SF -3, TB -3. #4T MATTLEGEND27-1 36-19: NO +10, TEN +14.5, NE +1.5, SEA +3, LV +4.5. Shared sides: SEA +3 and NE +1.5 (3 of 5 each); NO +10 and GB +2.5 (2 of 5 each). GB +2.5 already lost Wednesday, LAR 26, GB 13. Vs Vector's Saturday card (Westgate lines): SEA +3 is the Best Bet, NE +1.5 is a Lean, NO +10 agrees (Card tier), and Vector faded GB with LAR -2.5 (Wednesday Lean, won). Contest-leader rows are not Vector picks. Entertainment only, not betting advice."
+    "leaders_video_note": "Separate public Short, not a line change and not folded into the graded rows. Posted Sun Nov 29, 2026. Standings through Week 11. Fourth place is a 2-way tie at 36-19, so the top five is exactly five entries. Top 5 SuperContest entries and their Week 12 picks at the Westgate SuperContest Week 12 contest lines. These contest-leader rows are not Vector picks. #1 LAMBDA LAMBDA LAMBDA-1 39-15-1: ATL +7, CIN -10, JAX -14.5, NE +1.5, SEA +3. #2 RIGGED NFL-1 37-17-1: GB +2.5, CHI -2.5, KC +2.5, IND +7, SEA +3. #3 NEOPOLITAN-1 36-18-1: DEN -2.5, BAL +6.5, NYJ -3.5, NE +1.5, ARI +7.5. #4T TEAM SNOOZE-1 36-19: GB +2.5, DET +2.5, NO +10, SF -3, TB -3. #4T MATTLEGEND27-1 36-19: NO +10, TEN +14.5, NE +1.5, SEA +3, LV +4.5. Shared sides: SEA +3 and NE +1.5 (3 of 5 each); NO +10 and GB +2.5 (2 of 5 each). GB +2.5 already lost Wednesday, LAR 26, GB 13. NO +10 pushed, NO 9, CIN 19. NE +1.5 won, NE 35, LAC 10. SEA +3 pushed, SEA 17, SF 20. Vs Vector's Saturday card (Westgate lines): SEA +3 is the Best Bet, NE +1.5 is a Lean, NO +10 agrees (Card tier), and Vector faded GB with LAR -2.5 (Wednesday Lean, won). Contest-leader rows are not Vector picks. Entertainment only, not betting advice."
   },
   "missing": [
-    "Injury layer is player by player but not a fresh fully reconciled rerun; several quarterback statuses (LAC, SEA) are pending.",
+    "Injury layer is player by player but not a fresh fully reconciled rerun.",
     "Pittsburgh benched its starting quarterback for Friday's game and Vector's side flipped from PIT +2.5 to DEN -2.5.",
     "PHI +8.5 and MIA +3.5 are model side only, not a recommendation. They stay on the full card and are not Best Bets or Leans.",
     "Tiers are confidence labels, not proven probabilities. Entertainment only, not betting advice.",
     "Wednesday picks, Saturday update.",
     "Saturday update (Nov 28, 2026) is separate from the Wednesday card. Graded results use the Wednesday picks. SEA +3 moves from Card to Best Bet on the Saturday card only, and NE +1.5 moves from Card to Lean on the Saturday card only. NYJ -3.5 replaces the Wednesday MIA +3.5 model side, CLE -4.5 replaces LV +4.5, and CAR +3 replaces TB -3. Those Saturday sides are not folded into the graded rows.",
     "Vector numbers are provisional: Tuesday model build plus Wednesday and Saturday injury-status adjustments, player by player. Not a fresh full rerun.",
-    "MIA and PHI stay off Best Bets, Leans, and the highlight. PHI +8.5 remains model side only, not a recommendation, and is graded on the Wednesday card."
-  ]
+    "MIA and PHI stay off Best Bets, Leans, and the highlight. PHI +8.5 remains model side only, not a recommendation, and is graded on the Wednesday card.",
+    "Week 12 is complete: 16 of 16 graded from ESPN finals, including Monday night CAR 38, TB 20. Full card 6-8-2. Best Bets 0-0-0. Leans 2-1-0 (LAR -2.5 win, IND +7 win, ATL +7 loss). Card 4-7-2. Graded rows stay the Wednesday Nov 25 card. Saturday tier and side changes are a note only."
+  ],
+  "final_note": "Saturday update changed the sides on NYJ@MIA (NYJ -3.5, win), LV@CLE (CLE -4.5, loss) and CAR@TB (CAR +3, win), moved NE +1.5 to Lean (win) and SEA +3 to Best Bet (push). Applied, Saturday tiers would read Best Bets 0-0-1, Leans 3-1-0, Card 4-6-1 (full card 7-7-2). Graded rows stay the Wednesday card. The Wednesday card had no Best Bets. Saturday named SEA +3 at SF a Best Bet; it pushed, SEA 17, SF 20."
 }
