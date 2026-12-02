@@ -214,19 +214,27 @@ def test_built_pages():
     assert "vrJB_xGHe2o" in card and "TEAM SNOOZE-1 36-19" in card and "Contest-leader rows are not Vector picks" in card
     w11 = open(os.path.join(root, "ai-picks-2026-w11.html"), encoding="utf-8").read()
     assert "cXnzFQPN7mE" not in home + ai + card + shorts + archive + w11
-    assert "<title>AI Picks Week 13 pending |" in ai
-    assert "No sides were invented." in ai and "Week 13 card pending" in ai
-    assert "All 16 games are pending." not in ai and "GB @ LAR" not in ai
+    assert "<title>AI Picks Week 13 2026 |" in ai and "<title>AI Picks Week 13 2026 archive |" not in ai
+    assert "AI Picks Week 13 pending" not in ai and "No sides were invented." not in ai and "Week 13 card pending" not in ai
+    assert "All 16 games are pending." not in ai and "GB @ LAR" not in ai and "four chatbots" not in ai
+    assert "Wed Dec 2, 2026" in ai and "Westgate line" in ai and "Partial board." in ai
+    assert "Grok: No answer this week." in ai and "No answer this week" in ai
+    assert "Expert mode requires a paid plan on this account" in ai
+    assert "three of four AIs (Grok missing this week)" in ai and "three chatbots who answered" in ai
+    assert "KC +2.5" in ai and "As written by ChatGPT" in ai and "LAR +2.5" in ai
+    assert "Provisional top 5 (not Best Bets)" in ai and "No Best Bets" in ai
+    assert "ATL +5.5" in ai and "CAR +6.5" in ai and "NO +6.5" in ai and "NYG +6.5" in ai
+    assert "No answer this week" not in home and "Partial board." not in card
     w12_ai = open(os.path.join(root, "ai-picks-2026-w12.html"), encoding="utf-8").read()
     assert "All 16 games are pending." in w12_ai and "Westgate line" in w12_ai and "No Best Bets" in w12_ai
-    assert "Final:" not in w12_ai
+    assert "Final:" not in w12_ai and "No answer this week" not in w12_ai and "Wed Dec 2, 2026" not in w12_ai
     assert "PROVISIONAL" in w11 and "DraftKings line" in w11 and "Not a Westgate card." in w11
     assert "IND +12.5" in w11 and "Final:" not in w11
     assert "PROVISIONAL" in w10 and "DraftKings line" in w10 and "Not a Westgate card." in w10
     assert "Final: LAC 23, BAL 20" in w10 and "Final: SF 46, DAL 40" in w10
     assert w10.count("Final:") == 14
     assert "1:16 PM PT" not in w10 and "IND @ HOU" not in w10
-    assert "ai-picks-2026-w11.html" in ai and "ai-picks-2026-w10.html" in ai and "Week 9" in archive
+    assert "ai-picks-2026-w13.html" in ai and "ai-picks-2026-w12.html" in ai and "ai-picks-2026-w11.html" in ai and "ai-picks-2026-w10.html" in ai and "Week 9" in archive
     assert "DraftKings line" in archive and "Westgate line" not in archive.split("ai-grid", 1)[-1][:500]
     assert 'id="vector-top5"' in archive and "Vector Top 5" in archive and "Westgate SuperContest" in archive
     assert "ARI +12.5" in archive and ">2-3<" in archive

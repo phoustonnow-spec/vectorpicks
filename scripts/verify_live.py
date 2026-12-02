@@ -9,6 +9,7 @@ Exit 1 when production is still an older card or is missing a marker.
 
   python3 scripts/verify_live.py
 """
+import re
 import sys
 import urllib.request
 from datetime import datetime, timezone
@@ -205,11 +206,32 @@ CARD_MARKERS = (
     "Week 13 card pending",
 )
 AI_MARKERS = (
-    "AI Picks Week 13 pending",
-    "Week 13 card pending",
-    "No sides were invented.",
-    "No Week 13 picks, edges, or line comparisons",
+    "AI Picks Week 13 2026",
+    "Wed Dec 2, 2026",
+    "Westgate line",
+    "Westgate SuperContest Week 13",
+    "Partial board.",
+    "Grok did not answer. Nothing was filled in.",
+    "Grok: No answer this week.",
+    "No answer: Expert mode requires a paid plan on this account",
+    "three of four AIs (Grok missing this week)",
+    "three chatbots who answered",
+    "GROK IS MISSING THIS WEEK",
+    "As written by ChatGPT",
+    "KC +2.5",
+    "LAR +2.5",
+    "ATL +5.5",
+    "CAR +6.5",
+    "NO +6.5",
+    "NYG +6.5",
+    "Provisional top 5 (not Best Bets)",
+    "Leans (provisional)",
+    "No Best Bets",
+    "All 14 games are pending.",
+    "Claude vs Gemini vs ChatGPT (Grok: no answer), plus Vector",
+    "Entertainment only.",
     "game.html",
+    "ai-picks-2026-w13.html",
     "ai-picks-2026-w12.html",
     "ai-picks-2026-w11.html",
     "ai-picks-2026-w10.html",
@@ -369,7 +391,7 @@ STALE = (
 
 
 def fetch(url):
-    bust = url + ("&" if "?" in url else "?") + "cb=20261201w13tue"
+    bust = url + ("&" if "?" in url else "?") + "cb=20261202w13ai"
     request = urllib.request.Request(bust, headers={
         "Cache-Control": "no-cache",
         "Pragma": "no-cache",
@@ -386,7 +408,9 @@ def fetch(url):
 
 def check(name, status, body, markers):
     missing = [m for m in markers if m not in body]
-    present = [m for m in FORBIDDEN if m.lower() in body.lower()]
+    # "bman" is a substring of the manifest filename, not the source name.
+    scanned = body.lower().replace("webmanifest", "")
+    present = [m for m in FORBIDDEN if m.lower() in scanned]
     if name in ("homepage", "live"):
         for edge in STALE + ("NYJ +8.5", "Week 10 early look", "Week 11 card pending", "No Week 11 picks, edges, or line comparisons"):
             if edge in body:
@@ -449,9 +473,26 @@ def check(name, status, body, markers):
             if edge in body:
                 present.append(edge)
     if name == "ai-picks":
-        for edge in ("Week 10 early look", "Week 11 AI picks pending", "All 16 games are pending.", "1:16 PM PT", "DraftKings line", "GB @ LAR"):
+        for edge in (
+            "Week 10 early look",
+            "Week 11 AI picks pending",
+            "All 16 games are pending.",
+            "1:16 PM PT",
+            "DraftKings line",
+            "GB @ LAR",
+            "AI Picks Week 13 pending",
+            "No sides were invented.",
+            "Week 13 card pending",
+            "Same prompt, four AIs, and us.",
+            "four chatbots",
+        ):
             if edge in body:
                 present.append(edge)
+        grok_cells = re.findall(r'<td data-l="Grok"[^>]*>(.*?)</td>', body, re.S)
+        if len(grok_cells) != 14 or any("No answer this week" not in cell for cell in grok_cells):
+            present.append("Grok column is missing the no-answer text")
+        if any(re.search(r"\b[A-Z]{2,3}\s+[+\u2212-]\d", re.sub(r"<[^>]+>", " ", cell)) for cell in grok_cells):
+            present.append("Grok column was filled in with a pick")
     if name == "ai-picks-w11":
         for edge in (
             "Week 10 early look",
