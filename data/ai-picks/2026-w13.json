@@ -1,0 +1,621 @@
+{
+  "season": 2026,
+  "week": 13,
+  "as_of": "Wed Dec 2, 2026",
+  "provisional": false,
+  "partial": true,
+  "missing_ais": [
+    {
+      "id": "grok",
+      "name": "Grok",
+      "reason": "No answer: Expert mode requires a paid plan on this account; two Fast-mode tries failed with 'Something went wrong' (Wed Dec 2, 2:23-2:55 PM PT)."
+    }
+  ],
+  "intro": "Same prompt, three of four AIs (Grok missing this week), and us. Entertainment only. Graded at the Westgate line each side was asked.",
+  "prompt_note": "Asked Wednesday Dec 2, 2026 (sent 2:20 to 2:22 PM PT; replies finished by about 2:47 PM PT) on the official Westgate SuperContest Week 13 selection sheet (PDF created Wed Dec 2, 10:43 AM PT). 14 games; Baltimore, Indianapolis, Las Vegas and the Jets are on bye. No neutral-site games. Each AI got the identical prompt and was asked to pick all 14 games with a 1-10 confidence, three Best Bets and a ranked top 5. Claude, Gemini and ChatGPT answered all 14 games. GROK IS MISSING THIS WEEK: Grok's Expert mode now requires a paid plan on the account we use, and two tries in its free Fast mode failed with 'Something went wrong' before any answer, so there are no Grok picks for Week 13. Nothing was filled in for it. ChatGPT's KC @ LAR pick is written as 'KC +2.5', a number that is not on this board (the line is KC -2.5); it is shown exactly as written and flagged, not corrected. Replies were saved from each site's page text (tables reformatted, same cell values). Vector's sides are leans from the Tuesday model update with Wednesday injury news applied (Saints QB change, two Chiefs offensive linemen out); Arizona's QB change was not re-run. This is not a fresh fully reconciled model run. Vector's top 5 is provisional and it has no Best Bets on this board. Vector's MIA side is a model lean only, kept so every game has a side, and is excluded from its top 5; TEN, ARI and NE are held out of its top 5 by its own rules. All 14 games are pending.",
+  "line_source": "Westgate SuperContest Week 13 selection sheet, Wednesday Dec 2, 2026 (PDF created 10:43 AM PT)",
+  "line_label": "Westgate line",
+  "score_source": "ESPN NFL scoreboard (https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?week=13&seasontype=2&dates=2026). Only games with status final are stored. No Week 13 finals stored yet.",
+  "games": [
+    {
+      "game": "KC@LAR",
+      "label": "KC @ LAR",
+      "day": "Thu",
+      "date": "2026-12-03",
+      "westgate": "KC -2.5",
+      "kickoff_pt": "Thu night 5:15 PM"
+    },
+    {
+      "game": "LAC@TB",
+      "label": "LAC @ TB",
+      "day": "Sun",
+      "date": "2026-12-06",
+      "westgate": "TB -7",
+      "kickoff_pt": "10:00 AM"
+    },
+    {
+      "game": "SF@NYG",
+      "label": "SF @ NYG",
+      "day": "Sun",
+      "date": "2026-12-06",
+      "westgate": "SF -6.5",
+      "kickoff_pt": "10:00 AM"
+    },
+    {
+      "game": "JAX@CHI",
+      "label": "JAX @ CHI",
+      "day": "Sun",
+      "date": "2026-12-06",
+      "westgate": "CHI -3.5",
+      "kickoff_pt": "10:00 AM"
+    },
+    {
+      "game": "GB@NO",
+      "label": "GB @ NO",
+      "day": "Sun",
+      "date": "2026-12-06",
+      "westgate": "GB -6.5",
+      "kickoff_pt": "10:00 AM"
+    },
+    {
+      "game": "DET@ATL",
+      "label": "DET @ ATL",
+      "day": "Sun",
+      "date": "2026-12-06",
+      "westgate": "DET -5.5",
+      "kickoff_pt": "10:00 AM"
+    },
+    {
+      "game": "CIN@CLE",
+      "label": "CIN @ CLE",
+      "day": "Sun",
+      "date": "2026-12-06",
+      "westgate": "CIN -6.5",
+      "kickoff_pt": "10:00 AM"
+    },
+    {
+      "game": "WAS@TEN",
+      "label": "WAS @ TEN",
+      "day": "Sun",
+      "date": "2026-12-06",
+      "westgate": "WAS -4.5",
+      "kickoff_pt": "10:00 AM"
+    },
+    {
+      "game": "MIA@DEN",
+      "label": "MIA @ DEN",
+      "day": "Sun",
+      "date": "2026-12-06",
+      "westgate": "DEN -16.5",
+      "kickoff_pt": "1:05 PM"
+    },
+    {
+      "game": "PHI@ARI",
+      "label": "PHI @ ARI",
+      "day": "Sun",
+      "date": "2026-12-06",
+      "westgate": "PHI -4.5",
+      "kickoff_pt": "1:05 PM"
+    },
+    {
+      "game": "BUF@NE",
+      "label": "BUF @ NE",
+      "day": "Sun",
+      "date": "2026-12-06",
+      "westgate": "BUF -9.5",
+      "kickoff_pt": "1:25 PM"
+    },
+    {
+      "game": "CAR@MIN",
+      "label": "CAR @ MIN",
+      "day": "Sun",
+      "date": "2026-12-06",
+      "westgate": "MIN -6.5",
+      "kickoff_pt": "1:25 PM"
+    },
+    {
+      "game": "HOU@PIT",
+      "label": "HOU @ PIT",
+      "day": "Sun",
+      "date": "2026-12-06",
+      "westgate": "HOU -2.5",
+      "kickoff_pt": "Sun night 5:20 PM"
+    },
+    {
+      "game": "DAL@SEA",
+      "label": "DAL @ SEA",
+      "day": "Mon",
+      "date": "2026-12-07",
+      "westgate": "SEA -6.5",
+      "kickoff_pt": "Mon night 5:15 PM"
+    }
+  ],
+  "ais": [
+    {
+      "id": "claude",
+      "name": "Claude",
+      "received": "Wed Dec 2, 2026, about 2:22-2:46 PM PT (sent 2:21 PM PT)",
+      "sides": {
+        "KC@LAR": {
+          "pick": "LAR +2.5",
+          "confidence": "4/10",
+          "reason": "Each side loses two starters in one unit, so it nets out. KC rates 1.7 better, less than the home field."
+        },
+        "LAC@TB": {
+          "pick": "TB -7",
+          "confidence": "6/10",
+          "reason": "Chargers rate last: 1-10, point differential of -123, only win by 3. One point off for the Herbert unknown."
+        },
+        "SF@NYG": {
+          "pick": "NYG +6.5",
+          "confidence": "4/10",
+          "reason": "Giants rate league average and are home. Niners QB room is hurt. One point off for the Purdy unknown."
+        },
+        "JAX@CHI": {
+          "pick": "JAX +3.5",
+          "confidence": "5/10",
+          "reason": "League-best +137 differential holds up after a soft-schedule discount. Getting more than a field goal."
+        },
+        "GB@NO": {
+          "pick": "NO +6.5",
+          "confidence": "6/10",
+          "reason": "Packers have been outscored on the year and lost their last two by 20 and 13. Rattler already docked 1.5."
+        },
+        "DET@ATL": {
+          "pick": "ATL +5.5",
+          "confidence": "4/10",
+          "reason": "Falcons have played the hardest schedule. Lions' interior line is thin."
+        },
+        "CIN@CLE": {
+          "pick": "CIN -6.5",
+          "confidence": "1/10",
+          "reason": "Coin flip. My number is the line."
+        },
+        "WAS@TEN": {
+          "pick": "WAS -4.5",
+          "confidence": "1/10",
+          "reason": "Coin flip. Titans gave up 37 or more in four straight."
+        },
+        "MIA@DEN": {
+          "pick": "MIA +16.5",
+          "confidence": "8/10",
+          "reason": "Denver is 8-3 but only +4 in points. Its biggest win all year is 14."
+        },
+        "PHI@ARI": {
+          "pick": "ARI +4.5",
+          "confidence": "3/10",
+          "reason": "Eagles are 4-7 and -69, laying points on the road. Cardinals already docked 2.5 at QB."
+        },
+        "BUF@NE": {
+          "pick": "NE +9.5",
+          "confidence": "2/10",
+          "reason": "Near coin flip. Patriots docked 5 and still inside the number."
+        },
+        "CAR@MIN": {
+          "pick": "CAR +6.5",
+          "confidence": "2/10",
+          "reason": "Near coin flip. Vikings are +39 on the year, thin for a 6.5-point favorite."
+        },
+        "HOU@PIT": {
+          "pick": "PIT +2.5",
+          "confidence": "5/10",
+          "reason": "Ratings are close even after a 2-point dock on Pittsburgh. Home field tips it."
+        },
+        "DAL@SEA": {
+          "pick": "DAL +6.5",
+          "confidence": "2/10",
+          "reason": "Near coin flip. Seattle's line is banged up and Dallas scores 31 a game."
+        }
+      },
+      "best_bets": [
+        {
+          "pick": "MIA +16.5",
+          "game": "MIA@DEN"
+        },
+        {
+          "pick": "TB -7",
+          "game": "LAC@TB"
+        },
+        {
+          "pick": "NO +6.5",
+          "game": "GB@NO"
+        }
+      ],
+      "pick5": [
+        "MIA +16.5",
+        "TB -7",
+        "NO +6.5",
+        "PIT +2.5",
+        "JAX +3.5"
+      ],
+      "tiebreaker": 51
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "received": "Wed Dec 2, 2026, by 2:47 PM PT (sent 2:22 PM PT; Pro)",
+      "sides": {
+        "KC@LAR": {
+          "pick": "LAR +2.5",
+          "confidence": "6/10",
+          "reason": "KC is down two starting right-side OL (Moore, Smith) on a short week."
+        },
+        "LAC@TB": {
+          "pick": "TB -7",
+          "confidence": "5/10",
+          "reason": "Chargers just lost 35-10 to NE and sit 31st in power ratings."
+        },
+        "SF@NYG": {
+          "pick": "NYG +6.5",
+          "confidence": "7/10",
+          "reason": "Purdy's ankle uncertainty + 7-3-1 Giants playing up to top teams at home."
+        },
+        "JAX@CHI": {
+          "pick": "JAX +3.5",
+          "confidence": "3/10",
+          "reason": "Coin flip; grabbing the hook with Jacksonville's +137 point differential."
+        },
+        "GB@NO": {
+          "pick": "NO +6.5",
+          "confidence": "5/10",
+          "reason": "Packers' offense is sputtering; too many points to lay on the road."
+        },
+        "DET@ATL": {
+          "pick": "DET -5.5",
+          "confidence": "5/10",
+          "reason": "Goff and Detroit's offense face Atlanta's 26th-ranked pass defense."
+        },
+        "CIN@CLE": {
+          "pick": "CLE +6.5",
+          "confidence": "4/10",
+          "reason": "Near coin flip; Tee Higgins is out and divisional home dogs stay live."
+        },
+        "WAS@TEN": {
+          "pick": "TEN +4.5",
+          "confidence": "3/10",
+          "reason": "Coin flip; Cam Ward's underneath passing matches up well vs. WAS."
+        },
+        "MIA@DEN": {
+          "pick": "MIA +16.5",
+          "confidence": "5/10",
+          "reason": "Massive number to lay with Denver right after a 27-5 offensive dud."
+        },
+        "PHI@ARI": {
+          "pick": "ARI +4.5",
+          "confidence": "4/10",
+          "reason": "Near coin flip; both teams are starting backup QBs (Milton vs. Slovis)."
+        },
+        "BUF@NE": {
+          "pick": "NE +9.5",
+          "confidence": "4/10",
+          "reason": "Josh Allen's recent dip makes laying 9.5 on the road in-division risky."
+        },
+        "CAR@MIN": {
+          "pick": "CAR +6.5",
+          "confidence": "3/10",
+          "reason": "Coin flip; Panthers have back-to-back quality wins over BAL and TB."
+        },
+        "HOU@PIT": {
+          "pick": "PIT +2.5",
+          "confidence": "7/10",
+          "reason": "Steelers' defense just crushed DEN 27-5 and gets +2.5 at home."
+        },
+        "DAL@SEA": {
+          "pick": "SEA -6.5",
+          "confidence": "2/10",
+          "reason": "True coin flip; slight lean to Seattle at home vs. Dallas's 31st pass D."
+        }
+      },
+      "best_bets": [
+        {
+          "pick": "PIT +2.5",
+          "game": "HOU@PIT"
+        },
+        {
+          "pick": "NYG +6.5",
+          "game": "SF@NYG"
+        },
+        {
+          "pick": "LAR +2.5",
+          "game": "KC@LAR"
+        }
+      ],
+      "pick5": [
+        "PIT +2.5",
+        "NYG +6.5",
+        "LAR +2.5",
+        "TB -7",
+        "DET -5.5"
+      ],
+      "tiebreaker": 51
+    },
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "received": "Wed Dec 2, 2026, by 2:44 PM PT (sent 2:20 PM PT; Thinking mode)",
+      "sides": {
+        "KC@LAR": {
+          "pick": "KC +2.5",
+          "confidence": "6/10",
+          "reason": "My rating makes this closer to a one-point Chiefs favorite; Rams have the larger reported injury deduction.",
+          "note": "As written by ChatGPT: \"KC +2.5\". That number is not on this board (the Westgate line is KC -2.5), so this pick is flagged as inconsistent and will not be graded unless clarified. ChatGPT's own number was KC -1.3."
+        },
+        "LAC@TB": {
+          "pick": "TB -7",
+          "confidence": "6/10",
+          "reason": "Tampa's home rating advantage and the Herbert uncertainty just about support the number."
+        },
+        "SF@NYG": {
+          "pick": "NYG +6.5",
+          "confidence": "6/10",
+          "reason": "The Giants get the points against a 49ers team with Purdy and Puni listed questionable."
+        },
+        "JAX@CHI": {
+          "pick": "JAX +3.5",
+          "confidence": "6/10",
+          "reason": "Chicago is a small home favorite by my model, not the full 3.5."
+        },
+        "GB@NO": {
+          "pick": "NO +6.5",
+          "confidence": "6/10",
+          "reason": "Green Bay rates better, but Jacobs and Watson's questionable tags narrow the projected gap."
+        },
+        "DET@ATL": {
+          "pick": "DET -5.5",
+          "confidence": "6/10",
+          "reason": "Detroit's power-rating advantage is large enough to justify laying the shorter number."
+        },
+        "CIN@CLE": {
+          "pick": "CLE +6.5",
+          "confidence": "6/10",
+          "reason": "Burrow's questionable status and the adjusted rating make six and a half too many."
+        },
+        "WAS@TEN": {
+          "pick": "WAS -4.5",
+          "confidence": "6/10",
+          "reason": "Washington has a substantial baseline advantage over Tennessee."
+        },
+        "MIA@DEN": {
+          "pick": "MIA +16.5",
+          "confidence": "5/10",
+          "reason": "Denver is clearly stronger, but my number does not quite reach the market's huge spread."
+        },
+        "PHI@ARI": {
+          "pick": "ARI +4.5",
+          "confidence": "7/10",
+          "reason": "Philadelphia's cluster of questionable skill players plus Lane Johnson's absence makes this a much tighter matchup."
+        },
+        "BUF@NE": {
+          "pick": "NE +9.5",
+          "confidence": "5/10",
+          "reason": "Buffalo is the better team, but my adjusted line is just short of double digits."
+        },
+        "CAR@MIN": {
+          "pick": "CAR +6.5",
+          "confidence": "5/10",
+          "reason": "Minnesota rates better, but several Vikings are questionable and the market is a little high."
+        },
+        "HOU@PIT": {
+          "pick": "PIT +2.5",
+          "confidence": "7/10",
+          "reason": "My adjusted numbers make this close to a pick'em; Pittsburgh gets the home field and points."
+        },
+        "DAL@SEA": {
+          "pick": "DAL +6.5",
+          "confidence": "5/10",
+          "reason": "Essentially a coin flip at the number; the projected gap is only a fraction below the market."
+        }
+      },
+      "best_bets": [
+        {
+          "pick": "PIT +2.5",
+          "game": "HOU@PIT"
+        },
+        {
+          "pick": "ARI +4.5",
+          "game": "PHI@ARI"
+        },
+        {
+          "pick": "KC +2.5",
+          "game": "KC@LAR"
+        }
+      ],
+      "pick5": [
+        "PIT +2.5",
+        "ARI +4.5",
+        "KC +2.5",
+        "JAX +3.5",
+        "WAS -4.5"
+      ],
+      "tiebreaker": 46
+    }
+  ],
+  "vector": {
+    "name": "Super Agent Vector",
+    "received": "Wed Dec 2, 2026 (Tuesday model update plus Wednesday injury news, re-graded at the Westgate Week 13 sheet)",
+    "sides": {
+      "KC@LAR": "LAR +2.5",
+      "LAC@TB": "TB -7",
+      "SF@NYG": "NYG +6.5",
+      "JAX@CHI": "JAX +3.5",
+      "GB@NO": "NO +6.5",
+      "DET@ATL": "ATL +5.5",
+      "CIN@CLE": "CLE +6.5",
+      "WAS@TEN": "TEN +4.5",
+      "MIA@DEN": "MIA +16.5",
+      "PHI@ARI": "ARI +4.5",
+      "BUF@NE": "NE +9.5",
+      "CAR@MIN": "CAR +6.5",
+      "HOU@PIT": "PIT +2.5",
+      "DAL@SEA": "SEA -6.5"
+    },
+    "best_bets": [],
+    "leans": [
+      {
+        "pick": "LAR +2.5",
+        "game": "KC@LAR"
+      },
+      {
+        "pick": "TB -7",
+        "game": "LAC@TB"
+      },
+      {
+        "pick": "NYG +6.5",
+        "game": "SF@NYG"
+      },
+      {
+        "pick": "JAX +3.5",
+        "game": "JAX@CHI"
+      },
+      {
+        "pick": "NO +6.5",
+        "game": "GB@NO"
+      },
+      {
+        "pick": "ATL +5.5",
+        "game": "DET@ATL"
+      },
+      {
+        "pick": "CLE +6.5",
+        "game": "CIN@CLE"
+      },
+      {
+        "pick": "TEN +4.5",
+        "game": "WAS@TEN"
+      },
+      {
+        "pick": "MIA +16.5",
+        "game": "MIA@DEN"
+      },
+      {
+        "pick": "ARI +4.5",
+        "game": "PHI@ARI"
+      },
+      {
+        "pick": "NE +9.5",
+        "game": "BUF@NE"
+      },
+      {
+        "pick": "CAR +6.5",
+        "game": "CAR@MIN"
+      },
+      {
+        "pick": "PIT +2.5",
+        "game": "HOU@PIT"
+      },
+      {
+        "pick": "SEA -6.5",
+        "game": "DAL@SEA"
+      }
+    ],
+    "lean_label": "Leans (provisional)",
+    "pick5": [
+      "LAR +2.5",
+      "ATL +5.5",
+      "CAR +6.5",
+      "NO +6.5",
+      "NYG +6.5"
+    ],
+    "pick5_label": "Provisional top 5 (not Best Bets)"
+  },
+  "consensus": [
+    "Split: LAR +2.5 (Claude and Gemini) against KC +2.5 (ChatGPT, as written; flagged, not a number on this board). Vector leans LAR +2.5.",
+    "TB -7: all three AIs that answered. Vector leans TB -7.",
+    "NYG +6.5: all three AIs that answered. Vector leans NYG +6.5.",
+    "JAX +3.5: all three AIs that answered. Vector leans JAX +3.5.",
+    "NO +6.5: all three AIs that answered. Vector leans NO +6.5.",
+    "Split: DET -5.5 (Gemini and ChatGPT) against ATL +5.5 (Claude). Vector leans ATL +5.5.",
+    "Split: CLE +6.5 (Gemini and ChatGPT) against CIN -6.5 (Claude). Vector leans CLE +6.5.",
+    "Split: WAS -4.5 (Claude and ChatGPT) against TEN +4.5 (Gemini). Vector leans TEN +4.5.",
+    "MIA +16.5: all three AIs that answered. Vector leans MIA +16.5.",
+    "ARI +4.5: all three AIs that answered. Vector leans ARI +4.5.",
+    "NE +9.5: all three AIs that answered. Vector leans NE +9.5.",
+    "CAR +6.5: all three AIs that answered. Vector leans CAR +6.5.",
+    "PIT +2.5: all three AIs that answered. Vector leans PIT +2.5.",
+    "Split: DAL +6.5 (Claude and ChatGPT) against SEA -6.5 (Gemini). Vector leans SEA -6.5."
+  ],
+  "results": {},
+  "grades": {
+    "claude": {
+      "sides": [
+        0,
+        0,
+        0
+      ],
+      "sides_pending": 14,
+      "best_bet_units": 0,
+      "best_bets_pending": 3,
+      "pick5": [
+        0,
+        0,
+        0
+      ],
+      "pick5_pending": 5
+    },
+    "gemini": {
+      "sides": [
+        0,
+        0,
+        0
+      ],
+      "sides_pending": 14,
+      "best_bet_units": 0,
+      "best_bets_pending": 3,
+      "pick5": [
+        0,
+        0,
+        0
+      ],
+      "pick5_pending": 5
+    },
+    "chatgpt": {
+      "sides": [
+        0,
+        0,
+        0
+      ],
+      "sides_pending": 14,
+      "best_bet_units": 0,
+      "best_bets_pending": 3,
+      "pick5": [
+        0,
+        0,
+        0
+      ],
+      "pick5_pending": 5
+    },
+    "vector": {
+      "sides": [
+        0,
+        0,
+        0
+      ],
+      "sides_pending": 14,
+      "best_bet_units": 0,
+      "best_bets_pending": 0,
+      "pick5": [
+        0,
+        0,
+        0
+      ],
+      "pick5_pending": 5
+    }
+  },
+  "ungraded_games": [
+    "KC@LAR",
+    "LAC@TB",
+    "SF@NYG",
+    "JAX@CHI",
+    "GB@NO",
+    "DET@ATL",
+    "CIN@CLE",
+    "WAS@TEN",
+    "MIA@DEN",
+    "PHI@ARI",
+    "BUF@NE",
+    "CAR@MIN",
+    "HOU@PIT",
+    "DAL@SEA"
+  ],
+  "graded": false
+}
