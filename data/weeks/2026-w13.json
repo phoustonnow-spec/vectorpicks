@@ -1,0 +1,274 @@
+{
+  "season": 2026,
+  "week": 13,
+  "as_of": "Thu Dec 3, 2026 8:35 AM PT",
+  "pass_policy": "full",
+  "flags_confirmed": false,
+  "line_column": "Westgate",
+  "line_source": "Westgate SuperContest Week 13 selection sheet (official PDF created Wed Dec 2, 2026 10:43 AM PT; read Thu Dec 3 8:27 AM PT)",
+  "line_provenance_note": "The Tuesday Dec 1 board was a PROVISIONAL market board (the Westgate sheet was not posted yet). This Thursday card is the first card on the Westgate Week 13 sheet and is the card of record. Westgate lines differ from Tuesday's market numbers in several games (for example GB@NO +6.5 vs +7, CIN@CLE +6.5 vs +7, WAS@TEN +4.5 vs +5.5, MIA@DEN -16.5 vs -14.5).",
+  "market_source": "no separate market table on this Thursday card (blank, not invented)",
+  "hfa_note": "Home field is about 2 points, and 0 at a neutral site. Thursday injury update uses Wednesday practice reports. Not a fully reconciled rerun.",
+  "update_note": "Thursday Dec 3, 2026 card. Vector numbers are provisional: Thursday injury update uses Wednesday practice reports (Thursday reports for Sunday games not out yet; DAL/SEA reports not out). Not a fully reconciled rerun. Every game has a side; no passes. Tiers are confidence labels, not proven probabilities. Thursday picks, Saturday update. Byes: BAL, IND, LV, NYJ. Entertainment only, not betting advice.",
+  "video_url": null,
+  "video_url_note": "Placeholder: the Week 13 Thursday Short will be added in a follow-up with a verified YouTube ID; leave empty until then.",
+  "tnf": {
+    "game": "KC @ LAR",
+    "kickoff_pt": "Thu Dec 3, 5:15 PM PT",
+    "westgate": "KC -2.5 (LAR +2.5)",
+    "pick": "LAR +2.5",
+    "our_spread": "LAR -1.8",
+    "gap": 4.3,
+    "tier": "Best Bet",
+    "tuesday_view": "Tuesday Dec 1 provisional market board: LAR +2.5, Card, gap 2.8 (kept as history).",
+    "note": "Thursday update (Tuesday provisional board had LAR +2.5 Card, gap 2.8): KC ruled out OT Jaylon Moore, G Trey Smith, DT Omarr Norman-Lott and WR Jalen Royals (IR); LAR C Coleman Shelton out; Stafford full practice. Healthy starting QB, defense not bottom-5. Line has moved to LAR +1.5 in the market since the sheet posted."
+  },
+  "prior_recap": {
+    "week": 12,
+    "text": "Week 12 final 6-8-2 (Best Bets 0-0-0, Leans 2-1-0, Card 4-7-2). Monday night is CAR 38, TB 20 (TB -3 lost). Wednesday Nov 25 card of record, Westgate Week 12 lines, 16 of 16 graded. Graded rows stay the Wednesday card."
+  },
+  "westgate_leaders": {
+    "status": "official Westgate Week 12 standings (SuperContest PDF created Tue Dec 1, 2026 9:49 AM PT; Gold PDF Tue Dec 1, 8:04 AM PT)",
+    "supercontest": [
+      ["LAMBDA LAMBDA LAMBDA-1", "41-16-3", "1st, 42.5 pts", "Wk12 2-1-2"],
+      ["RIGGED NFL-1", "39-19-2", "2nd-T, 40.0", "Wk12 2-2-1"],
+      ["HAWAIIAN HAMMAH-2", "39-19-2", "2nd-T, 40.0", "Wk12 4-0-1"]
+    ],
+    "gold": [
+      ["BIG LIB-1", "36-22-2", "1st, 37.0 pts", "Wk12 2-2-1"],
+      ["JJ & JF-1", "36-23-1", "2nd-T, 36.5", "Wk12 2-2-1"],
+      ["THREAD CLOD FOOL-1", "36-23-1", "2nd-T, 36.5 (was 1st)", "Wk12 1-3-1"]
+    ],
+    "gold_note": "BIG LIB-1 took the lead from THREAD CLOD FOOL-1.",
+    "sc_top5_shared_picks_w12": "1-1-2 (GB +2.5 L, NO +10 P, NE +1.5 W, SEA +3 P)"
+  },
+  "changes_since_tuesday": [
+    "KC@LAR: LAR +2.5 Card (gap 2.8) -> Best Bet (gap 4.3) after KC ruled out OT Jaylon Moore and G Trey Smith (Wed 12/2 report).",
+    "CIN@CLE: CLE +7 (Tue market) -> CIN -6.5 (Westgate +6.5), Card.",
+    "LAC@TB: TB -7 -> LAC +7, coin flip, Card (Herbert limited Wednesday).",
+    "MIA@DEN: DEN -14.5 (Tue market) -> MIA +16.5 at the Westgate -16.5, model side only.",
+    "Lean -> Card: TEN +4.5 (was +5.5), ARI +4.5 (Slovis expected to start), CAR +6.5 (Hubbard DNP Wed).",
+    "GB@NO: NO stays a Lean at the Westgate +6.5 (Tuesday market +7); Shough out, Rattler starts."
+  ],
+  "summary": {
+    "best_bets": [
+      "LAR +2.5 vs KC (TNF Thu)"
+    ],
+    "leans": [
+      "ATL +5.5 vs DET",
+      "NO +6.5 vs GB (backup QB Rattler; never a Best Bet)",
+      "NE +9.5 vs BUF (backup QB DeVito; never a Best Bet)"
+    ],
+    "card": [
+      "LAC +7 at TB",
+      "NYG +6.5 vs SF",
+      "JAX +3.5 at CHI",
+      "CIN -6.5 at CLE",
+      "TEN +4.5 vs WAS",
+      "ARI +4.5 vs PHI",
+      "CAR +6.5 at MIN",
+      "PIT +2.5 vs HOU (SNF)",
+      "SEA -6.5 vs DAL (MNF)"
+    ],
+    "model_only": [
+      "MIA +16.5 at DEN"
+    ],
+    "flags": [
+      "Tiers are confidence labels, not proven probabilities.",
+      "Thursday picks, Saturday update."
+    ],
+    "passes": []
+  },
+  "games": [
+    {
+      "game": "KC@LAR",
+      "label": "KC @ LAR (TNF, Thu 5:15 PM PT)",
+      "day": "Thu",
+      "date": "2026-12-03",
+      "westgate": "KC -2.5",
+      "market": "",
+      "our": "LAR -1.8",
+      "gap": 4.3,
+      "tier": "Best Bet",
+      "pick": "LAR +2.5",
+      "note": "Thursday update (Tuesday provisional board had LAR +2.5 Card, gap 2.8): KC ruled out OT Jaylon Moore, G Trey Smith, DT Omarr Norman-Lott and WR Jalen Royals (IR); LAR C Coleman Shelton out; Stafford full practice. Healthy starting QB, defense not bottom-5. Line has moved to LAR +1.5 in the market since the sheet posted."
+    },
+    {
+      "game": "LAC@TB",
+      "label": "LAC @ TB",
+      "day": "Sun",
+      "date": "2026-12-06",
+      "westgate": "TB -7",
+      "market": "",
+      "our": "TB -7.0",
+      "gap": 0.0,
+      "tier": "Card",
+      "pick": "LAC +7",
+      "note": "Coin flip (model edge 0.05 to LAC). Side changed from TB -7 (Tuesday) as Herbert (concussion) returned to limited practice Wednesday; still needs clearance."
+    },
+    {
+      "game": "SF@NYG",
+      "label": "SF @ NYG",
+      "day": "Sun",
+      "date": "2026-12-06",
+      "westgate": "SF -6.5",
+      "market": "",
+      "our": "SF -3.7",
+      "gap": 2.8,
+      "tier": "Card",
+      "pick": "NYG +6.5",
+      "note": "Purdy-dependent: limited Wednesday; GM says he starts if he passes his markers (priced as 35% out). If Purdy plays, the gap shrinks; NYG WR Nabers DNP Wednesday."
+    },
+    {
+      "game": "JAX@CHI",
+      "label": "JAX @ CHI",
+      "day": "Sun",
+      "date": "2026-12-06",
+      "westgate": "CHI -3.5",
+      "market": "",
+      "our": "CHI -3.4",
+      "gap": 0.1,
+      "tier": "Card",
+      "pick": "JAX +3.5",
+      "note": "Coin flip (model edge 0.06 to JAX). JAX OL/CB injuries priced (Little, J. Jones out for season)."
+    },
+    {
+      "game": "GB@NO",
+      "label": "GB @ NO",
+      "day": "Sun",
+      "date": "2026-12-06",
+      "westgate": "GB -6.5",
+      "market": "",
+      "our": "GB -3.0",
+      "gap": 3.5,
+      "tier": "Lean",
+      "pick": "NO +6.5",
+      "note": "Shough out (shoulder); Spencer Rattler starts. Backup QB: Lean cap, never a Best Bet. Sheet line +6.5."
+    },
+    {
+      "game": "DET@ATL",
+      "label": "DET @ ATL",
+      "day": "Sun",
+      "date": "2026-12-06",
+      "westgate": "DET -5.5",
+      "market": "",
+      "our": "DET -0.9",
+      "gap": 4.6,
+      "tier": "Lean",
+      "pick": "ATL +5.5",
+      "note": "Lean, not a Best Bet: signals mixed and ATL lost last week as a Lean. DET defensive injuries (Hutchinson, Campbell IR; D. Moore, Rakestraw DNP Wed)."
+    },
+    {
+      "game": "CIN@CLE",
+      "label": "CIN @ CLE",
+      "day": "Sun",
+      "date": "2026-12-06",
+      "westgate": "CIN -6.5",
+      "market": "",
+      "our": "CIN -6.6",
+      "gap": 0.1,
+      "tier": "Card",
+      "pick": "CIN -6.5",
+      "note": "Side changed from CLE +7 (Tuesday market) to CIN -6.5: the sheet is +6.5 and CLE has more Wednesday DNPs. Burrow limited Wednesday, expected to play; Higgins DNP. Near coin flip."
+    },
+    {
+      "game": "WAS@TEN",
+      "label": "WAS @ TEN",
+      "day": "Sun",
+      "date": "2026-12-06",
+      "westgate": "WAS -4.5",
+      "market": "",
+      "our": "WAS -2.5",
+      "gap": 2.0,
+      "tier": "Card",
+      "pick": "TEN +4.5",
+      "note": "Card (was a Lean at +5.5 Tuesday): sheet line is +4.5. TEN is a bottom-5 defense dog, so capped below Best Bet anyway."
+    },
+    {
+      "game": "MIA@DEN",
+      "label": "MIA @ DEN",
+      "day": "Sun",
+      "date": "2026-12-06",
+      "westgate": "DEN -16.5",
+      "market": "",
+      "our": "DEN -16.2",
+      "gap": 0.3,
+      "tier": "Card",
+      "pick": "MIA +16.5",
+      "model_only": true,
+      "note": "Model side only, not a recommendation (MIA excluded). Near coin flip at the +16.5 sheet line."
+    },
+    {
+      "game": "PHI@ARI",
+      "label": "PHI @ ARI",
+      "day": "Sun",
+      "date": "2026-12-06",
+      "westgate": "PHI -4.5",
+      "market": "",
+      "our": "PHI -1.9",
+      "gap": 2.6,
+      "tier": "Card",
+      "pick": "ARI +4.5",
+      "note": "Card (was a Lean Tuesday): Beck doubtful, Kedon Slovis expected to make his first start. ARI defense bottom-5. PHI has no Hurts (season) and Goedert/D. Smith DNP."
+    },
+    {
+      "game": "BUF@NE",
+      "label": "BUF @ NE",
+      "day": "Sun",
+      "date": "2026-12-06",
+      "westgate": "BUF -9.5",
+      "market": "",
+      "our": "BUF -5.6",
+      "gap": 3.9,
+      "tier": "Lean",
+      "pick": "NE +9.5",
+      "note": "Lean, never a Best Bet: NE starts backup QB Tommy DeVito (Maye out). Double-digit-type dog."
+    },
+    {
+      "game": "CAR@MIN",
+      "label": "CAR @ MIN",
+      "day": "Sun",
+      "date": "2026-12-06",
+      "westgate": "MIN -6.5",
+      "market": "",
+      "our": "MIN -3.8",
+      "gap": 2.7,
+      "tier": "Card",
+      "pick": "CAR +6.5",
+      "note": "Card (was a Lean at +6.5 Tuesday, gap 3.0): RB Hubbard, OT Freeling, TE Waller DNP Wednesday; Legette IR."
+    },
+    {
+      "game": "HOU@PIT",
+      "label": "HOU @ PIT (SNF, Sun 5:20 PM PT)",
+      "day": "Sun",
+      "date": "2026-12-06",
+      "westgate": "HOU -2.5",
+      "market": "",
+      "our": "HOU -2.5",
+      "gap": 0.0,
+      "tier": "Card",
+      "pick": "PIT +2.5",
+      "note": "Coin flip (model edge 0.01 to PIT)."
+    },
+    {
+      "game": "DAL@SEA",
+      "label": "DAL @ SEA (MNF, Mon 5:15 PM PT)",
+      "day": "Mon",
+      "date": "2026-12-07",
+      "westgate": "SEA -6.5",
+      "market": "",
+      "our": "SEA -6.9",
+      "gap": 0.4,
+      "tier": "Card",
+      "pick": "SEA -6.5",
+      "note": "MNF. DAL/SEA injury reports not out yet; numbers unchanged from Tuesday. Near coin flip."
+    }
+  ],
+  "missing": [
+    "The Week 13 Thursday Short is not posted yet. The video slot stays empty until a follow-up adds a verified YouTube ID.",
+    "Vector numbers are provisional: Thursday injury update uses Wednesday practice reports (Thursday reports for Sunday games not out yet; DAL/SEA reports not out). Not a fully reconciled rerun.",
+    "The Tuesday Dec 1 board was a provisional market board. This Thursday card is the first card on the Westgate Week 13 sheet and is the card of record.",
+    "MIA +16.5 is model side only, not a recommendation. It stays on the full card and is not a Best Bet, a Lean, or the TNF highlight.",
+    "Tiers are confidence labels, not proven probabilities. Thursday picks, Saturday update. Entertainment only, not betting advice."
+  ]
+}

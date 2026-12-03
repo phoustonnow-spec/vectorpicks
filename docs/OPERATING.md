@@ -51,7 +51,20 @@ Keep the week's source files in the repo. A copy in Google Drive is a backup, no
 
 ## What failed this week
 
-Report it in the pull request. For Dec 2, 2026 the Wednesday AI board is the Westgate SuperContest Week 13 sheet (PDF created Wed Dec 2, 10:43 AM PT). 14 games, all pending. Claude, Gemini, and ChatGPT each answered all 14 games, three Best Bets, and a ranked top 5. Grok has no answer this week: Expert mode requires a paid plan on this account, and two Fast-mode tries failed before any answer. Nothing was filled in for Grok. ChatGPT's KC @ LAR pick is written "KC +2.5", which is not a number on this board (the line is KC -2.5). It is shown as written and flagged, not corrected. Vector's sides are leans from the Tuesday model update with Wednesday injury news applied. Vector's top 5 is provisional (LAR +2.5, ATL +5.5, CAR +6.5, NO +6.5, NYG +6.5) and it has no Best Bets. The weekly card, the record, the rankings, and the home card stay the Tuesday Dec 1 package: Week 13 card still pending, Week 12 final 6-8-2. Entertainment only, not betting advice.
+Report it in the pull request. For Dec 3, 2026 the Thursday card is the Westgate SuperContest Week 13 selection sheet (official PDF created Wed Dec 2, 2026 10:43 AM PT; read Thu Dec 3 8:27 AM PT). Stamp: Thu Dec 3, 2026 8:35 AM PT. 14 games, all pending. Best Bet is LAR +2.5. Leans are ATL +5.5, NO +6.5, and NE +9.5. MIA +16.5 stays model side only, not a recommendation, and stays on the full card. The Tuesday Dec 1 board was a provisional market board and is kept only as history. Week 12 stays the Wednesday Nov 25 card, final 6-8-2. Tracked weeks stay Best Bets 13-10-0 (+3u), Leans 19-26-0 (−7u), Card tier 15-20-3 (−5u), full card 48-57-3 (−9u), now with 14 Week 13 rows pending (1 Best Bet, 3 Leans, 10 Card). The Week 13 power rankings from Tuesday stay, including the Tue Dec 1, 2026 8:59 AM PT note in the rankings file. The Thursday Short video slot is empty. Open gaps:
+
+- The Week 13 Thursday Short is not posted. video_url is empty and nothing is rendered. A follow-up adds it only after a verified YouTube ID.
+- Vector numbers are provisional: Wednesday practice reports, not a fully reconciled rerun. Thursday reports for Sunday games are not out. DAL/SEA reports are not out.
+- The market has moved to LAR +1.5 since the sheet posted. The card of record stays the Westgate sheet, KC −2.5 / LAR +2.5.
+- MIA +16.5 is model side only, not a recommendation.
+- Tiers are confidence labels, not proven probabilities.
+- Thursday picks, Saturday update.
+- Week 12 Saturday notes stay off the graded rows.
+- The Wednesday AI board stays its own board. Grok still has no answer. ChatGPT's "KC +2.5" stays as written.
+- Week 4's 13 unpublished model sides stay off the record.
+- Entertainment only, not betting advice.
+
+For Dec 2, 2026 the Wednesday AI board is the Westgate SuperContest Week 13 sheet (PDF created Wed Dec 2, 10:43 AM PT). 14 games, all pending. Claude, Gemini, and ChatGPT each answered all 14 games, three Best Bets, and a ranked top 5. Grok has no answer this week: Expert mode requires a paid plan on this account, and two Fast-mode tries failed before any answer. Nothing was filled in for Grok. ChatGPT's KC @ LAR pick is written "KC +2.5", which is not a number on this board (the line is KC -2.5). It is shown as written and flagged, not corrected. Vector's sides are leans from the Tuesday model update with Wednesday injury news applied. Vector's top 5 is provisional (LAR +2.5, ATL +5.5, CAR +6.5, NO +6.5, NYG +6.5) and it has no Best Bets. The weekly card, the record, the rankings, and the home card stay the Tuesday Dec 1 package: Week 13 card still pending, Week 12 final 6-8-2. Entertainment only, not betting advice.
 
 For Dec 1, 2026 the Tuesday package grades Week 12 complete and posts Week 13 power rankings. Week 12 is 16 of 16 at the Wednesday Nov 25 contest lines: full card 6-8-2, Best Bets 0-0-0, Leans 2-1-0 (LAR −2.5 win, IND +7 win, ATL +7 loss), Card 4-7-2. Monday night is CAR 38, TB 20 (TB −3 lost). Pushes are NO +10 and SEA +3. Tracked weeks are Best Bets 13-10-0 (+3u), Leans 19-26-0 (−7u), Card tier 15-20-3 (−5u), full card 48-57-3 (−9u), including the Week 5 Hold 1-0 and Provisional 0-1. The Week 13 contest sheet was not posted as of Tue Dec 1, 2026 8:59 AM PT, so there is no Week 13 card and no Week 13 line. Open gaps:
 
