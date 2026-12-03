@@ -602,6 +602,28 @@
         "The Wednesday AI board stays its own board",
         "Entertainment only, not betting advice"
       ]
+    },
+    {
+      "week": 13,
+      "season": 2026,
+      "published_at_pt": "2026-12-03",
+      "dedup_key": "2026-w13-thursday-short",
+      "source": "Public YouTube Short https://www.youtube.com/shorts/LsvJ61LLLmY on Vector Picks, title Week 13 NFL AI Picks: LAR +2.5 Best Bet Tonight (KC @ LAR) | Week 12 Recap. The earlier Shorts stay listed.",
+      "included": [
+        "Week 13 Thursday YouTube Short on the home Latest Short",
+        "Same Short listed first on the Shorts page",
+        "Earlier Shorts kept"
+      ],
+      "public_video_ids": [
+        "LsvJ61LLLmY"
+      ],
+      "never_embed": [
+        "cXnzFQPN7mE"
+      ],
+      "gaps": [
+        "The Short is the published Thursday card. It is not a line change.",
+        "Entertainment only, not betting advice"
+      ]
     }
   ]
 }
