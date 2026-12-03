@@ -115,17 +115,15 @@ def test_built_pages():
     assert "Vector power rankings entering Week 10" not in home
     assert "Vector power rankings entering Week 11" not in home
     shorts = open(os.path.join(root, "shorts.html"), encoding="utf-8").read()
-    assert "vrJB_xGHe2o" in home and 'data-yt="vrJB_xGHe2o"' in home
-    assert "0NC66TPywiY" in home and 'data-yt="0NC66TPywiY"' not in home
-    assert "VMwVPQtbbeo" in home and 'data-yt="VMwVPQtbbeo"' not in home
+    assert "LsvJ61LLLmY" in home and 'data-yt="LsvJ61LLLmY"' in home
+    assert "Week 13 NFL AI Picks: LAR +2.5 Best Bet Tonight (KC @ LAR) | Week 12 Recap" in home
+    assert 'data-yt="vrJB_xGHe2o"' not in home and 'data-yt="0NC66TPywiY"' not in home and 'data-yt="VMwVPQtbbeo"' not in home
     assert 'data-yt="aXnadwU-Z7U"' not in home and 'data-yt="Qd7DWqq_jy8"' not in home
-    assert "Week 12 Westgate SuperContest Top 5 Leaders" in home and "Seahawks &amp; Patriots on 3 of 5" in home
-    assert "Also this week" in home
-    assert "Week 12 Saturday Update: Purdy Out, SEA +3 Now a Best Bet | Vector Picks #Shorts" in home
-    assert "Week 12 NFL AI Picks: LAR -2.5 Tonight (GB @ LAR) | Week 11 Recap" in home
     assert "Entertainment only, not betting advice" in home
     assert "MATTLEGEND27-1 34-16" in shorts and "RJ551155-3 33-17" in shorts and "TB +7 (4 of 5)" in shorts
     assert "Contest-leader rows are not Vector picks" in shorts
+    assert "LsvJ61LLLmY" in shorts and shorts.find("LsvJ61LLLmY") < shorts.find("vrJB_xGHe2o")
+    assert "Week 13 NFL AI Picks: LAR +2.5 Best Bet Tonight (KC @ LAR) | Week 12 Recap" in shorts
     assert "vrJB_xGHe2o" in shorts and shorts.find("vrJB_xGHe2o") < shorts.find("0NC66TPywiY")
     assert "TEAM SNOOZE-1 36-19" in shorts and "NEOPOLITAN-1 36-18-1" in shorts and "RIGGED NFL-1 37-17-1" in shorts
     assert "SEA +3 and NE +1.5 (3 of 5 each)" in shorts
