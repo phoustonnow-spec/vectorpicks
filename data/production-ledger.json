@@ -571,6 +571,37 @@
         "The record is the audited tracker since Week 3, not a full-season total",
         "Entertainment only, not betting advice"
       ]
+    },
+    {
+      "week": 13,
+      "season": 2026,
+      "published_at_pt": "2026-12-03",
+      "dedup_key": "2026-w13-thursday-westgate",
+      "source": "Thursday Dec 3, 2026 card, as of Thu Dec 3, 2026 8:35 AM PT. Westgate SuperContest Week 13 selection sheet, official PDF created Wed Dec 2, 2026 10:43 AM PT, read Thu Dec 3 8:27 AM PT. No Thursday Short yet.",
+      "included": [
+        "Week 13 card, a side on every game, all 14 pending",
+        "Best Bet LAR +2.5 vs KC",
+        "Leans ATL +5.5, NO +6.5, and NE +9.5",
+        "MIA +16.5 stays model side only, not a recommendation, and stays on the full card",
+        "Week 12 stays the Wednesday Nov 25 card, final 6-8-2",
+        "Tracked weeks stay 13-10-0, 19-26-0, 15-20-3, 48-57-3, with 14 Week 13 rows pending",
+        "Official Westgate Week 12 standings",
+        "Week 13 power rankings kept from Tuesday, including the Tue Dec 1, 2026 8:59 AM PT note"
+      ],
+      "public_video_ids": [],
+      "never_embed": [
+        "cXnzFQPN7mE"
+      ],
+      "gaps": [
+        "Week 13 Thursday Short is not posted; the video slot is empty",
+        "Vector numbers are provisional and not a fully reconciled rerun",
+        "Thursday reports for Sunday games are not out; DAL/SEA reports are not out",
+        "MIA +16.5 is model side only, not a recommendation",
+        "The market move to LAR +1.5 is not the card of record",
+        "Week 12 Saturday notes stay off the graded rows",
+        "The Wednesday AI board stays its own board",
+        "Entertainment only, not betting advice"
+      ]
     }
   ]
 }
