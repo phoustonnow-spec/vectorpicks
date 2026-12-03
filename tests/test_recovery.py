@@ -115,13 +115,24 @@ def test_built_pages():
     assert "Vector power rankings entering Week 10" not in home
     assert "Vector power rankings entering Week 11" not in home
     shorts = open(os.path.join(root, "shorts.html"), encoding="utf-8").read()
-    assert "LsvJ61LLLmY" in home and 'data-yt="LsvJ61LLLmY"' in home
+    assert "Mpd8tQDqli0" in home and 'data-yt="Mpd8tQDqli0"' in home
+    assert "AI predicts TNF: Rams 23, Chiefs 21 | Vector Picks" in home
+    assert 'data-yt="LsvJ61LLLmY"' not in home
+    assert "Also this week" in home and "https://www.youtube.com/shorts/LsvJ61LLLmY" in home
     assert "Week 13 NFL AI Picks: LAR +2.5 Best Bet Tonight (KC @ LAR) | Week 12 Recap" in home
     assert 'data-yt="vrJB_xGHe2o"' not in home and 'data-yt="0NC66TPywiY"' not in home and 'data-yt="VMwVPQtbbeo"' not in home
     assert 'data-yt="aXnadwU-Z7U"' not in home and 'data-yt="Qd7DWqq_jy8"' not in home
     assert "Entertainment only, not betting advice" in home
     assert "MATTLEGEND27-1 34-16" in shorts and "RJ551155-3 33-17" in shorts and "TB +7 (4 of 5)" in shorts
     assert "Contest-leader rows are not Vector picks" in shorts
+    assert "Mpd8tQDqli0" in shorts and shorts.find("Mpd8tQDqli0") < shorts.find("LsvJ61LLLmY")
+    assert "youtube-nocookie.com/embed/Mpd8tQDqli0" in shorts
+    assert "https://www.tiktok.com/@vector_picks/video/7715226960770731278" in shorts
+    assert "AI predicts TNF: Rams 23, Chiefs 21 | Vector Picks" in shorts
+    pred_card = shorts.split("youtube-nocookie.com/embed/Mpd8tQDqli0", 1)[1].split('<div class="short">', 1)[0]
+    for bad in ("spread", "odds", "vegas", "westgate", "best bet", "21+"):
+        assert bad not in pred_card.lower()
+    assert "Mpd8tQDqli0" not in card
     assert "LsvJ61LLLmY" in shorts and shorts.find("LsvJ61LLLmY") < shorts.find("vrJB_xGHe2o")
     assert "Week 13 NFL AI Picks: LAR +2.5 Best Bet Tonight (KC @ LAR) | Week 12 Recap" in shorts
     assert "vrJB_xGHe2o" in shorts and shorts.find("vrJB_xGHe2o") < shorts.find("0NC66TPywiY")

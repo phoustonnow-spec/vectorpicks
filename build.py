@@ -5575,8 +5575,8 @@ def validate_week13():
         "<b>SEA</b></td><td>5.2</td><td>4</td><td class=\"pos\">+2</td>",
         "<b>NE</b></td><td>\u22120.6</td><td>24</td><td class=\"pos\">+7</td>",
         "<b>MIA</b></td><td>\u221210.6</td><td>31</td><td class=\"neg\">\u22121</td>",
-        'data-yt="LsvJ61LLLmY"',
-        "Week 13 NFL AI Picks: LAR +2.5 Best Bet Tonight (KC @ LAR) | Week 12 Recap",
+        'data-yt="Mpd8tQDqli0"',
+        "AI predicts TNF: Rams 23, Chiefs 21 | Vector Picks",
         "Entertainment only, not betting advice.",
     ):
         if needle not in home:
@@ -5608,8 +5608,17 @@ def validate_week13():
     ranking = home.split('id="rankings"', 1)[-1].split("</section>", 1)[0]
     if ranking.count('<td class="rank">') != 32:
         raise SystemExit("home rankings are not 1 through 32")
-    if 'data-yt="LsvJ61LLLmY"' not in home or 'data-yt="vrJB_xGHe2o"' in home or 'data-yt="0NC66TPywiY"' in home or 'data-yt="VMwVPQtbbeo"' in home:
-        raise SystemExit("home latest Short is not the Week 13 Thursday Short")
+    if 'data-yt="Mpd8tQDqli0"' not in home or 'data-yt="LsvJ61LLLmY"' in home or 'data-yt="vrJB_xGHe2o"' in home or 'data-yt="0NC66TPywiY"' in home or 'data-yt="VMwVPQtbbeo"' in home:
+        raise SystemExit("home latest Short is not the TNF predictions Short")
+    short_panel = home.split('class="panel home-short"', 1)[1].split("</section>", 1)[0]
+    caption = short_panel.split('<p class="muted">', 1)[1].split("</p>", 1)[0]
+    if caption != "AI predicts TNF: Rams 23, Chiefs 21 | Vector Picks":
+        raise SystemExit("home Latest Short title is not the predictions Short")
+    for bad in ("spread", "odds", "vegas", "westgate", "best bet", "21+"):
+        if bad in caption.lower():
+            raise SystemExit(f"predictions Short title includes {bad}")
+    if "Also this week" not in short_panel or "https://www.youtube.com/shorts/LsvJ61LLLmY" not in short_panel:
+        raise SystemExit("home dropped the earlier Thursday Short")
     tnf = home.split('id="tnf"', 1)[1].split("</div>", 1)[0]
     if "LAR +2.5" not in tnf or "Best Bet" not in tnf or "KC @ LAR" not in tnf or "MIA" in tnf or "ATL" in tnf:
         raise SystemExit("home TNF is not LAR +2.5 Best Bet")
@@ -5878,11 +5887,33 @@ def validate_week13():
         raise SystemExit("Week 12 AI archive was graded or dropped")
     if "Partial board" in w12_ai or "No answer this week" in w12_ai or "Wed Dec 2, 2026" in w12_ai:
         raise SystemExit("Week 12 AI archive picked up the Week 13 board")
-    for vid in ("LsvJ61LLLmY", "vrJB_xGHe2o", "0NC66TPywiY", "VMwVPQtbbeo", "aXnadwU-Z7U", "Qd7DWqq_jy8", "LqjTjbZOWb4", "8cZ7qpdWyvU", "fvn8h67Mze0", "1cY3MSjjkzE", "4-NrBHuRlUE"):
+    for vid in ("Mpd8tQDqli0", "LsvJ61LLLmY", "vrJB_xGHe2o", "0NC66TPywiY", "VMwVPQtbbeo", "aXnadwU-Z7U", "Qd7DWqq_jy8", "LqjTjbZOWb4", "8cZ7qpdWyvU", "fvn8h67Mze0", "1cY3MSjjkzE", "4-NrBHuRlUE"):
         if vid not in shorts:
             raise SystemExit(f"shorts page dropped {vid}")
-    if shorts.find("LsvJ61LLLmY") > shorts.find("vrJB_xGHe2o") or shorts.find("vrJB_xGHe2o") > shorts.find("0NC66TPywiY") or shorts.find("0NC66TPywiY") > shorts.find("VMwVPQtbbeo"):
-        raise SystemExit("Week 13 Thursday Short is not ahead of the Week 12 archive")
+    if shorts.find("Mpd8tQDqli0") > shorts.find("LsvJ61LLLmY") or shorts.find("LsvJ61LLLmY") > shorts.find("vrJB_xGHe2o") or shorts.find("vrJB_xGHe2o") > shorts.find("0NC66TPywiY") or shorts.find("0NC66TPywiY") > shorts.find("VMwVPQtbbeo"):
+        raise SystemExit("TNF predictions Short is not ahead of the Thursday Short and the Week 12 archive")
+    pred_card = shorts.split("youtube-nocookie.com/embed/Mpd8tQDqli0", 1)[1].split('<div class="short">', 1)[0]
+    if "AI predicts TNF: Rams 23, Chiefs 21 | Vector Picks" not in pred_card or "7715226960770731278" not in pred_card:
+        raise SystemExit("predictions Short embed or TikTok link is missing")
+    for bad in ("spread", "odds", "vegas", "westgate", "best bet", "21+"):
+        if bad in pred_card.lower():
+            raise SystemExit(f"predictions Short caption includes {bad}")
+    if "Mpd8tQDqli0" in card:
+        raise SystemExit("Week 13 card picked up the predictions Short")
+    listed = json.load(open(os.path.join(DATA, "shorts.json")))["shorts"]
+    if "Mpd8tQDqli0" not in (listed[0].get("youtube_url") or "") or "LsvJ61LLLmY" not in (listed[1].get("youtube_url") or ""):
+        raise SystemExit("shorts.json order is not the predictions Short, then the Thursday Short")
+    pred_row = listed[0]
+    if pred_row.get("title") != "AI predicts TNF: Rams 23, Chiefs 21 | Vector Picks":
+        raise SystemExit("predictions Short title does not match the public video")
+    if pred_row.get("tiktok_url") != "https://www.tiktok.com/@vector_picks/video/7715226960770731278":
+        raise SystemExit("predictions Short TikTok link does not match")
+    if pred_row.get("date") != "2026-12-03" or int(pred_row.get("week") or 0) != 13:
+        raise SystemExit("predictions Short date or week is wrong")
+    label = (pred_row.get("title") or "") + " " + (pred_row.get("note") or "")
+    for bad in ("spread", "odds", "vegas", "westgate", "best bet", "21+"):
+        if bad in label.lower():
+            raise SystemExit(f"predictions Short label includes {bad}")
     if "NO +10 pushed, NO 9, CIN 19" not in shorts or "cXnzFQPN7mE" in home + card + shorts:
         raise SystemExit("leaders note was not graded, or a private video was published")
     week12 = json.load(open(os.path.join(DATA, "rankings", "2026-w12.json")))

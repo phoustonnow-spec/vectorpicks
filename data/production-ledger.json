@@ -624,6 +624,29 @@
         "The Short is the published Thursday card. It is not a line change.",
         "Entertainment only, not betting advice"
       ]
+    },
+    {
+      "week": 13,
+      "season": 2026,
+      "published_at_pt": "2026-12-03",
+      "dedup_key": "2026-w13-tnf-predictions-short",
+      "source": "Public YouTube Short https://www.youtube.com/shorts/Mpd8tQDqli0 on Vector Picks, title AI predicts TNF: Rams 23, Chiefs 21 | Vector Picks. Public TikTok https://www.tiktok.com/@vector_picks/video/7715226960770731278. Predictions only. The earlier Thursday Short stays listed.",
+      "included": [
+        "Predictions-only TNF YouTube Short on the home Latest Short",
+        "Same Short listed first on the Shorts page, with the TikTok link",
+        "Earlier Thursday Short kept on the Shorts page"
+      ],
+      "public_video_ids": [
+        "Mpd8tQDqli0"
+      ],
+      "never_embed": [
+        "cXnzFQPN7mE"
+      ],
+      "gaps": [
+        "This Short is a score prediction. It does not change the Thursday card.",
+        "The Week 13 card video slot stays empty",
+        "Entertainment only, not betting advice"
+      ]
     }
   ]
 }
