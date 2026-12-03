@@ -84,13 +84,20 @@ HOME_MARKERS = (
     "&middot; 10 pending",
     "&middot; 14 pending",
     "Tracked weeks",
+    "Mpd8tQDqli0",
+    'data-yt="Mpd8tQDqli0"',
+    "AI predicts TNF: Rams 23, Chiefs 21 | Vector Picks",
+    "Also this week",
     "LsvJ61LLLmY",
-    'data-yt="LsvJ61LLLmY"',
     "Week 13 NFL AI Picks: LAR +2.5 Best Bet Tonight (KC @ LAR) | Week 12 Recap",
     "Entertainment only, not betting advice",
     "Entertainment and opinion only. Not betting advice.",
 )
 SHORTS_MARKERS = (
+    "Mpd8tQDqli0",
+    "youtube-nocookie.com/embed/Mpd8tQDqli0",
+    "AI predicts TNF: Rams 23, Chiefs 21 | Vector Picks",
+    "https://www.tiktok.com/@vector_picks/video/7715226960770731278",
     "LsvJ61LLLmY",
     "Week 13 NFL AI Picks: LAR +2.5 Best Bet Tonight (KC @ LAR) | Week 12 Recap",
     "vrJB_xGHe2o",
@@ -382,7 +389,7 @@ STALE = (
 
 
 def fetch(url):
-    bust = url + ("&" if "?" in url else "?") + "cb=20261203w13short"
+    bust = url + ("&" if "?" in url else "?") + "cb=20261203tnfpred"
     request = urllib.request.Request(bust, headers={
         "Cache-Control": "no-cache",
         "Pragma": "no-cache",
@@ -435,8 +442,8 @@ def check(name, status, body, markers):
         or "MIA +16.5" not in card_table
     ):
         present.append("Week 13 card is not 14 pending rows at the Westgate lines")
-    if name == "homepage" and ('data-yt="LsvJ61LLLmY"' not in body or 'data-yt="vrJB_xGHe2o"' in body or 'data-yt="0NC66TPywiY"' in body or 'data-yt="VMwVPQtbbeo"' in body or 'data-yt="aXnadwU-Z7U"' in body or 'data-yt="Qd7DWqq_jy8"' in body):
-        present.append("home latest Short is not the Week 13 Thursday Short")
+    if name == "homepage" and ('data-yt="Mpd8tQDqli0"' not in body or 'data-yt="LsvJ61LLLmY"' in body or 'data-yt="vrJB_xGHe2o"' in body or 'data-yt="0NC66TPywiY"' in body or 'data-yt="VMwVPQtbbeo"' in body or 'data-yt="aXnadwU-Z7U"' in body or 'data-yt="Qd7DWqq_jy8"' in body):
+        present.append("home latest Short is not the TNF predictions Short")
     if name == "card":
         hero = body.split('id="tnf"', 1)[0]
         if "/shorts/" in hero or "/shorts/" in body:
@@ -499,7 +506,8 @@ def check(name, status, body, markers):
     if name == "week10-card" and ("Week 11" in body or "IND +12.5" in body or "WAS +6.5" in body or "LqjTjbZOWb4" in body or "aXnadwU-Z7U" in body):
         present.append("week 11 card leaked into the week 10 archive")
     order_bad = name == "shorts" and (
-        body.find("LsvJ61LLLmY") > body.find("vrJB_xGHe2o")
+        body.find("Mpd8tQDqli0") > body.find("LsvJ61LLLmY")
+        or body.find("LsvJ61LLLmY") > body.find("vrJB_xGHe2o")
         or body.find("vrJB_xGHe2o") > body.find("0NC66TPywiY")
         or body.find("0NC66TPywiY") > body.find("VMwVPQtbbeo")
         or body.find("VMwVPQtbbeo") > body.find("aXnadwU-Z7U")
@@ -520,7 +528,7 @@ def check(name, status, body, markers):
         if present:
             print("forbidden: " + ", ".join(present))
         if order_bad:
-            print("Week 12 leaders Short is not before the Saturday, Wednesday, and older Shorts")
+            print("TNF predictions Short is not before the Thursday Short and the older Shorts")
         return False
     print(f"Live {name} contains the expected markers.")
     return True
