@@ -1,0 +1,20 @@
+{
+  "captured": "2026-12-05",
+  "timezone": "source times are ESPN competition timestamps; card dates stay the US game date",
+  "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?week=13&seasontype=2&dates=2026",
+  "note": "Fetched Sat Dec 5, 2026 9:19 AM PT. KC @ LAR is final, KC 17, LAR 10, STATUS_FINAL. The other Week 13 games were still pregame and are not given scores here.",
+  "weeks": {
+    "13": [
+      {
+        "game": "KC@LAR",
+        "away_abbr": "KC",
+        "home_abbr": "LAR",
+        "away_score": 17,
+        "home_score": 10,
+        "state": "post",
+        "detail": "Final",
+        "final": "KC 17, LAR 10"
+      }
+    ]
+  }
+}
