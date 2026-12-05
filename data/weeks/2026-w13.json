@@ -54,6 +54,9 @@
     "best_bets": [
       "LAR +2.5 vs KC (TNF Thu)"
     ],
+    "card_label": "Thursday card",
+    "best_bets_heading": "Thursday card",
+    "best_bets_note": "Thursday card preserved. LAR +2.5 lost, KC 17, LAR 10. The Saturday update has no Best Bet.",
     "leans": [
       "ATL +5.5 vs DET",
       "NO +6.5 vs GB (backup QB Rattler; never a Best Bet)",
@@ -264,11 +267,309 @@
       "note": "MNF. DAL/SEA injury reports not out yet; numbers unchanged from Tuesday. Near coin flip."
     }
   ],
+  "saturday_update":   {
+    "as_of": "Sat Dec 5, 2026 ~9:30 AM PT",
+    "title": "Saturday update (Dec 5, 2026)",
+    "folded_into_grades": false,
+    "latest_on_card": true,
+    "embed_on_card": true,
+    "preserve_label": true,
+    "prior_card": "Thursday",
+    "prior_short_label": "Thursday Short",
+    "line_of_record": "Westgate SuperContest Week 13 selection sheet (fixed contest lines; official PDF created Wed Dec 2, 2026)",
+    "model_note": "Vector numbers: Thursday model build with Saturday official injury statuses (Friday final reports) applied player by player; only the injury layer changed. Monday's DAL @ SEA uses Thursday practice reports only. Every game has a side; no passes. Tiers are confidence labels, not proven probabilities.",
+    "disclaimer": "Entertainment only. Not betting advice. AI-generated voice and opinions.",
+    "tnf_result": {
+      "game": "KC @ LAR",
+      "final": "KC 17, LAR 10",
+      "thursday_pick": "LAR +2.5",
+      "westgate": "KC -2.5",
+      "tier": "Best Bet",
+      "result": "LOSS",
+      "source": "ESPN final score, checked Sat Dec 5, 2026 9:19 AM PT"
+    },
+    "best_bets": [],
+    "best_bets_heading": "No Saturday Best Bet - 4 Leans",
+    "best_bets_note": "No Saturday Best Bet. Thursday's Best Bet (LAR +2.5) lost.",
+    "leans": [
+      "ATL +5.5 vs DET (Penix questionable)",
+      "NO +6.5 vs GB (backup QB Rattler; never a Best Bet)",
+      "NE +9.5 vs BUF (backup QB DeVito; never a Best Bet)",
+      "CAR +6.5 at MIN (new)"
+    ],
+    "model_only_not_recommended": [
+      "MIA +16.5 at DEN"
+    ],
+    "card_columns": [
+      "game",
+      "kickoff",
+      "westgate_line",
+      "our_spread",
+      "pick",
+      "gap",
+      "tier",
+      "thursday_pick",
+      "thursday_tier",
+      "thursday_gap",
+      "note"
+    ],
+    "card": [
+      [
+        "LAC @ TB",
+        "TB -7",
+        "TB -6.4",
+        "LAC +7",
+        0.6,
+        "Card",
+        "LAC +7",
+        "Card",
+        0.0,
+        "Justin Herbert cleared the concussion protocol and practiced fully Friday (listed questionable, expected to start). Chargers G Logan Taylor and LB Daiyan Henley are out. Thin edge.",
+        "Sun 10:00 AM PT"
+      ],
+      [
+        "SF @ NYG",
+        "SF -6.5",
+        "SF -3.9",
+        "NYG +6.5",
+        2.6,
+        "Card",
+        "NYG +6.5",
+        "Card",
+        2.8,
+        "Brock Purdy was cleared from his ankle injury but did not travel Friday for a personal reason and is listed questionable; we price him 50/50. If he plays, the edge is thin; if not, it grows. 49ers WR Deebo Samuel is out; Giants RB Cam Skattebo is out.",
+        "Sun 10:00 AM PT"
+      ],
+      [
+        "JAX @ CHI",
+        "CHI -3.5",
+        "CHI -3.5",
+        "CHI -3.5",
+        0.0,
+        "Card",
+        "JAX +3.5",
+        "Card",
+        0.1,
+        "Side change, coin flip: Bears RT Darnell Wright questionable after missing Friday practice and TE Colston Loveland out; Jaguars lose RB Bhayshul Tuten, TE Brenton Strange and WR Parker Washington. Our number is Chicago by 3.5, right on the line.",
+        "Sun 10:00 AM PT"
+      ],
+      [
+        "GB @ NO",
+        "GB -6.5",
+        "GB -3.1",
+        "NO +6.5",
+        3.4,
+        "Lean",
+        "NO +6.5",
+        "Lean",
+        3.5,
+        "Spencer Rattler starts for New Orleans (Tyler Shough out). Saints tackles cleared. Backup QB: Lean cap, never a Best Bet.",
+        "Sun 10:00 AM PT"
+      ],
+      [
+        "DET @ ATL",
+        "DET -5.5",
+        "DET -2.2",
+        "ATL +5.5",
+        3.3,
+        "Lean",
+        "ATL +5.5",
+        "Lean",
+        4.6,
+        "Michael Penix Jr. is questionable (back, no practice Friday); Andy Dalton starts if he cannot. We price Penix 50/50, which cut the gap from 4.6 to 3.3. Lean, not a Best Bet.",
+        "Sun 10:00 AM PT"
+      ],
+      [
+        "CIN @ CLE",
+        "CIN -6.5",
+        "CIN -6.2",
+        "CLE +6.5",
+        0.3,
+        "Card",
+        "CIN -6.5",
+        "Card",
+        0.1,
+        "Side change, coin flip: Browns DT Mason Graham, T Tytus Howard and G Elgton Jenkins have no designation; Joe Burrow questionable but expected to play. Our number Bengals by 6.2 against a 6.5 line.",
+        "Sun 10:00 AM PT"
+      ],
+      [
+        "WAS @ TEN",
+        "WAS -4.5",
+        "WAS -5.4",
+        "WAS -4.5",
+        0.9,
+        "Card",
+        "TEN +4.5",
+        "Card",
+        2.0,
+        "Side change: the Titans ruled out T Dan Moore Jr., G Jackson Slater, G Chandler Zavala and WR Chimere Dike; Washington WR Stefon Diggs and T Sam Cosmi have no designation. Our number moved from Washington by 2.5 to Washington by 5.4.",
+        "Sun 10:00 AM PT"
+      ],
+      [
+        "MIA @ DEN",
+        "DEN -16.5",
+        "DEN -16.2",
+        "MIA +16.5",
+        0.3,
+        "Card",
+        "MIA +16.5",
+        "Card",
+        0.3,
+        "Model side only, not a recommendation (Miami excluded). Near coin flip.",
+        "Sun 1:05 PM PT"
+      ],
+      [
+        "PHI @ ARI",
+        "PHI -4.5",
+        "PHI -1.7",
+        "ARI +4.5",
+        2.8,
+        "Card",
+        "ARI +4.5",
+        "Card",
+        2.6,
+        "Kedon Slovis makes his first NFL start (Carson Beck out). Arizona interior linemen cleared. Bottom-tier defense underdog with a first-time starter: Card only.",
+        "Sun 1:05 PM PT"
+      ],
+      [
+        "BUF @ NE",
+        "BUF -9.5",
+        "BUF -4.7",
+        "NE +9.5",
+        4.8,
+        "Lean",
+        "NE +9.5",
+        "Lean",
+        3.9,
+        "Tommy DeVito starts (Drake Maye out). Patriots CB Carlton Davis and DT Christian Barmore out. Backup QB: Lean cap, never a Best Bet.",
+        "Sun 1:25 PM PT"
+      ],
+      [
+        "CAR @ MIN",
+        "MIN -6.5",
+        "MIN -3.0",
+        "CAR +6.5",
+        3.5,
+        "Lean",
+        "CAR +6.5",
+        "Card",
+        2.7,
+        "Up to a Lean (gap 2.7 to 3.5): Panthers RB Chuba Hubbard and TE Darren Waller have no designation; Vikings LT Christian Darrisaw questionable after missing Friday, LB Blake Cashman and CB Isaiah Rodgers out.",
+        "Sun 1:25 PM PT"
+      ],
+      [
+        "HOU @ PIT",
+        "HOU -2.5",
+        "HOU -1.6",
+        "PIT +2.5",
+        0.9,
+        "Card",
+        "PIT +2.5",
+        "Card",
+        0.0,
+        "Texans DE Danielle Hunter out; Steelers CB Jalen Ramsey has no designation. Edge on Pittsburgh grew to 0.9. Sunday night.",
+        "SNF Sun 5:20 PM PT"
+      ],
+      [
+        "DAL @ SEA",
+        "SEA -6.5",
+        "SEA -6.2",
+        "DAL +6.5",
+        0.3,
+        "Card",
+        "SEA -6.5",
+        "Card",
+        0.4,
+        "Side change, thin edge, provisional: Monday game, only Thursday practice reports so far (Seahawks WR Cooper Kupp and G Anthony Bradford did not practice). Bottom-tier defense underdog: Card only.",
+        "MNF Mon 12/7 5:15 PM PT"
+      ]
+    ],
+    "changes": {
+      "side_changes": [
+        {
+          "game": "JAX @ CHI",
+          "from": "JAX +3.5",
+          "to": "CHI -3.5",
+          "tier": "Card",
+          "reason": "Coin flip. Jaguars lose three offensive players; Bears RT Darnell Wright questionable. Our number Chicago by 3.5."
+        },
+        {
+          "game": "CIN @ CLE",
+          "from": "CIN -6.5",
+          "to": "CLE +6.5",
+          "tier": "Card",
+          "reason": "Coin flip. Three Browns starters cleared; our number Bengals by 6.2."
+        },
+        {
+          "game": "WAS @ TEN",
+          "from": "TEN +4.5",
+          "to": "WAS -4.5",
+          "tier": "Card",
+          "reason": "Titans ruled out three offensive linemen and WR Chimere Dike; our number Washington by 5.4."
+        },
+        {
+          "game": "DAL @ SEA",
+          "from": "SEA -6.5",
+          "to": "DAL +6.5",
+          "tier": "Card",
+          "reason": "Thin. Seahawks WR Cooper Kupp and G Anthony Bradford missed Thursday practice; Monday statuses still to come."
+        }
+      ],
+      "tier_changes": [
+        {
+          "game": "CAR @ MIN",
+          "from": "Card",
+          "to": "Lean",
+          "reason": "Panthers RB Chuba Hubbard and TE Darren Waller cleared; Vikings LT Darrisaw questionable, two defenders out. Gap 2.7 to 3.5."
+        }
+      ],
+      "note": "Thursday card preserved unchanged; graded results use the Thursday picks. The other eight games keep their Thursday sides and tiers."
+    },
+    "flags": [
+      "No Saturday Best Bet. Thursday's Best Bet LAR +2.5 lost.",
+      "Backup quarterbacks stay a Lean, never a Best Bet.",
+      "MIA +16.5 is model side only, not a recommendation. PHI stays off Best Bets and Leans.",
+      "Tiers are confidence labels, not proven probabilities.",
+      "Monday DAL @ SEA uses Thursday practice reports only."
+    ],
+    "key_injuries_official": [
+      "SF QB Brock Purdy questionable (personal; did not travel Friday); QB Mac Jones questionable (ankle); WR Deebo Samuel out",
+      "ATL QB Michael Penix Jr. questionable (back, did not practice Friday); Andy Dalton would start",
+      "LAC QB Justin Herbert questionable, full practice, cleared concussion protocol",
+      "ARI QB Carson Beck out; Kedon Slovis first start",
+      "NE QB Drake Maye out; Tommy DeVito starts",
+      "NO QB Tyler Shough out; Spencer Rattler starts",
+      "CIN QB Joe Burrow questionable (ankle), expected to play",
+      "TEN T Dan Moore Jr., G Jackson Slater, G Chandler Zavala, WR Chimere Dike out",
+      "HOU DE Danielle Hunter out"
+    ],
+    "season_tracker": {
+      "best_bets": "13-11",
+      "leans": "19-26",
+      "card_tier": "15-20-3",
+      "full_card": "48-58-3",
+      "note": "Weeks 3-13 through Thursday's game; passes excluded; includes Week 5 Hold 1-0 and Provisional 0-1. Graded at the Westgate line. Week 13 rows pending: 13."
+    },
+    "week_to_date": {
+      "graded": "1 of 14",
+      "full_card": "0-1",
+      "best_bets": "0-1",
+      "leans": "0-0",
+      "card": "0-0"
+    },
+    "video_url": "https://www.youtube.com/shorts/YyUakGWw4LM",
+    "video_title": "Week 13 Saturday Update: Purdy & Penix Questionable, 4 Leans | Vector Picks #Shorts",
+    "video_note": "Saturday Short URL added after publish (YyUakGWw4LM)",
+    "thursday_video_url": "https://www.youtube.com/shorts/LsvJ61LLLmY"
+  },
   "missing": [
     "The Week 13 Thursday Short is not posted yet. The video slot stays empty until a follow-up adds a verified YouTube ID.",
     "Vector numbers are provisional: Thursday injury update uses Wednesday practice reports (Thursday reports for Sunday games not out yet; DAL/SEA reports not out). Not a fully reconciled rerun.",
     "The Tuesday Dec 1 board was a provisional market board. This Thursday card is the first card on the Westgate Week 13 sheet and is the card of record.",
     "MIA +16.5 is model side only, not a recommendation. It stays on the full card and is not a Best Bet, a Lean, or the TNF highlight.",
-    "Tiers are confidence labels, not proven probabilities. Thursday picks, Saturday update. Entertainment only, not betting advice."
+    "Tiers are confidence labels, not proven probabilities. Thursday picks, Saturday update. Entertainment only, not betting advice.",
+    "Saturday update (Dec 5, 2026) is separate from the Thursday card. Thursday card preserved. Graded results use the Thursday picks. No Saturday Best Bet. Leans are ATL +5.5, NO +6.5, NE +9.5, and CAR +6.5 (Card to Lean on the Saturday card only). CHI -3.5 replaces JAX +3.5, CLE +6.5 replaces CIN -6.5, WAS -4.5 replaces TEN +4.5, and DAL +6.5 replaces SEA -6.5. Those Saturday sides are not folded into the graded rows.",
+    "Vector numbers: Thursday model build with Saturday official injury statuses applied player by player; only the injury layer changed. Monday's DAL @ SEA uses Thursday practice reports only. Tiers are confidence labels, not proven probabilities.",
+    "MIA and PHI stay off Best Bets, Leans, and highlights. MIA +16.5 remains model side only, not a recommendation."
   ]
 }

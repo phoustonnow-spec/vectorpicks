@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Check the live site after a merge. A local build is not a publish.
 
-Exit 0 only when https://www.vectorpicks.com serves the Thursday Dec 3 package:
-Week 13 card at the Westgate sheet (LAR +2.5 Best Bet, 14 pending),
-Week 12 final 6-8-2, tracked weeks 13-10 / 19-26 / 15-20-3 / 48-57-3
-with Week 13 pending, and the Week 13 rankings still posted.
+Exit 0 only when https://www.vectorpicks.com serves the Saturday Dec 5 package:
+Week 13 Thursday card preserved (LAR +2.5 Best Bet graded loss, KC 17, LAR 10),
+Saturday update with no Best Bet and 4 Leans, Week 12 final 6-8-2,
+tracked weeks 13-11 / 19-26 / 15-20-3 / 48-58-3 with 13 Week 13 rows pending,
+and the Week 13 rankings still posted.
 Exit 1 when production is still an older card or is missing a marker.
 
   python3 scripts/verify_live.py
@@ -30,7 +31,7 @@ LIVE_MARKERS = (
 )
 HOME_MARKERS = (
     "Week 13",
-    "Thursday, Dec 3, 2026 PT",
+    "Saturday, Dec 5, 2026 PT",
     "Thu Dec 3, 2026 8:35 AM PT",
     "Thursday Dec 3, 2026 card",
     'id="tnf"',
@@ -49,7 +50,12 @@ HOME_MARKERS = (
     "NE +9.5",
     "MIA +16.5",
     "Model side only, not a recommendation",
-    "14 games pending. Not graded.",
+    "1 of 14 graded. 13 games pending.",
+    "Saturday update (Dec 5, 2026)",
+    "No Saturday Best Bet - 4 Leans",
+    "KC 17, LAR 10",
+    "Thursday card",
+    "CAR +6.5 at MIN (new)",
     "Not a fully reconciled rerun.",
     "Tiers are confidence labels, not proven probabilities.",
     "Thursday picks, Saturday update.",
@@ -71,21 +77,23 @@ HOME_MARKERS = (
     "Injury adjustments are built player by player but remain provisional until Week 13 practice reports",
     "<b>BUF</b></td><td>5.6</td>",
     "<b>MIA</b></td><td>\u221210.6</td>",
-    "13-10-0",
+    "13-11-0",
     "19-26-0",
     "15-20-3",
-    "48-57-3",
-    "+3u",
+    "48-58-3",
+    "+2u",
     "-7u",
     "-5u",
-    "-9u",
-    "&middot; 1 pending",
+    "-10u",
+    "&middot; 0 pending",
     "&middot; 3 pending",
     "&middot; 10 pending",
-    "&middot; 14 pending",
+    "&middot; 13 pending",
     "Tracked weeks",
+    "YyUakGWw4LM",
+    'data-yt="YyUakGWw4LM"',
+    "Week 13 Saturday Update: Purdy &amp; Penix Questionable, 4 Leans | Vector Picks #Shorts",
     "Mpd8tQDqli0",
-    'data-yt="Mpd8tQDqli0"',
     "AI predicts TNF: Rams 23, Chiefs 21 | Vector Picks",
     "Also this week",
     "LsvJ61LLLmY",
@@ -94,6 +102,9 @@ HOME_MARKERS = (
     "Entertainment and opinion only. Not betting advice.",
 )
 SHORTS_MARKERS = (
+    "YyUakGWw4LM",
+    "youtube-nocookie.com/embed/YyUakGWw4LM",
+    "Week 13 Saturday Update: Purdy &amp; Penix Questionable, 4 Leans | Vector Picks #Shorts",
     "Mpd8tQDqli0",
     "youtube-nocookie.com/embed/Mpd8tQDqli0",
     "AI predicts TNF: Rams 23, Chiefs 21 | Vector Picks",
@@ -185,6 +196,12 @@ CARD_MARKERS = (
     "Tiers are confidence labels, not proven probabilities.",
     "Thursday picks, Saturday update.",
     "Entertainment only, not betting advice.",
+    "Saturday update (Dec 5, 2026)",
+    "No Saturday Best Bet - 4 Leans",
+    "Thursday card. Preserved unchanged.",
+    "YyUakGWw4LM",
+    "LsvJ61LLLmY",
+    "KC 17, LAR 10",
     "Week 12 final 6-8-2 (Best Bets 0-0-0, Leans 2-1-0, Card 4-7-2).",
     "CAR 38, TB 20",
     "TB -3 lost",
@@ -285,6 +302,11 @@ RECORD_MARKERS = (
     "19-26-0",
     "15-20-3",
     "48-57-3",
+    "48-58-3",
+    "13-11-0",
+    "+2u",
+    "-10u",
+    "KC 17, LAR 10",
     "-5u",
     "-9u",
     "CAR 38, TB 20",
@@ -294,10 +316,10 @@ RECORD_MARKERS = (
     "KC@LAR",
     "LAR +2.5",
     "MIA +16.5",
-    "&middot; 1 pending",
+    "&middot; 0 pending",
     "&middot; 3 pending",
     "&middot; 10 pending",
-    "&middot; 14 pending",
+    "&middot; 13 pending",
     "41-16-3",
     "BIG LIB-1",
 )
@@ -383,13 +405,12 @@ STALE = (
     "No Week 10 picks, edges, or line comparisons",
     "Week 10 Westgate card not posted yet",
     "Vector power rankings entering Week 10",
-    "1 of 14 graded",
     "11-9-0",
 )
 
 
 def fetch(url):
-    bust = url + ("&" if "?" in url else "?") + "cb=20261203tnfpred"
+    bust = url + ("&" if "?" in url else "?") + "cb=20261205sat"
     request = urllib.request.Request(bust, headers={
         "Cache-Control": "no-cache",
         "Pragma": "no-cache",
@@ -426,28 +447,34 @@ def check(name, status, body, markers):
         if "16 games pending. Not graded." in body or "1 of 16 graded. 15 games pending." in body or "5 of 16 graded" in body or "Week 12 so far" in body or "Week 12 to date" in body or "through Friday" in body or "18-25-0" in body or "45-51-1" in body:
             present.append("home still shows an in-progress Week 12 record")
         tnf = body.split('id="tnf"', 1)[-1].split("</div>", 1)[0]
-        if "LAR +2.5" not in tnf or "Best Bet" not in tnf or "KC @ LAR" not in tnf or "MIA" in tnf:
-            present.append("home TNF is not LAR +2.5 Best Bet")
+        if "LAR +2.5" not in tnf or "Best Bet" not in tnf or "KC @ LAR" not in tnf or "LOSS" not in tnf or "KC 17, LAR 10" not in tnf or "MIA" in tnf:
+            present.append("home TNF is not graded LAR +2.5 Best Bet loss")
         if "TB +7 at DET (QB status pending)" in body or "Vector numbers are provisional: injury layer still being reconciled" in body:
             present.append("home Week 11 block still reads as pending or provisional")
         if "Week 12 card pending" in body or "No Week 12 picks, edges, or line comparisons" in body or "Week 13 card pending" in body:
             present.append("home still says a card is unpublished")
     card_table = body.split("Full card: Market vs Our Spread", 1)[-1].split("</section>", 1)[0] if name == "card" else ""
     if name == "card" and (
-        card_table.count("PENDING") != 14
+        card_table.count("PENDING") != 13
+        or card_table.count('res-loss">LOSS') != 1
         or 'res-win">WIN' in card_table
-        or 'res-loss">LOSS' in card_table
         or "Model side only, not a recommendation" not in card_table
         or "LAR +2.5" not in card_table
         or "MIA +16.5" not in card_table
+        or "KC 17, LAR 10" not in card_table
+        or "JAX +3.5" not in card_table
+        or "CIN \u22126.5" not in card_table
+        or "TEN +4.5" not in card_table
+        or "SEA \u22126.5" not in card_table
+        or "NYG +6.5" not in card_table
     ):
-        present.append("Week 13 card is not 14 pending rows at the Westgate lines")
-    if name == "homepage" and ('data-yt="Mpd8tQDqli0"' not in body or 'data-yt="LsvJ61LLLmY"' in body or 'data-yt="vrJB_xGHe2o"' in body or 'data-yt="0NC66TPywiY"' in body or 'data-yt="VMwVPQtbbeo"' in body or 'data-yt="aXnadwU-Z7U"' in body or 'data-yt="Qd7DWqq_jy8"' in body):
-        present.append("home latest Short is not the TNF predictions Short")
+        present.append("Week 13 Thursday card table changed")
+    if name == "homepage" and ('data-yt="YyUakGWw4LM"' not in body or 'data-yt="Mpd8tQDqli0"' in body or 'data-yt="LsvJ61LLLmY"' in body or 'data-yt="vrJB_xGHe2o"' in body or 'data-yt="0NC66TPywiY"' in body or 'data-yt="VMwVPQtbbeo"' in body or 'data-yt="aXnadwU-Z7U"' in body or 'data-yt="Qd7DWqq_jy8"' in body):
+        present.append("home latest Short is not the Saturday Short")
     if name == "card":
         hero = body.split('id="tnf"', 1)[0]
-        if "/shorts/" in hero or "/shorts/" in body:
-            present.append("Week 13 card rendered a Short before the video id is verified")
+        if "YyUakGWw4LM" not in body or "LsvJ61LLLmY" not in body or "Mpd8tQDqli0" in body or "YyUakGWw4LM" not in hero:
+            present.append("Week 13 card Shorts are not the Saturday Short plus the Thursday Short")
     if name == "live" and ("Week 13 has no card in the repo" in body or "Our Spread is the Week 12" in body or "assets/live.js" not in body or "Week 12 card pending" in body):
         present.append("live board is not the Week 13 card")
     if name in ("card", "record"):
@@ -506,7 +533,8 @@ def check(name, status, body, markers):
     if name == "week10-card" and ("Week 11" in body or "IND +12.5" in body or "WAS +6.5" in body or "LqjTjbZOWb4" in body or "aXnadwU-Z7U" in body):
         present.append("week 11 card leaked into the week 10 archive")
     order_bad = name == "shorts" and (
-        body.find("Mpd8tQDqli0") > body.find("LsvJ61LLLmY")
+        body.find("YyUakGWw4LM") > body.find("Mpd8tQDqli0")
+        or body.find("Mpd8tQDqli0") > body.find("LsvJ61LLLmY")
         or body.find("LsvJ61LLLmY") > body.find("vrJB_xGHe2o")
         or body.find("vrJB_xGHe2o") > body.find("0NC66TPywiY")
         or body.find("0NC66TPywiY") > body.find("VMwVPQtbbeo")

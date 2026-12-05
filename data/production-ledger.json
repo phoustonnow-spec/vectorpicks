@@ -647,6 +647,36 @@
         "The Week 13 card video slot stays empty",
         "Entertainment only, not betting advice"
       ]
+    },
+    {
+      "week": 13,
+      "season": 2026,
+      "published_at_pt": "2026-12-05",
+      "dedup_key": "2026-w13-saturday",
+      "source": "Saturday Dec 5, 2026 update, as of Sat Dec 5, 2026 ~9:30 AM PT. ESPN final checked Sat Dec 5, 2026 9:19 AM PT: KC 17, LAR 10. Public YouTube Short https://www.youtube.com/shorts/YyUakGWw4LM. The Thursday card stays the card of record.",
+      "included": [
+        "Week 13 TNF graded at the Thursday line: LAR +2.5 Best Bet loss, KC 17, LAR 10",
+        "Saturday update separate from the Thursday card, 13 rows, no Saturday Best Bet",
+        "Saturday Leans: ATL +5.5, NO +6.5, NE +9.5, CAR +6.5",
+        "Tracked weeks through Thursday: Best Bets 13-11-0, Leans 19-26-0, Card tier 15-20-3, full card 48-58-3, 13 Week 13 rows pending",
+        "Saturday YouTube Short on the home Latest Short and the weekly card",
+        "Thursday Short and predictions Short kept"
+      ],
+      "public_video_ids": [
+        "YyUakGWw4LM"
+      ],
+      "never_embed": [
+        "cXnzFQPN7mE"
+      ],
+      "gaps": [
+        "13 Week 13 rows stay pending. Sunday and Monday have not kicked off",
+        "The Saturday card is not folded into the graded rows",
+        "Only the injury layer changed. Monday DAL @ SEA uses Thursday practice reports",
+        "No Saturday Best Bet",
+        "MIA +16.5 stays model side only, not a recommendation",
+        "The AI board stays its own board and is not graded from this update",
+        "Entertainment only, not betting advice"
+      ]
     }
   ]
 }
