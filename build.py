@@ -5628,8 +5628,19 @@ def validate_week13():
         "<b>SEA</b></td><td>5.2</td><td>4</td><td class=\"pos\">+2</td>",
         "<b>NE</b></td><td>\u22120.6</td><td>24</td><td class=\"pos\">+7</td>",
         "<b>MIA</b></td><td>\u221210.6</td><td>31</td><td class=\"neg\">\u22121</td>",
-        'data-yt="YyUakGWw4LM"',
+        'data-yt="5N802Ns-7fI"',
+        "Week 13 Westgate SuperContest Top 5 Leaders",
+        "Texans &amp; Packers on 3 of 5",
         "Week 13 Saturday Update: Purdy &amp; Penix Questionable, 4 Leans | Vector Picks #Shorts",
+        "HAWAIIAN HAMMAH-2 39-19-2",
+        "NEOPOLITAN-1 39-20-1",
+        "MATTLEGEND27-1 38-20-2",
+        "HOU -2.5 and GB -6.5 (3 of 5 each)",
+        "5th is alone at 38-20-2",
+        "6th is 37-21-2",
+        "CHI -3.5 vs JAX +3.5 is a 2-2 split",
+        "KC 17-10",
+        "Contest-leader rows are not Vector picks",
         "AI predicts TNF: Rams 23, Chiefs 21 | Vector Picks",
         "Entertainment only, not betting advice.",
     ):
@@ -5666,17 +5677,20 @@ def validate_week13():
     ranking = home.split('id="rankings"', 1)[-1].split("</section>", 1)[0]
     if ranking.count('<td class="rank">') != 32:
         raise SystemExit("home rankings are not 1 through 32")
-    if 'data-yt="YyUakGWw4LM"' not in home or 'data-yt="Mpd8tQDqli0"' in home or 'data-yt="LsvJ61LLLmY"' in home or 'data-yt="vrJB_xGHe2o"' in home or 'data-yt="0NC66TPywiY"' in home or 'data-yt="VMwVPQtbbeo"' in home:
-        raise SystemExit("home latest Short is not the Saturday Short")
+    if 'data-yt="5N802Ns-7fI"' not in home or 'data-yt="YyUakGWw4LM"' in home or 'data-yt="Mpd8tQDqli0"' in home or 'data-yt="LsvJ61LLLmY"' in home or 'data-yt="vrJB_xGHe2o"' in home or 'data-yt="0NC66TPywiY"' in home or 'data-yt="VMwVPQtbbeo"' in home:
+        raise SystemExit("home latest Short is not the Week 13 leaders Short")
     short_panel = home.split('class="panel home-short"', 1)[1].split("</section>", 1)[0]
     caption = short_panel.split('<p class="muted">', 1)[1].split("</p>", 1)[0]
-    if caption != "Week 13 Saturday Update: Purdy &amp; Penix Questionable, 4 Leans | Vector Picks #Shorts":
-        raise SystemExit("home Latest Short title is not the Saturday Short")
-    for bad in ("spread", "odds", "vegas", "westgate", "best bet", "21+"):
+    if caption != "Week 13 Westgate SuperContest Top 5 Leaders | Texans &amp; Packers on 3 of 5 #Shorts":
+        raise SystemExit("home Latest Short title is not the Week 13 leaders Short")
+    for bad in ("spread", "odds", "vegas", "best bet", "21+"):
         if bad in caption.lower():
-            raise SystemExit(f"Saturday Short title includes {bad}")
-    if "Also this week" not in short_panel or "https://www.youtube.com/shorts/LsvJ61LLLmY" not in short_panel or "https://www.youtube.com/shorts/Mpd8tQDqli0" not in short_panel:
-        raise SystemExit("home dropped the Thursday Short or the predictions Short")
+            raise SystemExit(f"leaders Short title includes {bad}")
+    if "Also this week" not in short_panel or "https://www.youtube.com/shorts/YyUakGWw4LM" not in short_panel or "https://www.youtube.com/shorts/LsvJ61LLLmY" not in short_panel or "https://www.youtube.com/shorts/Mpd8tQDqli0" not in short_panel:
+        raise SystemExit("home dropped the Saturday Short, the Thursday Short, or the predictions Short")
+    also = short_panel.split("Also this week", 1)[1]
+    if also.find("YyUakGWw4LM") > also.find("Mpd8tQDqli0") or also.find("Mpd8tQDqli0") > also.find("LsvJ61LLLmY"):
+        raise SystemExit("Also this week is not the Saturday Short, then the predictions Short, then the Thursday Short")
     tnf = home.split('id="tnf"', 1)[1].split("</div>", 1)[0]
     if "LAR +2.5" not in tnf or "Best Bet" not in tnf or "KC @ LAR" not in tnf or "LOSS" not in tnf or "KC 17, LAR 10" not in tnf or "MIA" in tnf or "ATL" in tnf:
         raise SystemExit("home TNF is not graded LAR +2.5 Best Bet loss")
@@ -5719,8 +5733,10 @@ def validate_week13():
             raise SystemExit(f"weekly card is missing {needle}")
     if "Week 13 card pending" in card or "No Week 13 picks, edges, or line comparisons" in card:
         raise SystemExit("Week 13 card still says the card is pending")
-    if "YyUakGWw4LM" not in card or "LsvJ61LLLmY" not in card or "Mpd8tQDqli0" in card:
-        raise SystemExit("Week 13 card Shorts are not the Saturday Short plus the Thursday Short")
+    if "YyUakGWw4LM" not in card or "LsvJ61LLLmY" not in card or "5N802Ns-7fI" not in card or "Mpd8tQDqli0" in card:
+        raise SystemExit("Week 13 card Shorts are not the Saturday Short, the Thursday Short, and the leaders Short")
+    if "5N802Ns-7fI" in card.split('id="tnf"', 1)[0]:
+        raise SystemExit("Week 13 card Latest Short is not the Saturday Short")
     if 'id="thursday-card"' not in card or "Thursday card. Preserved unchanged." not in card:
         raise SystemExit("Week 13 card does not label the preserved Thursday card")
     card_bets = card.split('<ul class="picks big">', 1)[1].split("</ul>", 1)[0]
@@ -5754,6 +5770,8 @@ def validate_week13():
     sat13 = card.split('id="week-13-saturday"', 1)[1].split("Full card: Market vs Our Spread", 1)[0]
     if "No Saturday Best Bet - 4 Leans" not in sat13 or "Saturday update (Dec 5, 2026)" not in sat13:
         raise SystemExit("Saturday section is missing its heading")
+    if "5N802Ns-7fI" not in sat13 or "HAWAIIAN HAMMAH-2 39-19-2" not in sat13 or "MATTLEGEND27-1 38-20-2" not in sat13 or "NEOPOLITAN-1 39-20-1" not in sat13 or "HOU -2.5 and GB -6.5 (3 of 5 each)" not in sat13 or "5th is alone at 38-20-2" not in sat13 or "Contest-leader rows are not Vector picks" not in sat13 or "Entertainment only, not betting advice" not in sat13:
+        raise SystemExit("Week 13 card is missing the SuperContest leaders section")
     if sat13.count('<tr class="') != 13:
         raise SystemExit("Saturday table is not 13 rows")
     sat_leans = sat13.split("<h3>Leans</h3>", 1)[1].split("</ul>", 1)[0]
@@ -5989,11 +6007,26 @@ def validate_week13():
         raise SystemExit("Week 12 AI archive was graded or dropped")
     if "Partial board" in w12_ai or "No answer this week" in w12_ai or "Wed Dec 2, 2026" in w12_ai:
         raise SystemExit("Week 12 AI archive picked up the Week 13 board")
-    for vid in ("YyUakGWw4LM", "Mpd8tQDqli0", "LsvJ61LLLmY", "vrJB_xGHe2o", "0NC66TPywiY", "VMwVPQtbbeo", "aXnadwU-Z7U", "Qd7DWqq_jy8", "LqjTjbZOWb4", "8cZ7qpdWyvU", "fvn8h67Mze0", "1cY3MSjjkzE", "4-NrBHuRlUE"):
+    for vid in ("5N802Ns-7fI", "YyUakGWw4LM", "Mpd8tQDqli0", "LsvJ61LLLmY", "vrJB_xGHe2o", "0NC66TPywiY", "VMwVPQtbbeo", "aXnadwU-Z7U", "Qd7DWqq_jy8", "LqjTjbZOWb4", "8cZ7qpdWyvU", "fvn8h67Mze0", "1cY3MSjjkzE", "4-NrBHuRlUE"):
         if vid not in shorts:
             raise SystemExit(f"shorts page dropped {vid}")
-    if shorts.find("YyUakGWw4LM") > shorts.find("Mpd8tQDqli0") or shorts.find("Mpd8tQDqli0") > shorts.find("LsvJ61LLLmY") or shorts.find("LsvJ61LLLmY") > shorts.find("vrJB_xGHe2o") or shorts.find("vrJB_xGHe2o") > shorts.find("0NC66TPywiY") or shorts.find("0NC66TPywiY") > shorts.find("VMwVPQtbbeo"):
-        raise SystemExit("Saturday Short is not ahead of the predictions Short, the Thursday Short, and the Week 12 archive")
+    for needle in (
+        "Week 13 Westgate SuperContest Top 5 Leaders",
+        "Texans &amp; Packers on 3 of 5",
+        "HAWAIIAN HAMMAH-2 39-19-2",
+        "NEOPOLITAN-1 39-20-1",
+        "MATTLEGEND27-1 38-20-2",
+        "HOU -2.5 and GB -6.5 (3 of 5 each)",
+        "5th is alone at 38-20-2",
+        "6th is 37-21-2",
+        "CHI -3.5 vs JAX +3.5 is a 2-2 split",
+        "KC 17-10",
+        "Sunday Nov 8, 2026 unofficial snapshot",
+    ):
+        if needle not in shorts:
+            raise SystemExit(f"shorts page is missing {needle}")
+    if shorts.find("5N802Ns-7fI") > shorts.find("YyUakGWw4LM") or shorts.find("YyUakGWw4LM") > shorts.find("Mpd8tQDqli0") or shorts.find("Mpd8tQDqli0") > shorts.find("LsvJ61LLLmY") or shorts.find("LsvJ61LLLmY") > shorts.find("vrJB_xGHe2o") or shorts.find("vrJB_xGHe2o") > shorts.find("0NC66TPywiY") or shorts.find("0NC66TPywiY") > shorts.find("VMwVPQtbbeo"):
+        raise SystemExit("Week 13 leaders Short is not ahead of the Saturday Short, the predictions Short, the Thursday Short, and the Week 12 archive")
     pred_card = shorts.split("youtube-nocookie.com/embed/Mpd8tQDqli0", 1)[1].split('<div class="short">', 1)[0]
     if "AI predicts TNF: Rams 23, Chiefs 21 | Vector Picks" not in pred_card or "7715226960770731278" not in pred_card:
         raise SystemExit("predictions Short embed or TikTok link is missing")
@@ -6003,13 +6036,39 @@ def validate_week13():
     if "Mpd8tQDqli0" in card:
         raise SystemExit("Week 13 card picked up the predictions Short")
     listed = json.load(open(os.path.join(DATA, "shorts.json")))["shorts"]
-    if "YyUakGWw4LM" not in (listed[0].get("youtube_url") or "") or "Mpd8tQDqli0" not in (listed[1].get("youtube_url") or "") or "LsvJ61LLLmY" not in (listed[2].get("youtube_url") or ""):
-        raise SystemExit("shorts.json order is not the Saturday Short, then the predictions Short, then the Thursday Short")
-    if listed[0].get("title") != "Week 13 Saturday Update: Purdy & Penix Questionable, 4 Leans | Vector Picks #Shorts":
+    leaders_title_w13 = "Week 13 Westgate SuperContest Top 5 Leaders | Texans & Packers on 3 of 5 #Shorts"
+    if "5N802Ns-7fI" not in (listed[0].get("youtube_url") or "") or "YyUakGWw4LM" not in (listed[1].get("youtube_url") or "") or "Mpd8tQDqli0" not in (listed[2].get("youtube_url") or "") or "LsvJ61LLLmY" not in (listed[3].get("youtube_url") or ""):
+        raise SystemExit("shorts.json order is not the leaders Short, then the Saturday Short, then the predictions Short, then the Thursday Short")
+    if listed[0].get("title") != leaders_title_w13 or listed[0].get("date") != "2026-12-06" or int(listed[0].get("week") or 0) != 13:
+        raise SystemExit("Week 13 leaders Short title, date, or week does not match")
+    leaders_note = listed[0].get("note") or ""
+    for needle in (
+        "HAWAIIAN HAMMAH-2 39-19-2",
+        "NEOPOLITAN-1 39-20-1",
+        "MATTLEGEND27-1 38-20-2",
+        "RIGGED NFL-1 39-19-2",
+        "LAMBDA LAMBDA LAMBDA-1 41-16-3",
+        "HOU -2.5 and GB -6.5 (3 of 5 each)",
+        "DET -5.5, TEN +4.5, ARI +4.5 (2 of 5 each)",
+        "CHI -3.5 vs JAX +3.5 is a 2-2 split",
+        "5th is alone at 38-20-2",
+        "6th is 37-21-2",
+        "KC 17-10",
+        "Contest-leader rows are not Vector picks",
+        "Entertainment only, not betting advice",
+    ):
+        if needle not in leaders_note:
+            raise SystemExit(f"Week 13 leaders Short note is missing {needle}")
+    for bad in ("draftkings", "fanduel", "betmgm", "pff", "walter", "dr. bob", "dr bob", "unexpected points", "kevin cole", "sharp", "splash", "bman"):
+        if bad in leaders_note.lower():
+            raise SystemExit(f"Week 13 leaders Short note names a source that stays off the site: {bad}")
+    if listed[1].get("title") != "Week 13 Saturday Update: Purdy & Penix Questionable, 4 Leans | Vector Picks #Shorts":
         raise SystemExit("Saturday Short title does not match the public video")
-    if listed[0].get("date") != "2026-12-05" or int(listed[0].get("week") or 0) != 13:
+    if listed[1].get("date") != "2026-12-05" or int(listed[1].get("week") or 0) != 13:
         raise SystemExit("Saturday Short date or week is wrong")
-    pred_row = listed[1]
+    if listed[0].get("date") <= listed[1].get("date"):
+        raise SystemExit("Week 13 leaders Short is not dated after the Saturday Short")
+    pred_row = listed[2]
     if pred_row.get("title") != "AI predicts TNF: Rams 23, Chiefs 21 | Vector Picks":
         raise SystemExit("predictions Short title does not match the public video")
     if pred_row.get("tiktok_url") != "https://www.tiktok.com/@vector_picks/video/7715226960770731278":
@@ -6050,7 +6109,15 @@ def validate_week13():
         raise SystemExit("Week 13 Saturday card is not 13 rows with 4 Leans")
     if "MIA" in " ".join(saturday.get("best_bets") or []) or "MIA" in " ".join(saturday.get("leans") or []) or "PHI" in " ".join(saturday.get("leans") or []):
         raise SystemExit("Week 13 Saturday highlights include MIA or PHI")
-    print("OK week 13: Thursday card LAR +2.5 loss, Saturday update has no Best Bet, tracked 13-11 / 19-26 / 15-20-3 / 48-58-3, 13 pending")
+    if saturday.get("leaders_video_url") != listed[0].get("youtube_url") or saturday.get("leaders_video_title") != leaders_title_w13:
+        raise SystemExit("Week 13 card is missing the leaders Short link")
+    if saturday.get("folded_into_grades") or not saturday.get("latest_on_card"):
+        raise SystemExit("Saturday update must stay separate and be the card's latest Short")
+    if "HAWAIIAN HAMMAH-2 39-19-2" not in (saturday.get("leaders_video_note") or "") or "Contest-leader rows are not Vector picks" not in (saturday.get("leaders_video_note") or "") or "Entertainment only, not betting advice" not in (saturday.get("leaders_video_note") or ""):
+        raise SystemExit("Week 13 leaders note is missing the supplied records")
+    if "YyUakGWw4LM" not in (saturday.get("video_url") or ""):
+        raise SystemExit("Week 13 card Latest Short is not the Saturday Short")
+    print("OK week 13: leaders Short is first, Thursday card LAR +2.5 loss, Saturday update has no Best Bet, tracked 13-11 / 19-26 / 15-20-3 / 48-58-3, 13 pending")
 
 
 def main():
