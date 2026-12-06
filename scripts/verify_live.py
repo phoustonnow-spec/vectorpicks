@@ -90,8 +90,15 @@ HOME_MARKERS = (
     "&middot; 10 pending",
     "&middot; 13 pending",
     "Tracked weeks",
+    "5N802Ns-7fI",
+    'data-yt="5N802Ns-7fI"',
+    "Week 13 Westgate SuperContest Top 5 Leaders",
+    "Texans &amp; Packers on 3 of 5",
+    "HAWAIIAN HAMMAH-2 39-19-2",
+    "MATTLEGEND27-1 38-20-2",
+    "HOU -2.5 and GB -6.5 (3 of 5 each)",
+    "5th is alone at 38-20-2",
     "YyUakGWw4LM",
-    'data-yt="YyUakGWw4LM"',
     "Week 13 Saturday Update: Purdy &amp; Penix Questionable, 4 Leans | Vector Picks #Shorts",
     "Mpd8tQDqli0",
     "AI predicts TNF: Rams 23, Chiefs 21 | Vector Picks",
@@ -102,6 +109,18 @@ HOME_MARKERS = (
     "Entertainment and opinion only. Not betting advice.",
 )
 SHORTS_MARKERS = (
+    "5N802Ns-7fI",
+    "youtube-nocookie.com/embed/5N802Ns-7fI",
+    "Week 13 Westgate SuperContest Top 5 Leaders",
+    "Texans &amp; Packers on 3 of 5",
+    "HAWAIIAN HAMMAH-2 39-19-2",
+    "MATTLEGEND27-1 38-20-2",
+    "NEOPOLITAN-1 39-20-1",
+    "HOU -2.5 and GB -6.5 (3 of 5 each)",
+    "5th is alone at 38-20-2",
+    "6th is 37-21-2",
+    "CHI -3.5 vs JAX +3.5 is a 2-2 split",
+    "KC 17-10",
     "YyUakGWw4LM",
     "youtube-nocookie.com/embed/YyUakGWw4LM",
     "Week 13 Saturday Update: Purdy &amp; Penix Questionable, 4 Leans | Vector Picks #Shorts",
@@ -201,6 +220,9 @@ CARD_MARKERS = (
     "Thursday card. Preserved unchanged.",
     "YyUakGWw4LM",
     "LsvJ61LLLmY",
+    "5N802Ns-7fI",
+    "HAWAIIAN HAMMAH-2 39-19-2",
+    "Contest-leader rows are not Vector picks",
     "KC 17, LAR 10",
     "Week 12 final 6-8-2 (Best Bets 0-0-0, Leans 2-1-0, Card 4-7-2).",
     "CAR 38, TB 20",
@@ -469,12 +491,12 @@ def check(name, status, body, markers):
         or "NYG +6.5" not in card_table
     ):
         present.append("Week 13 Thursday card table changed")
-    if name == "homepage" and ('data-yt="YyUakGWw4LM"' not in body or 'data-yt="Mpd8tQDqli0"' in body or 'data-yt="LsvJ61LLLmY"' in body or 'data-yt="vrJB_xGHe2o"' in body or 'data-yt="0NC66TPywiY"' in body or 'data-yt="VMwVPQtbbeo"' in body or 'data-yt="aXnadwU-Z7U"' in body or 'data-yt="Qd7DWqq_jy8"' in body):
-        present.append("home latest Short is not the Saturday Short")
+    if name == "homepage" and ('data-yt="5N802Ns-7fI"' not in body or 'data-yt="YyUakGWw4LM"' in body or 'data-yt="Mpd8tQDqli0"' in body or 'data-yt="LsvJ61LLLmY"' in body or 'data-yt="vrJB_xGHe2o"' in body or 'data-yt="0NC66TPywiY"' in body or 'data-yt="VMwVPQtbbeo"' in body or 'data-yt="aXnadwU-Z7U"' in body or 'data-yt="Qd7DWqq_jy8"' in body):
+        present.append("home latest Short is not the Week 13 leaders Short")
     if name == "card":
         hero = body.split('id="tnf"', 1)[0]
-        if "YyUakGWw4LM" not in body or "LsvJ61LLLmY" not in body or "Mpd8tQDqli0" in body or "YyUakGWw4LM" not in hero:
-            present.append("Week 13 card Shorts are not the Saturday Short plus the Thursday Short")
+        if "YyUakGWw4LM" not in body or "LsvJ61LLLmY" not in body or "5N802Ns-7fI" not in body or "Mpd8tQDqli0" in body or "YyUakGWw4LM" not in hero or "5N802Ns-7fI" in hero:
+            present.append("Week 13 card Shorts are not the Saturday Short, the Thursday Short, and the leaders Short")
     if name == "live" and ("Week 13 has no card in the repo" in body or "Our Spread is the Week 12" in body or "assets/live.js" not in body or "Week 12 card pending" in body):
         present.append("live board is not the Week 13 card")
     if name in ("card", "record"):
@@ -533,7 +555,8 @@ def check(name, status, body, markers):
     if name == "week10-card" and ("Week 11" in body or "IND +12.5" in body or "WAS +6.5" in body or "LqjTjbZOWb4" in body or "aXnadwU-Z7U" in body):
         present.append("week 11 card leaked into the week 10 archive")
     order_bad = name == "shorts" and (
-        body.find("YyUakGWw4LM") > body.find("Mpd8tQDqli0")
+        body.find("5N802Ns-7fI") > body.find("YyUakGWw4LM")
+        or body.find("YyUakGWw4LM") > body.find("Mpd8tQDqli0")
         or body.find("Mpd8tQDqli0") > body.find("LsvJ61LLLmY")
         or body.find("LsvJ61LLLmY") > body.find("vrJB_xGHe2o")
         or body.find("vrJB_xGHe2o") > body.find("0NC66TPywiY")
