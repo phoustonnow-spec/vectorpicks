@@ -92,3 +92,19 @@ The Wednesday card had no Best Bets. Leans: LAR −2.5 win (GB 13, LAR 26), IND 
 Adding Week 12 to the Weeks 3–11 total is Best Bets 13-10-0 (+3u), Leans 19-26-0 (−7u), Card tier 15-20-3 (−5u), full card 48-57-3 (−9u). That full card includes the Week 5 Hold 1-0 and Provisional 0-1. Week 4's 13 unpublished model sides stay excluded. A pass is not a pick. Weeks 1 and 2 are not in this tracker. This is not a full-season total.
 
 Saturday update changed NYJ@MIA to NYJ −3.5 (win), LV@CLE to CLE −4.5 (loss), and CAR@TB to CAR +3 (win), moved NE +1.5 from Card to Lean (win), and moved SEA +3 from Card to Best Bet (push). Applied, Saturday tiers would read Best Bets 0-0-1, Leans 3-1-0, Card 4-6-1, full card 7-7-2. Graded rows stay the Wednesday card, the same rule as Weeks 8, 10, and 11. Shared contest-leader sides at the same fixed lines, not Vector picks: GB +2.5 loss (already graded Wednesday), NO +10 push, NE +1.5 win, SEA +3 push.
+
+## Week 13 addendum
+
+The Weeks 3-12 table above is unchanged. On Sat Dec 5, 2026 the only graded Week 13 row was TNF, LAR +2.5 lost (KC 17, LAR 10), and the tracked box was Best Bets 13-11-0, Leans 19-26-0, Card tier 15-20-3, full card 48-58-3, with 13 pending. Those 13 are graded here.
+
+Graded Tue Dec 8, 2026 from the Thursday Dec 3 card in `data/weeks/2026-w13.json` and `data/ats-tracker.csv`, against `data/verified-finals-2026-12-08.json`. All 14 games are final, including Monday night DAL 10, SEA 36. The Thursday card is the card of record. Saturday tier and side notes are not folded in. Every stored grade matched the score arithmetic at that row's posted contest line.
+
+| Week | Best Bets | Leans | Card | Other | Full | Pending |
+|---|---|---|---|---|---|---|
+| 13 | 0-1-0 | 1-2-0 | 4-6-0 | — | 5-9-0 | 0 |
+
+Best Bet: LAR +2.5 loss (KC 17, LAR 10). Leans: NE +9.5 win (BUF 24, NE 26), NO +6.5 loss (GB 33, NO 20), ATL +5.5 loss (DET 20, ATL 12). Card wins: TEN +4.5, ARI +4.5, PIT +2.5, SEA −6.5. Card losses: LAC +7, NYG +6.5, JAX +3.5, CIN −6.5, MIA +16.5, CAR +6.5. MIA +16.5 stays model side only, not a recommendation, and it stays on the full card.
+
+Adding Week 13 to the Weeks 3–12 total is Best Bets 13-11-0 (+2u), Leans 20-28-0 (−8u), Card tier 19-26-3 (−7u), full card 53-66-3 (−13u). That full card includes the Week 5 Hold 1-0 and Provisional 0-1. Week 4's 13 unpublished model sides stay excluded. A pass is not a pick. Weeks 1 and 2 are not in this tracker. This is not a full-season total.
+
+Saturday update changed JAX@CHI to CHI −3.5 (win), CIN@CLE to CLE +6.5 (win), WAS@TEN to WAS −4.5 (loss), and DAL@SEA to DAL +6.5 (loss), and moved CAR +6.5 from Card to Lean (loss). Applied, Saturday tiers would read Best Bets 0-1-0, Leans 1-3-0, Card 4-5-0, full card 5-9-0. Graded rows stay the Thursday card, the same rule as Weeks 8, 10, 11, and 12. Contest-leader rows are not Vector picks and were not added to the tracker.

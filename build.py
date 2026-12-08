@@ -1104,7 +1104,8 @@ def build_record(rows, tidx, extra=""):
 <section class="hero hero-sm"><p class="kicker">Transparent &middot; graded at the posted line</p><h1>The <span class="g">Record</span></h1>
 <p class="muted">Every stored pick since Week {CFG['record_start']['week']} {CFG['record_start']['season']}. Wins and losses stay up. Flat 1 unit: win +1, loss &minus;1, push 0. This is the graded slice in the tracker, not a claim that every week is complete.</p></section>
 {record_box(rows, heading="Tracked weeks")}
-<section class="panel"><p class="note">{e(week_final_sentence(rows, 2026, 12))}</p>
+<section class="panel"><p class="note">{e(week_final_sentence(rows, 2026, 13))}</p>
+<p class="note">{e(week_final_sentence(rows, 2026, 12))}</p>
 <p class="note">{e(week_final_sentence(rows, 2026, 11))}</p>
 <p class="note">{e(week_final_sentence(rows, 2026, 10))}</p>
 <p class="note">{e(week_final_sentence(rows, 2026, 9))} NYJ @ KC and LV @ SF stayed passes with no pregame side.</p>
@@ -3719,6 +3720,7 @@ def load_finals_index():
     apply_final_games(out, os.path.join(DATA, "verified-finals-2026-12-01.json"), 12)
     apply_unplayed_week(out, os.path.join(DATA, "verified-finals-2026-12-02.json"), 13)
     apply_final_games(out, os.path.join(DATA, "verified-finals-2026-12-05.json"), 13)
+    apply_final_games(out, os.path.join(DATA, "verified-finals-2026-12-08.json"), 13)
     buf = out.get((9, "BUF@MIN")) or {}
     if buf.get("state") != "post" or buf.get("away_score") != 23 or buf.get("home_score") != 6:
         raise SystemExit("BUF@MIN verified final is not BUF 23, MIN 6")
@@ -3798,21 +3800,29 @@ def load_finals_index():
         row = out.get((12, gid)) or {}
         if row.get("state") != "post" or row.get("away_score") != away_score or row.get("home_score") != home_score:
             raise SystemExit(f"week 12 {gid} verified final is not {away_score}-{home_score}")
-    week13_ids = {
-        "KC@LAR", "LAC@TB", "SF@NYG", "JAX@CHI", "GB@NO", "DET@ATL", "CIN@CLE",
-        "WAS@TEN", "MIA@DEN", "PHI@ARI", "BUF@NE", "CAR@MIN", "HOU@PIT", "DAL@SEA",
+    week13_finals = {
+        "KC@LAR": (17, 10),
+        "LAC@TB": (12, 20),
+        "SF@NYG": (33, 23),
+        "JAX@CHI": (9, 27),
+        "GB@NO": (33, 20),
+        "DET@ATL": (20, 12),
+        "CIN@CLE": (10, 27),
+        "WAS@TEN": (20, 27),
+        "MIA@DEN": (10, 41),
+        "PHI@ARI": (38, 39),
+        "BUF@NE": (24, 26),
+        "CAR@MIN": (17, 30),
+        "HOU@PIT": (10, 13),
+        "DAL@SEA": (10, 36),
     }
     got13 = {gid for (week, gid) in out if week == 13}
-    if got13 != week13_ids:
+    if got13 != set(week13_finals):
         raise SystemExit(f"week 13 verified board is {sorted(got13)}")
-    for gid in week13_ids:
+    for gid, (away_score, home_score) in week13_finals.items():
         row = out.get((13, gid)) or {}
-        if gid == "KC@LAR":
-            if row.get("state") != "post" or row.get("away_score") != 17 or row.get("home_score") != 10:
-                raise SystemExit("week 13 KC@LAR verified final is not KC 17, LAR 10")
-            continue
-        if row.get("state") != "pre" or row.get("away_score") or row.get("home_score"):
-            raise SystemExit(f"week 13 {gid} is not still pregame")
+        if row.get("state") != "post" or row.get("away_score") != away_score or row.get("home_score") != home_score:
+            raise SystemExit(f"week 13 {gid} verified final is not {away_score}-{home_score}")
     return out
 
 def validate_sources(weeks, rows, shorts):
@@ -3922,8 +3932,8 @@ def validate_sources(weeks, rows, shorts):
             raise SystemExit(f"week 10 full card is {full['rec']}, expected 7-7-0")
         tracked = (
             ("Best Bets", "Best Bet", (13, 11, 0)),
-            ("Leans", "Lean", (19, 26, 0)),
-            ("Card tier", "Card", (15, 20, 3)),
+            ("Leans", "Lean", (20, 28, 0)),
+            ("Card tier", "Card", (19, 26, 3)),
             ("Hold", "Hold", (1, 0, 0)),
             ("Provisional", "Provisional", (0, 1, 0)),
         )
@@ -3932,9 +3942,9 @@ def validate_sources(weeks, rows, shorts):
             if (got["W"], got["L"], got["P"]) != want:
                 raise SystemExit(f"tracked {label} are {got['rec']}, expected {want[0]}-{want[1]}-{want[2]}")
         full_tracked = tally(rows)
-        if (full_tracked["W"], full_tracked["L"], full_tracked["P"]) != (48, 58, 3):
-            raise SystemExit(f"tracked full card is {full_tracked['rec']}, expected 48-58-3")
-        if full_tracked["units"] != -10 or tally(rows, "Best Bet")["units"] != 2 or tally(rows, "Lean")["units"] != -7 or tally(rows, "Card")["units"] != -5:
+        if (full_tracked["W"], full_tracked["L"], full_tracked["P"]) != (53, 66, 3):
+            raise SystemExit(f"tracked full card is {full_tracked['rec']}, expected 53-66-3")
+        if full_tracked["units"] != -13 or tally(rows, "Best Bet")["units"] != 2 or tally(rows, "Lean")["units"] != -8 or tally(rows, "Card")["units"] != -7:
             raise SystemExit("tracked units do not match wins minus losses")
     week11_rows = [r for r in rows if int(r["Week"]) == 11]
     if week11_rows:
@@ -4093,11 +4103,28 @@ def validate_sources(weeks, rows, shorts):
             raise SystemExit("week 13 KC@LAR is not a Best Bet loss, KC 17, LAR 10, -1")
         if kc_row["Pick"] != "LAR" or str(kc_row["Line"]) != "+2.5" or kc_row["Tier"] != "Best Bet" or kc_row.get("Our Spread") != "LAR -1.8" or str(kc_row["Gap"]) != "4.3" or kc_row.get("Date") != "2026-12-03":
             raise SystemExit("week 13 KC@LAR Thursday line, pick, Our Spread, gap, tier, or date changed")
+        week13_grades = {
+            "KC@LAR": ("L", "KC 17, LAR 10", "-1"),
+            "LAC@TB": ("L", "LAC 12, TB 20", "-1"),
+            "SF@NYG": ("L", "SF 33, NYG 23", "-1"),
+            "JAX@CHI": ("L", "JAX 9, CHI 27", "-1"),
+            "GB@NO": ("L", "GB 33, NO 20", "-1"),
+            "DET@ATL": ("L", "DET 20, ATL 12", "-1"),
+            "CIN@CLE": ("L", "CIN 10, CLE 27", "-1"),
+            "WAS@TEN": ("W", "WAS 20, TEN 27", "1"),
+            "MIA@DEN": ("L", "MIA 10, DEN 41", "-1"),
+            "PHI@ARI": ("W", "PHI 38, ARI 39", "1"),
+            "BUF@NE": ("W", "BUF 24, NE 26", "1"),
+            "CAR@MIN": ("L", "CAR 17, MIN 30", "-1"),
+            "HOU@PIT": ("W", "HOU 10, PIT 13", "1"),
+            "DAL@SEA": ("W", "DAL 10, SEA 36", "1"),
+        }
         for r in week13_rows:
-            if r["Game"] == "KC@LAR":
-                continue
-            if r["_res"] != "pending" or (r.get("Final Score") or "").strip() or str(r.get("Units") or "").strip():
-                raise SystemExit(f"week 13 {r['Game']} is not an ungraded pending row")
+            want = week13_grades.get(r["Game"])
+            if not want:
+                raise SystemExit(f"week 13 {r['Game']} is not on the graded board")
+            if r["_res"] != want[0] or (r.get("Final Score") or "") != want[1] or str(r.get("Units") or "") != want[2]:
+                raise SystemExit(f"week 13 {r['Game']} is not {want[0]} {want[1]} {want[2]}")
         def tier_tally13(tier):
             return [r for r in week13_rows if r["Tier"] == tier]
         bets13, leans13, cards13 = tier_tally13("Best Bet"), tier_tally13("Lean"), tier_tally13("Card")
@@ -4136,12 +4163,18 @@ def validate_sources(weeks, rows, shorts):
         model_games = [g["game"] for g in card13["games"] if g.get("model_only")]
         if model_games != ["MIA@DEN"]:
             raise SystemExit(f"week 13 model-only games are {model_games}")
-        if (tally(week13_rows)["W"], tally(week13_rows)["L"], tally(week13_rows)["P"], tally(week13_rows)["pending"]) != (0, 1, 0, 13):
-            raise SystemExit("week 13 tally is not 0-1 with 13 pending")
-        if tally(bets13)["pending"] or (tally(bets13)["W"], tally(bets13)["L"]) != (0, 1):
-            raise SystemExit("week 13 Best Bets to date are not 0-1")
-        if tally(leans13)["pending"] != 3 or tally(cards13)["pending"] != 10:
-            raise SystemExit("week 13 pending tiers are not 0 Best Bets, 3 Leans, 10 Card")
+        if (tally(week13_rows)["W"], tally(week13_rows)["L"], tally(week13_rows)["P"], tally(week13_rows)["pending"]) != (5, 9, 0, 0):
+            raise SystemExit("week 13 tally is not 5-9-0")
+        if (tally(bets13)["W"], tally(bets13)["L"], tally(bets13)["P"]) != (0, 1, 0):
+            raise SystemExit("week 13 Best Bets are not 0-1-0")
+        if (tally(leans13)["W"], tally(leans13)["L"], tally(leans13)["P"]) != (1, 2, 0):
+            raise SystemExit("week 13 Leans are not 1-2-0")
+        if (tally(cards13)["W"], tally(cards13)["L"], tally(cards13)["P"]) != (4, 6, 0):
+            raise SystemExit("week 13 Card tier is not 4-6-0")
+        if "5-9-0" not in (card13.get("final_note") or "") or "Graded rows stay the Thursday card" not in (card13.get("final_note") or ""):
+            raise SystemExit("week 13 final note is missing the Thursday card record")
+        if (card13.get("saturday_update") or {}).get("week_to_date"):
+            raise SystemExit("week 13 Saturday note still has a to-date tally")
     for game in ("NYJ@KC", "LV@SF"):
         passed = next(r for r in rows if int(r["Week"]) == 9 and norm_gid(r["Game"]) == game)
         if not str(passed["Pick"]).startswith("No side") or passed["_res"] != "n/a":
@@ -6120,6 +6153,215 @@ def validate_week13():
     print("OK week 13: leaders Short is first, Thursday card LAR +2.5 loss, Saturday update has no Best Bet, tracked 13-11 / 19-26 / 15-20-3 / 48-58-3, 13 pending")
 
 
+def validate_week14():
+    """Week 14 is rankings and a pending card. Week 13 is the graded Thursday archive."""
+    home = open(os.path.join(OUT, "index.html"), encoding="utf-8").read()
+    card = open(os.path.join(OUT, "card.html"), encoding="utf-8").read()
+    w13_card = open(os.path.join(OUT, "card-2026-w13.html"), encoding="utf-8").read()
+    w12_card = open(os.path.join(OUT, "card-2026-w12.html"), encoding="utf-8").read()
+    record = open(os.path.join(OUT, "record.html"), encoding="utf-8").read()
+    live = open(os.path.join(OUT, "live.html"), encoding="utf-8").read()
+    ai = open(os.path.join(OUT, "ai-picks.html"), encoding="utf-8").read()
+    w13_ai = open(os.path.join(OUT, "ai-picks-2026-w13.html"), encoding="utf-8").read()
+    shorts = open(os.path.join(OUT, "shorts.html"), encoding="utf-8").read()
+    final13 = "Week 13 final 5-9 (Best Bets 0-1, Leans 1-2, Card 4-6)."
+    explicit = "Week 13 final 5-9-0 (Best Bets 0-1-0, Leans 1-2-0, Card 4-6-0)."
+    status = "Week 14 card pending: the Westgate SuperContest Week 14 sheet was not posted as of Tue Dec 8, 2026 8:55 AM PT."
+    for needle in (
+        "Week 14",
+        stamp_pt(today_pt()),
+        "Week 14 power rankings are posted. The Week 14 card is not.",
+        'id="week-14-status"',
+        status,
+        "Byes: ARI, DAL.",
+        "MIN @ NE (TNF Thu Dec 10)",
+        "PIT @ JAX (MNF Mon Dec 14)",
+        "No Week 14 picks, edges, or line comparisons are published here.",
+        'id="week-13-final"',
+        ">5-9<",
+        final13,
+        explicit,
+        "LAR +2.5",
+        "KC 17, LAR 10",
+        "Saturday update (Dec 5, 2026)",
+        "No Saturday Best Bet - 4 Leans",
+        "Graded rows stay the Thursday card.",
+        "MIA +16.5",
+        "Model side only, not a recommendation",
+        "13-11-0",
+        "20-28-0",
+        "19-26-3",
+        "53-66-3",
+        "+2u",
+        "-8u",
+        "-7u",
+        "-13u",
+        "&middot; 0 pending",
+        'id="rankings"',
+        "Vector power rankings entering Week 14",
+        "Injury adjustments are built player by player but remain provisional until Week 14 practice reports",
+        "<b>BUF</b></td><td>6.5</td><td>1</td><td>0</td>",
+        "<b>SF</b></td><td>5.5</td><td>9</td><td class=\"pos\">+7</td>",
+        "<b>SEA</b></td><td>5.3</td><td>2</td><td class=\"neg\">\u22121</td>",
+        "<b>MIA</b></td><td>\u221210.0</td><td>32</td><td>0</td>",
+        'data-yt="5N802Ns-7fI"',
+        "Week 13 Westgate SuperContest Top 5 Leaders",
+        "YyUakGWw4LM",
+        "Mpd8tQDqli0",
+        "LsvJ61LLLmY",
+        "Entertainment only, not betting advice.",
+    ):
+        if needle not in home:
+            raise SystemExit(f"home is missing {needle}")
+    for stale in (
+        "1 of 14 graded",
+        "13 games pending",
+        "Week 13 to date",
+        "13 pending",
+        "Monday provisional",
+        "Vector numbers are provisional: injury layer still being reconciled",
+        "Thursday reports for Sunday games not out yet",
+        "Vector power rankings entering Week 13",
+        "Week 13 card pending",
+        "48-58-3",
+        "15-20-3",
+        "19-26-0",
+        "-10u",
+        "&middot; 3 pending",
+        "&middot; 10 pending",
+        "&middot; 13 pending",
+    ):
+        if stale in home:
+            raise SystemExit(f"home still has a stale marker ({stale})")
+    ranking = home.split('id="rankings"', 1)[-1].split("</section>", 1)[0]
+    if ranking.count('<td class="rank">') != 32:
+        raise SystemExit("home rankings are not 1 through 32")
+    week_card = home.split('id="week-13-final"', 1)[1].split("</section>", 1)[0]
+    if "LOSS" not in week_card or "KC 17, LAR 10" not in week_card or "LAR +2.5" not in week_card:
+        raise SystemExit("home Week 13 final is missing the TNF loss")
+    box = home.split('class="panel record-box"', 1)[1].split("</section>", 1)[0]
+    for needle in ("13-11-0", "20-28-0", "19-26-3", "53-66-3", "+2u", "-8u", "-7u", "-13u", "&middot; 0 pending"):
+        if needle not in box:
+            raise SystemExit(f"home record box is missing {needle}")
+    if box.count("&middot; 0 pending") != 4:
+        raise SystemExit("home record box still has a pending pick")
+    for needle in (
+        status,
+        "Byes: ARI, DAL.",
+        "No Week 14 picks, edges, or line comparisons are published here.",
+        "Thu Dec 3, 2026 8:35 AM PT",
+        "Thursday card. Preserved unchanged.",
+        final13,
+        explicit,
+        "DAL 10, SEA 36",
+        "MIA +16.5",
+        "Model side only, not a recommendation",
+        "Saturday update (Dec 5, 2026)",
+        "No Saturday Best Bet",
+        "YyUakGWw4LM",
+        "LsvJ61LLLmY",
+        "5N802Ns-7fI",
+        "Entertainment only, not betting advice.",
+    ):
+        if needle not in card:
+            raise SystemExit(f"weekly card is missing {needle}")
+    if "Week 13 to date" in card or "13 games pending" in card or "1 of 14 graded" in card:
+        raise SystemExit("Week 13 card still reads as in progress")
+    table = card.split("Full card: Market vs Our Spread", 1)[-1].split("</section>", 1)[0]
+    if "PENDING" in table or table.count('res-win">WIN') != 5 or table.count('res-loss">LOSS') != 9:
+        raise SystemExit("Week 13 card table is not 5 wins and 9 losses")
+    for game, side, tier, result, score in (
+        ("KC @ LAR", "LAR +2.5", "Best Bet", "LOSS", "KC 17, LAR 10"),
+        ("LAC @ TB", "LAC +7", "Card", "LOSS", "LAC 12, TB 20"),
+        ("SF @ NYG", "NYG +6.5", "Card", "LOSS", "SF 33, NYG 23"),
+        ("JAX @ CHI", "JAX +3.5", "Card", "LOSS", "JAX 9, CHI 27"),
+        ("GB @ NO", "NO +6.5", "Lean", "LOSS", "GB 33, NO 20"),
+        ("DET @ ATL", "ATL +5.5", "Lean", "LOSS", "DET 20, ATL 12"),
+        ("CIN @ CLE", "CIN \u22126.5", "Card", "LOSS", "CIN 10, CLE 27"),
+        ("WAS @ TEN", "TEN +4.5", "Card", "WIN", "WAS 20, TEN 27"),
+        ("MIA @ DEN", "MIA +16.5", "Card", "LOSS", "MIA 10, DEN 41"),
+        ("PHI @ ARI", "ARI +4.5", "Card", "WIN", "PHI 38, ARI 39"),
+        ("BUF @ NE", "NE +9.5", "Lean", "WIN", "BUF 24, NE 26"),
+        ("CAR @ MIN", "CAR +6.5", "Card", "LOSS", "CAR 17, MIN 30"),
+        ("HOU @ PIT", "PIT +2.5", "Card", "WIN", "HOU 10, PIT 13"),
+        ("DAL @ SEA", "SEA \u22126.5", "Card", "WIN", "DAL 10, SEA 36"),
+    ):
+        row = table.split(game, 1)[-1].split("</tr>", 1)[0]
+        if side not in row or tier not in row or result not in row or score not in row:
+            raise SystemExit(f"Week 13 card row {game} is missing {side}, {tier}, {result}, or {score}")
+    mia_row = table.split("MIA @ DEN", 1)[-1].split("</tr>", 1)[0]
+    if "Model side only, not a recommendation" not in mia_row:
+        raise SystemExit("MIA row is missing the model-side note")
+    sat = card.split('id="week-13-saturday"', 1)[1].split("Full card: Market vs Our Spread", 1)[0]
+    if sat.count('<tr class="') != 13:
+        raise SystemExit("Saturday table is not 13 rows")
+    sat_table = sat.split("<h3>Saturday card</h3>", 1)[-1]
+    for game, result, score in (
+        ("JAX @ CHI", "WIN", "JAX 9, CHI 27"),
+        ("CIN @ CLE", "WIN", "CIN 10, CLE 27"),
+        ("WAS @ TEN", "LOSS", "WAS 20, TEN 27"),
+        ("DAL @ SEA", "LOSS", "DAL 10, SEA 36"),
+        ("CAR @ MIN", "LOSS", "CAR 17, MIN 30"),
+        ("BUF @ NE", "WIN", "BUF 24, NE 26"),
+        ("MIA @ DEN", "LOSS", "MIA 10, DEN 41"),
+    ):
+        row = sat_table.split(game, 1)[-1].split("</tr>", 1)[0]
+        if result not in row or score not in row:
+            raise SystemExit(f"Saturday {game} is missing {result} or {score}")
+    if "Week 14" in w13_card:
+        raise SystemExit("Week 13 archive card picked up the Week 14 status")
+    if final13 not in w13_card or "PENDING" in w13_card.split("Full card: Market vs Our Spread", 1)[-1].split("</section>", 1)[0]:
+        raise SystemExit("Week 13 archive card is not the graded Thursday card")
+    if "Week 13" in w12_card or "Week 14" in w12_card:
+        raise SystemExit("Week 12 archive card picked up a later week")
+    for needle in (
+        final13,
+        explicit,
+        "13-11-0",
+        "20-28-0",
+        "19-26-3",
+        "53-66-3",
+        "+2u",
+        "-8u",
+        "-7u",
+        "-13u",
+        "DAL 10, SEA 36",
+        "KC 17, LAR 10",
+        "Week 12 final 6-8-2",
+        "Gaps, not a complete season",
+        "not a full-season total",
+        "None yet.",
+    ):
+        if needle not in record:
+            raise SystemExit(f"record is missing {needle}")
+    record_box_html = record.split('class="panel record-box"', 1)[1].split("</section>", 1)[0]
+    if record_box_html.count("&middot; 0 pending") != 4 or "13 pending" in record_box_html or "&middot; 3 pending" in record_box_html:
+        raise SystemExit("record box still counts a Week 13 game as pending")
+    pending_tbl = record.split("<h2>Pending</h2>", 1)[-1].split("</section>", 1)[0]
+    if "PENDING" in pending_tbl or "LAC@TB" in pending_tbl or "DAL@SEA" in pending_tbl:
+        raise SystemExit("record pending table still has a Week 13 row")
+    if "Week 14 has no card in the repo" not in live or "assets/live.js" in live or final13 not in live:
+        raise SystemExit("live board is still treating an older card as current")
+    if "<title>AI Picks Week 14 pending |" not in ai or "No sides were invented." not in ai or status not in ai:
+        raise SystemExit("AI page is not the Week 14 pending board")
+    if "All 14 games are pending." not in w13_ai or "Partial board." not in w13_ai or "Grok: No answer this week." not in w13_ai:
+        raise SystemExit("Week 13 AI archive was rewritten")
+    for vid in ("5N802Ns-7fI", "YyUakGWw4LM", "Mpd8tQDqli0", "LsvJ61LLLmY", "vrJB_xGHe2o", "0NC66TPywiY", "VMwVPQtbbeo"):
+        if vid not in shorts:
+            raise SystemExit(f"shorts page dropped {vid}")
+    week13 = json.load(open(os.path.join(DATA, "rankings", "2026-w13.json")))
+    if week13["rows"][0]["team"] != "BUF" or week13["rows"][0]["rating"] != 5.6 or week13["rows"][-1]["rating"] != -10.6:
+        raise SystemExit("Week 13 rankings archive was rewritten")
+    if "Tue Dec 1, 2026 8:59 AM PT" not in (week13.get("status") or ""):
+        raise SystemExit("Week 13 rankings lost the Tuesday timestamp")
+    week14 = json.load(open(os.path.join(DATA, "rankings", "2026-w14.json")))
+    if week14["rows"][0]["team"] != "BUF" or week14["rows"][0]["rating"] != 6.5 or week14["rows"][1]["team"] != "SF" or week14["rows"][-1]["team"] != "MIA" or week14["rows"][-1]["rating"] != -10.0:
+        raise SystemExit("Week 14 rankings are not BUF 6.5 through MIA -10.0")
+    if week14.get("byes") != ["ARI", "DAL"] or len(week14.get("games") or []) != 15:
+        raise SystemExit("Week 14 schedule or byes changed")
+    print("OK week 14: rankings posted, card pending, Week 13 final 5-9-0, tracked 13-11 / 20-28 / 19-26-3 / 53-66-3")
+
+
 def main():
     global WEEKS, AI_WEEKS
     subset_fonts()
@@ -6227,6 +6469,8 @@ def main():
             validate_week10()
         if current == 13:
             validate_week13()
+        if current == 14:
+            validate_week14()
         validate_game()
         validate_analytics()
         validate_seo()
