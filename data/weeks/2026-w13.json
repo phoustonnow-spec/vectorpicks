@@ -9,7 +9,7 @@
   "line_provenance_note": "The Tuesday Dec 1 board was a PROVISIONAL market board (the Westgate sheet was not posted yet). This Thursday card is the first card on the Westgate Week 13 sheet and is the card of record. Westgate lines differ from Tuesday's market numbers in several games (for example GB@NO +6.5 vs +7, CIN@CLE +6.5 vs +7, WAS@TEN +4.5 vs +5.5, MIA@DEN -16.5 vs -14.5).",
   "market_source": "no separate market table on this Thursday card (blank, not invented)",
   "hfa_note": "Home field is about 2 points, and 0 at a neutral site. Thursday injury update uses Wednesday practice reports. Not a fully reconciled rerun.",
-  "update_note": "Thursday Dec 3, 2026 card. Vector numbers are provisional: Thursday injury update uses Wednesday practice reports (Thursday reports for Sunday games not out yet; DAL/SEA reports not out). Not a fully reconciled rerun. Every game has a side; no passes. Tiers are confidence labels, not proven probabilities. Thursday picks, Saturday update. Byes: BAL, IND, LV, NYJ. Entertainment only, not betting advice.",
+  "update_note": "Thursday Dec 3, 2026 card. Every game has a side; no passes. Tiers are confidence labels, not proven probabilities. Thursday picks, Saturday update. Byes: BAL, IND, LV, NYJ. Week 13 is complete: 14 of 14 graded, including Monday night DAL 10, SEA 36. Entertainment only, not betting advice.",
   "video_url": null,
   "video_url_note": "Placeholder: the Week 13 Thursday Short will be added in a follow-up with a verified YouTube ID; leave empty until then.",
   "tnf": {
@@ -30,14 +30,44 @@
   "westgate_leaders": {
     "status": "official Westgate Week 12 standings (SuperContest PDF created Tue Dec 1, 2026 9:49 AM PT; Gold PDF Tue Dec 1, 8:04 AM PT)",
     "supercontest": [
-      ["LAMBDA LAMBDA LAMBDA-1", "41-16-3", "1st, 42.5 pts", "Wk12 2-1-2"],
-      ["RIGGED NFL-1", "39-19-2", "2nd-T, 40.0", "Wk12 2-2-1"],
-      ["HAWAIIAN HAMMAH-2", "39-19-2", "2nd-T, 40.0", "Wk12 4-0-1"]
+      [
+        "LAMBDA LAMBDA LAMBDA-1",
+        "41-16-3",
+        "1st, 42.5 pts",
+        "Wk12 2-1-2"
+      ],
+      [
+        "RIGGED NFL-1",
+        "39-19-2",
+        "2nd-T, 40.0",
+        "Wk12 2-2-1"
+      ],
+      [
+        "HAWAIIAN HAMMAH-2",
+        "39-19-2",
+        "2nd-T, 40.0",
+        "Wk12 4-0-1"
+      ]
     ],
     "gold": [
-      ["BIG LIB-1", "36-22-2", "1st, 37.0 pts", "Wk12 2-2-1"],
-      ["JJ & JF-1", "36-23-1", "2nd-T, 36.5", "Wk12 2-2-1"],
-      ["THREAD CLOD FOOL-1", "36-23-1", "2nd-T, 36.5 (was 1st)", "Wk12 1-3-1"]
+      [
+        "BIG LIB-1",
+        "36-22-2",
+        "1st, 37.0 pts",
+        "Wk12 2-2-1"
+      ],
+      [
+        "JJ & JF-1",
+        "36-23-1",
+        "2nd-T, 36.5",
+        "Wk12 2-2-1"
+      ],
+      [
+        "THREAD CLOD FOOL-1",
+        "36-23-1",
+        "2nd-T, 36.5 (was 1st)",
+        "Wk12 1-3-1"
+      ]
     ],
     "gold_note": "BIG LIB-1 took the lead from THREAD CLOD FOOL-1.",
     "sc_top5_shared_picks_w12": "1-1-2 (GB +2.5 L, NO +10 P, NE +1.5 W, SEA +3 P)"
@@ -78,7 +108,8 @@
     ],
     "flags": [
       "Tiers are confidence labels, not proven probabilities.",
-      "Thursday picks, Saturday update."
+      "Thursday picks, Saturday update.",
+      "Week 13 is complete: 14 of 14 graded, including Monday night DAL 10, SEA 36."
     ],
     "passes": []
   },
@@ -267,7 +298,7 @@
       "note": "MNF. DAL/SEA injury reports not out yet; numbers unchanged from Tuesday. Near coin flip."
     }
   ],
-  "saturday_update":   {
+  "saturday_update": {
     "as_of": "Sat Dec 5, 2026 ~9:30 AM PT",
     "title": "Saturday update (Dec 5, 2026)",
     "folded_into_grades": false,
@@ -325,7 +356,9 @@
         "Card",
         0.0,
         "Justin Herbert cleared the concussion protocol and practiced fully Friday (listed questionable, expected to start). Chargers G Logan Taylor and LB Daiyan Henley are out. Thin edge.",
-        "Sun 10:00 AM PT"
+        "Sun 10:00 AM PT",
+        "LOSS",
+        "LAC 12, TB 20"
       ],
       [
         "SF @ NYG",
@@ -338,7 +371,9 @@
         "Card",
         2.8,
         "Brock Purdy was cleared from his ankle injury but did not travel Friday for a personal reason and is listed questionable; we price him 50/50. If he plays, the edge is thin; if not, it grows. 49ers WR Deebo Samuel is out; Giants RB Cam Skattebo is out.",
-        "Sun 10:00 AM PT"
+        "Sun 10:00 AM PT",
+        "LOSS",
+        "SF 33, NYG 23"
       ],
       [
         "JAX @ CHI",
@@ -351,7 +386,9 @@
         "Card",
         0.1,
         "Side change, coin flip: Bears RT Darnell Wright questionable after missing Friday practice and TE Colston Loveland out; Jaguars lose RB Bhayshul Tuten, TE Brenton Strange and WR Parker Washington. Our number is Chicago by 3.5, right on the line.",
-        "Sun 10:00 AM PT"
+        "Sun 10:00 AM PT",
+        "WIN",
+        "JAX 9, CHI 27"
       ],
       [
         "GB @ NO",
@@ -364,7 +401,9 @@
         "Lean",
         3.5,
         "Spencer Rattler starts for New Orleans (Tyler Shough out). Saints tackles cleared. Backup QB: Lean cap, never a Best Bet.",
-        "Sun 10:00 AM PT"
+        "Sun 10:00 AM PT",
+        "LOSS",
+        "GB 33, NO 20"
       ],
       [
         "DET @ ATL",
@@ -377,7 +416,9 @@
         "Lean",
         4.6,
         "Michael Penix Jr. is questionable (back, no practice Friday); Andy Dalton starts if he cannot. We price Penix 50/50, which cut the gap from 4.6 to 3.3. Lean, not a Best Bet.",
-        "Sun 10:00 AM PT"
+        "Sun 10:00 AM PT",
+        "LOSS",
+        "DET 20, ATL 12"
       ],
       [
         "CIN @ CLE",
@@ -390,7 +431,9 @@
         "Card",
         0.1,
         "Side change, coin flip: Browns DT Mason Graham, T Tytus Howard and G Elgton Jenkins have no designation; Joe Burrow questionable but expected to play. Our number Bengals by 6.2 against a 6.5 line.",
-        "Sun 10:00 AM PT"
+        "Sun 10:00 AM PT",
+        "WIN",
+        "CIN 10, CLE 27"
       ],
       [
         "WAS @ TEN",
@@ -403,7 +446,9 @@
         "Card",
         2.0,
         "Side change: the Titans ruled out T Dan Moore Jr., G Jackson Slater, G Chandler Zavala and WR Chimere Dike; Washington WR Stefon Diggs and T Sam Cosmi have no designation. Our number moved from Washington by 2.5 to Washington by 5.4.",
-        "Sun 10:00 AM PT"
+        "Sun 10:00 AM PT",
+        "LOSS",
+        "WAS 20, TEN 27"
       ],
       [
         "MIA @ DEN",
@@ -416,7 +461,9 @@
         "Card",
         0.3,
         "Model side only, not a recommendation (Miami excluded). Near coin flip.",
-        "Sun 1:05 PM PT"
+        "Sun 1:05 PM PT",
+        "LOSS",
+        "MIA 10, DEN 41"
       ],
       [
         "PHI @ ARI",
@@ -429,7 +476,9 @@
         "Card",
         2.6,
         "Kedon Slovis makes his first NFL start (Carson Beck out). Arizona interior linemen cleared. Bottom-tier defense underdog with a first-time starter: Card only.",
-        "Sun 1:05 PM PT"
+        "Sun 1:05 PM PT",
+        "WIN",
+        "PHI 38, ARI 39"
       ],
       [
         "BUF @ NE",
@@ -442,7 +491,9 @@
         "Lean",
         3.9,
         "Tommy DeVito starts (Drake Maye out). Patriots CB Carlton Davis and DT Christian Barmore out. Backup QB: Lean cap, never a Best Bet.",
-        "Sun 1:25 PM PT"
+        "Sun 1:25 PM PT",
+        "WIN",
+        "BUF 24, NE 26"
       ],
       [
         "CAR @ MIN",
@@ -455,7 +506,9 @@
         "Card",
         2.7,
         "Up to a Lean (gap 2.7 to 3.5): Panthers RB Chuba Hubbard and TE Darren Waller have no designation; Vikings LT Christian Darrisaw questionable after missing Friday, LB Blake Cashman and CB Isaiah Rodgers out.",
-        "Sun 1:25 PM PT"
+        "Sun 1:25 PM PT",
+        "LOSS",
+        "CAR 17, MIN 30"
       ],
       [
         "HOU @ PIT",
@@ -468,7 +521,9 @@
         "Card",
         0.0,
         "Texans DE Danielle Hunter out; Steelers CB Jalen Ramsey has no designation. Edge on Pittsburgh grew to 0.9. Sunday night.",
-        "SNF Sun 5:20 PM PT"
+        "SNF Sun 5:20 PM PT",
+        "WIN",
+        "HOU 10, PIT 13"
       ],
       [
         "DAL @ SEA",
@@ -481,7 +536,9 @@
         "Card",
         0.4,
         "Side change, thin edge, provisional: Monday game, only Thursday practice reports so far (Seahawks WR Cooper Kupp and G Anthony Bradford did not practice). Bottom-tier defense underdog: Card only.",
-        "MNF Mon 12/7 5:15 PM PT"
+        "MNF Mon 12/7 5:15 PM PT",
+        "LOSS",
+        "DAL 10, SEA 36"
       ]
     ],
     "changes": {
@@ -545,17 +602,10 @@
     ],
     "season_tracker": {
       "best_bets": "13-11",
-      "leans": "19-26",
-      "card_tier": "15-20-3",
-      "full_card": "48-58-3",
-      "note": "Weeks 3-13 through Thursday's game; passes excluded; includes Week 5 Hold 1-0 and Provisional 0-1. Graded at the Westgate line. Week 13 rows pending: 13."
-    },
-    "week_to_date": {
-      "graded": "1 of 14",
-      "full_card": "0-1",
-      "best_bets": "0-1",
-      "leans": "0-0",
-      "card": "0-0"
+      "leans": "20-28",
+      "card_tier": "19-26-3",
+      "full_card": "53-66-3",
+      "note": "Weeks 3-13 complete; passes excluded; includes Week 5 Hold 1-0 and Provisional 0-1. Graded at each row's posted contest line."
     },
     "video_url": "https://www.youtube.com/shorts/YyUakGWw4LM",
     "video_title": "Week 13 Saturday Update: Purdy & Penix Questionable, 4 Leans | Vector Picks #Shorts",
@@ -566,13 +616,14 @@
     "leaders_video_note": "Separate public Short, not a line change and not folded into the graded rows. Posted Sun Dec 6, 2026. Standings through Week 12. No tie at the cut: 2nd is a 2-way tie at 39-19-2, 5th is alone at 38-20-2, and 6th is 37-21-2, so the top five is exactly five entries. Top 5 SuperContest entries and their Week 13 picks at the Westgate SuperContest Week 13 contest lines. These contest-leader rows are not Vector picks. #1 LAMBDA LAMBDA LAMBDA-1 41-16-3: CHI -3.5, DET -5.5, PHI -4.5, PIT +2.5, SEA -6.5. #2T RIGGED NFL-1 39-19-2: KC -2.5 (already won Thursday, KC 17-10), NYG +6.5, JAX +3.5, TEN +4.5, HOU -2.5. #2T HAWAIIAN HAMMAH-2 39-19-2: CHI -3.5, GB -6.5, CLE +6.5, CAR +6.5, HOU -2.5. #4 NEOPOLITAN-1 39-20-1: JAX +3.5, GB -6.5, ARI +4.5, BUF -9.5, HOU -2.5. #5 MATTLEGEND27-1 38-20-2: GB -6.5, DET -5.5, TEN +4.5, ARI +4.5, DAL +6.5. Shared sides: HOU -2.5 and GB -6.5 (3 of 5 each); DET -5.5, TEN +4.5, ARI +4.5 (2 of 5 each). CHI -3.5 vs JAX +3.5 is a 2-2 split. KC -2.5 already won Thursday, KC 17-10. Vs Vector's Saturday card (Westgate lines): Vector is on the other side of most of them, PIT +2.5 (Card), NO +6.5 (Lean), ATL +5.5 (Lean), and WAS -4.5 (Card), and agrees on ARI +4.5 (Card) and CHI -3.5 (Card). Contest-leader rows are not Vector picks. Entertainment only, not betting advice."
   },
   "missing": [
-    "The Week 13 Thursday Short is not posted yet. The video slot stays empty until a follow-up adds a verified YouTube ID.",
-    "Vector numbers are provisional: Thursday injury update uses Wednesday practice reports (Thursday reports for Sunday games not out yet; DAL/SEA reports not out). Not a fully reconciled rerun.",
+    "The Week 13 card video_url stays empty. The Thursday Short, the predictions Short, the Saturday Short, and the leaders Short stay on the Shorts page.",
+    "Week 13 is complete: 14 of 14 graded from ESPN finals, including Monday night DAL 10, SEA 36. Full card 5-9-0. Best Bets 0-1-0 (LAR +2.5 loss). Leans 1-2-0 (NE +9.5 win, NO +6.5 loss, ATL +5.5 loss). Card 4-6-0. Graded rows stay the Thursday Dec 3 card. Saturday tier and side changes are a note only.",
     "The Tuesday Dec 1 board was a provisional market board. This Thursday card is the first card on the Westgate Week 13 sheet and is the card of record.",
     "MIA +16.5 is model side only, not a recommendation. It stays on the full card and is not a Best Bet, a Lean, or the TNF highlight.",
     "Tiers are confidence labels, not proven probabilities. Thursday picks, Saturday update. Entertainment only, not betting advice.",
     "Saturday update (Dec 5, 2026) is separate from the Thursday card. Thursday card preserved. Graded results use the Thursday picks. No Saturday Best Bet. Leans are ATL +5.5, NO +6.5, NE +9.5, and CAR +6.5 (Card to Lean on the Saturday card only). CHI -3.5 replaces JAX +3.5, CLE +6.5 replaces CIN -6.5, WAS -4.5 replaces TEN +4.5, and DAL +6.5 replaces SEA -6.5. Those Saturday sides are not folded into the graded rows.",
     "Vector numbers: Thursday model build with Saturday official injury statuses applied player by player; only the injury layer changed. Monday's DAL @ SEA uses Thursday practice reports only. Tiers are confidence labels, not proven probabilities.",
     "MIA and PHI stay off Best Bets, Leans, and highlights. MIA +16.5 remains model side only, not a recommendation."
-  ]
+  ],
+  "final_note": "Week 13 final 5-9-0 (Best Bets 0-1-0, Leans 1-2-0, Card 4-6-0). Saturday update changed the sides on JAX@CHI (CHI -3.5, win), CIN@CLE (CLE +6.5, win), WAS@TEN (WAS -4.5, loss) and DAL@SEA (DAL +6.5, loss) and moved CAR +6.5 to Lean (loss). Applied, Saturday tiers would read Best Bets 0-1-0, Leans 1-3-0, Card 4-5-0 (full card 5-9-0). Graded rows stay the Thursday card. One Best Bet: LAR +2.5 vs KC on Thursday night, a loss (KC 17, LAR 10). No Saturday Best Bet."
 }

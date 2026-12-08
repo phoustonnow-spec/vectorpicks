@@ -704,6 +704,32 @@
         "Saturday card is not folded into the graded rows",
         "Entertainment only, not betting advice"
       ]
+    },
+    {
+      "week": 14,
+      "season": 2026,
+      "published_at_pt": "2026-12-08",
+      "dedup_key": "2026-w14-tuesday",
+      "source": "Tuesday Dec 8, 2026 package. Week 13 graded from the supplied public finals, including Monday night DAL 10, SEA 36. Week 14 is rankings and schedule only. The contest sheet was not posted as of Tue Dec 8, 2026 8:55 AM PT.",
+      "included": [
+        "Week 13 final at the Thursday card: full card 5-9-0, Best Bets 0-1-0, Leans 1-2-0, Card 4-6-0",
+        "Tracked weeks through Week 13: Best Bets 13-11-0, Leans 20-28-0, Card tier 19-26-3, full card 53-66-3",
+        "Week 14 power rankings, byes ARI and DAL, schedule with no sides",
+        "Thursday, predictions, Saturday, and leaders Shorts kept"
+      ],
+      "public_video_ids": [],
+      "never_embed": [
+        "cXnzFQPN7mE"
+      ],
+      "gaps": [
+        "No Week 14 picks, edges, or lines. The card waits on the contest sheet",
+        "Week 14 injury adjustments are provisional until practice reports. Bye teams carry no injury adjustment",
+        "Saturday Week 13 side and tier changes stay a note. Graded rows stay the Thursday card",
+        "MIA +16.5 stays model side only, not a recommendation",
+        "Contest-leader rows are not Vector picks and are not on the record",
+        "The Week 13 AI board stays its own board and is not graded from this package",
+        "Entertainment only, not betting advice"
+      ]
     }
   ]
 }
