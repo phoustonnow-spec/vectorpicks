@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Check the live site after a merge. A local build is not a publish.
 
-Exit 0 only when https://www.vectorpicks.com serves the Tuesday Dec 8 package:
-Week 14 power rankings and a pending card (no picks or lines),
+Exit 0 only when https://www.vectorpicks.com serves the Wednesday Dec 9 package:
+Week 14 AI board (15 games, Grok missing, Vector Best Bet CIN +2.5),
+Week 14 power rankings and a pending card (no card picks or lines),
 Week 13 Thursday card final 5-9-0 (Best Bets 0-1-0, Leans 1-2-0, Card 4-6-0),
 tracked weeks 13-11 / 20-28 / 19-26-3 / 53-66-3,
 and the Week 13 Shorts still posted.
@@ -33,7 +34,7 @@ LIVE_MARKERS = (
 )
 HOME_MARKERS = (
     "Week 14",
-    "Tuesday, Dec 8, 2026 PT",
+    "Wednesday, Dec 9, 2026 PT",
     "Week 14 power rankings are posted. The Week 14 card is not.",
     'id="week-14-status"',
     "Week 14 card pending: the Westgate SuperContest Week 14 sheet was not posted as of Tue Dec 8, 2026 8:55 AM PT.",
@@ -244,12 +245,33 @@ CARD_MARKERS = (
     "LOSS",
 )
 AI_MARKERS = (
-    "AI Picks Week 14 pending",
-    "Week 14 card pending",
-    "No sides were invented.",
-    "No Week 14 picks, edges, or line comparisons",
+    "AI Picks Week 14 2026",
+    "Wed Dec 9, 2026",
+    "Westgate line",
+    "Westgate SuperContest Week 14",
+    "Partial board.",
+    "Grok did not answer. Nothing was filled in.",
+    "Grok: No answer this week.",
+    "paid modes require a paid plan on this account",
+    "two free Fast-mode tries",
+    "Something went wrong",
+    "GROK IS MISSING THIS WEEK",
+    "three of four AIs (Grok missing this week)",
+    "three chatbots who answered",
+    "All 15 games are pending.",
+    "Claude vs Gemini vs ChatGPT (Grok: no answer), plus Vector",
+    "Every-game sides (provisional)",
+    "Provisional top 5",
+    "CIN +2.5",
+    "SEA \u22127",
+    "NE +4.5",
+    "DEN \u22122.5",
+    "LAR +6.5",
+    "MIN @ NE",
+    "Entertainment only.",
+    "ai-picks-2026-w14.html",
     "ai-picks-2026-w13.html",
-    "Entertainment only",
+    "game.html",
 )
 AI_ARCHIVE_MARKERS = (
     "AI Picks Week 13 2026 archive",
@@ -551,18 +573,24 @@ def check(name, status, body, markers):
             "Week 10 early look",
             "Week 11 AI picks pending",
             "All 16 games are pending.",
+            "All 14 games are pending.",
             "1:16 PM PT",
             "DraftKings line",
             "GB @ LAR",
+            "AI Picks Week 14 pending",
             "AI Picks Week 13 pending",
+            "Week 14 card pending",
             "Week 13 card pending",
+            "No sides were invented.",
+            "No Best Bets",
             "Same prompt, four AIs, and us.",
             "four chatbots",
+            "LAR +2.5",
         ):
             if edge in body:
                 present.append(edge)
-        if "LAR +2.5" in body or "MIN @ NE" in body and "pick" in body.lower() and "No sides were invented." not in body:
-            present.append("Week 14 AI page invented a side")
+        if "Grok: No answer this week." not in body or "id=\"missing-grok\"" not in body:
+            present.append("Grok missing notice is hidden")
     if name == "ai-picks-w11":
         for edge in (
             "Week 10 early look",

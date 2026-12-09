@@ -51,7 +51,19 @@ Keep the week's source files in the repo. A copy in Google Drive is a backup, no
 
 ## What failed this week
 
-Report it in the pull request. For Dec 8, 2026 the Tuesday package grades Week 13 complete and posts Week 14 power rankings. Week 13 is 14 of 14 at the Thursday Dec 3 contest lines: full card 5-9-0, Best Bets 0-1-0 (LAR +2.5 loss, KC 17, LAR 10), Leans 1-2-0 (NE +9.5 win, NO +6.5 loss, ATL +5.5 loss), Card 4-6-0. Monday night is DAL 10, SEA 36 (SEA −6.5 won). Tracked weeks are Best Bets 13-11-0 (+2u), Leans 20-28-0 (−8u), Card tier 19-26-3 (−7u), full card 53-66-3 (−13u), including the Week 5 Hold 1-0 and Provisional 0-1. The Week 14 contest sheet was not posted as of Tue Dec 8, 2026 8:55 AM PT, so there is no Week 14 card and no Week 14 line. Saturday side and tier changes stay a note. Applied they would be Best Bets 0-1-0, Leans 1-3-0, Card 4-5-0, full card 5-9-0. Graded rows stay the Thursday card. MIA +16.5 stays model side only, not a recommendation. The Thursday, predictions, Saturday, and leaders Shorts stay listed. Open gaps:
+Report it in the pull request. For Dec 9, 2026 the Wednesday AI board is the Westgate SuperContest Week 14 selection sheet (PDF created Wed Dec 9, 10:09 AM PT). 15 games, all pending. Arizona and Dallas are on bye. Claude, Gemini, and ChatGPT each answered all 15 games, three Best Bets, and a ranked top 5. Grok has no answer this week: paid modes require a paid plan on this account, and two free Fast-mode tries (sent 2:19 PM and 2:47 PM PT) each stopped after about 10 minutes without an answer, the second with "Something went wrong". Nothing was filled in for Grok. Vector has one Best Bet, CIN +2.5. The other 14 sides are leans. Vector's top 5 is provisional (CIN +2.5, SEA -7, NE +4.5, DEN -2.5, LAR +6.5). Vector's MIA side is a model side only and is excluded from its top 5. This is not a fresh fully reconciled model run. ESPN on the afternoon of Dec 9 shows all 15 games scheduled and none final. No scores are stored. The weekly card, the record, the rankings, and the home card stay the Tuesday Dec 8 package: Week 14 card still pending, Week 13 final 5-9-0. Entertainment only, not betting advice. Open gaps:
+
+- No Week 14 card, edges, or lines. The card still waits on that sheet. The AI board is its own board and is not graded from the card.
+- Grok has no Week 14 picks. Nothing was filled in.
+- Injury adjustments on the Week 14 rankings are provisional until Week 14 practice reports. Teams on bye (ARI, DAL) carry no injury adjustment. Not a fresh full rerun.
+- Saturday Week 13 tier and side changes stay a note. Graded rows stay the Thursday card.
+- MIA +16.5 stays model side only, not a recommendation.
+- Week 4's 13 unpublished model sides stay off the record.
+- The Wednesday Week 13 AI board stays archived and is not graded from this package.
+- Contest-leader rows are not Vector picks and were not added to the tracker.
+- Entertainment only, not betting advice.
+
+For Dec 8, 2026 the Tuesday package grades Week 13 complete and posts Week 14 power rankings. Week 13 is 14 of 14 at the Thursday Dec 3 contest lines: full card 5-9-0, Best Bets 0-1-0 (LAR +2.5 loss, KC 17, LAR 10), Leans 1-2-0 (NE +9.5 win, NO +6.5 loss, ATL +5.5 loss), Card 4-6-0. Monday night is DAL 10, SEA 36 (SEA −6.5 won). Tracked weeks are Best Bets 13-11-0 (+2u), Leans 20-28-0 (−8u), Card tier 19-26-3 (−7u), full card 53-66-3 (−13u), including the Week 5 Hold 1-0 and Provisional 0-1. The Week 14 contest sheet was not posted as of Tue Dec 8, 2026 8:55 AM PT, so there is no Week 14 card and no Week 14 line. Saturday side and tier changes stay a note. Applied they would be Best Bets 0-1-0, Leans 1-3-0, Card 4-5-0, full card 5-9-0. Graded rows stay the Thursday card. MIA +16.5 stays model side only, not a recommendation. The Thursday, predictions, Saturday, and leaders Shorts stay listed. Open gaps:
 
 - No Week 14 picks, edges, or lines. The card waits on that sheet.
 - Injury adjustments on the Week 14 rankings are provisional until Week 14 practice reports. Teams on bye (ARI, DAL) carry no injury adjustment. Not a fresh full rerun.
