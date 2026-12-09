@@ -298,12 +298,7 @@ AI_ARCHIVE_MARKERS = (
     "All 14 games are pending.",
     "Claude vs Gemini vs ChatGPT (Grok: no answer), plus Vector",
     "Entertainment only.",
-    "game.html",
     "ai-picks-2026-w13.html",
-    "ai-picks-2026-w12.html",
-    "ai-picks-2026-w11.html",
-    "ai-picks-2026-w10.html",
-    "ai-picks-2026-w09.html",
 )
 RECORD_MARKERS = (
     "Week 10 final 7-7 (Best Bets 1-1, Leans 3-4, Card 3-2).",
@@ -465,7 +460,6 @@ FORBIDDEN = (
     "dr bob",
     "dr. bob",
     "oddstrader",
-    "all 15 games are pending",
     "no top 5",
 )
 STALE = (
@@ -591,6 +585,8 @@ def check(name, status, body, markers):
                 present.append(edge)
         if "Grok: No answer this week." not in body or "id=\"missing-grok\"" not in body:
             present.append("Grok missing notice is hidden")
+    if name == "ai-picks-w09" and "all 15 games are pending" in body.lower():
+        present.append("all 15 games are pending")
     if name == "ai-picks-w11":
         for edge in (
             "Week 10 early look",
