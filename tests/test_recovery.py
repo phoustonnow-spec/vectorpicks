@@ -30,6 +30,7 @@ def test_calendar():
     assert build.nfl_week(date(2026, 12, 3)) == 13
     assert build.nfl_week(date(2026, 12, 7)) == 13
     assert build.nfl_week(date(2026, 12, 8)) == 14
+    assert build.nfl_week(date(2026, 12, 9)) == 14
     assert build.nfl_week(date(2026, 12, 10)) == 14
     assert build.nfl_week(date(2026, 11, 4)) == 9  # gap day belongs to the next week
     assert build.nfl_week(date(2026, 11, 2)) == 8
@@ -270,9 +271,19 @@ def test_built_pages():
     assert "LAMBDA LAMBDA LAMBDA-1" in card and "41-16-3" in card
     w11 = open(os.path.join(root, "ai-picks-2026-w11.html"), encoding="utf-8").read()
     assert "cXnzFQPN7mE" not in home + ai + card + shorts + archive + w11
-    assert "<title>AI Picks Week 14 pending |" in ai
-    assert "No sides were invented." in ai and "Week 14 card pending" in ai
+    assert "<title>AI Picks Week 14 2026 |" in ai and "<title>AI Picks Week 14 2026 archive |" not in ai
+    assert "AI Picks Week 14 pending" not in ai and "No sides were invented." not in ai and "Week 14 card pending" not in ai
     assert "AI Picks Week 13 pending" not in ai and "Week 13 card pending" not in ai
+    assert "Wed Dec 9, 2026" in ai and "Westgate line" in ai and "Partial board." in ai
+    assert "Grok: No answer this week." in ai and "paid modes require a paid plan on this account" in ai
+    assert "three of four AIs (Grok missing this week)" in ai and "three chatbots who answered" in ai and "four chatbots" not in ai
+    assert "All 15 games are pending." in ai and "All 14 games are pending." not in ai and "All 16 games are pending." not in ai
+    assert "CIN +2.5" in ai and "SEA \u22127" in ai and "NE +4.5" in ai and "DEN \u22122.5" in ai and "LAR +6.5" in ai
+    assert "Provisional top 5" in ai and "Every-game sides (provisional)" in ai and "No Best Bets" not in ai
+    assert "ai-picks-2026-w14.html" in ai
+    w14_ai = open(os.path.join(root, "ai-picks-2026-w14.html"), encoding="utf-8").read()
+    assert "<title>AI Picks Week 14 2026 archive |" in w14_ai
+    assert "All 15 games are pending." in w14_ai and "Grok: No answer this week." in w14_ai and "CIN +2.5" in w14_ai
     w13_ai = open(os.path.join(root, "ai-picks-2026-w13.html"), encoding="utf-8").read()
     assert "<title>AI Picks Week 13 2026 archive |" in w13_ai
     assert "All 16 games are pending." not in w13_ai and "GB @ LAR" not in w13_ai and "four chatbots" not in w13_ai

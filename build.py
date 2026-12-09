@@ -2579,6 +2579,9 @@ def board_columns(w, ai_weeks):
     """Answered AIs, with a missing AI put back where it last appeared.
 
     A week that lists every AI keeps that week's order exactly.
+    The previous week is the template. If that week also omitted someone,
+    the slot comes from the last older week whose answers included that id,
+    so a second missing week does not slide the column to the end.
     """
     answered = [a for a in (w.get("ais") or []) if isinstance(a, dict)]
     missing = missing_ai_list(w)
@@ -2586,12 +2589,9 @@ def board_columns(w, ai_weeks):
         return [("ai", a) for a in answered]
     by_answer = {a.get("id"): a for a in answered}
     by_missing = {m.get("id"): m for m in missing}
-    prev = None
     season, week = int(w.get("season") or 0), int(w.get("week") or 0)
-    for older in reversed(ai_weeks or []):
-        if (int(older.get("season") or 0), int(older.get("week") or 0)) < (season, week):
-            prev = older
-            break
+    older = [x for x in (ai_weeks or []) if (int(x.get("season") or 0), int(x.get("week") or 0)) < (season, week)]
+    prev = older[-1] if older else None
     columns = []
     used = set()
     if prev:
@@ -2610,9 +2610,33 @@ def board_columns(w, ai_weeks):
             used.add(eid)
     for m in missing:
         eid = m.get("id")
-        if eid not in used:
+        if eid in used:
+            continue
+        insert_at = None
+        for src in reversed(older):
+            ids = [a.get("id") for a in (src.get("ais") or []) if isinstance(a, dict)]
+            if eid not in ids:
+                continue
+            idx = ids.index(eid)
+            known = {item.get("id"): i for i, (_kind, item) in enumerate(columns)}
+            insert_at = len(columns)
+            placed = False
+            for prev_id in reversed(ids[:idx]):
+                if prev_id in known:
+                    insert_at = known[prev_id] + 1
+                    placed = True
+                    break
+            if not placed:
+                for next_id in ids[idx + 1:]:
+                    if next_id in known:
+                        insert_at = known[next_id]
+                        break
+            break
+        if insert_at is None:
             columns.append(("missing", m))
-            used.add(eid)
+        else:
+            columns.insert(insert_at, ("missing", m))
+        used.add(eid)
     return columns
 
 def scoreboard_entrants(weeks):
@@ -3721,6 +3745,7 @@ def load_finals_index():
     apply_unplayed_week(out, os.path.join(DATA, "verified-finals-2026-12-02.json"), 13)
     apply_final_games(out, os.path.join(DATA, "verified-finals-2026-12-05.json"), 13)
     apply_final_games(out, os.path.join(DATA, "verified-finals-2026-12-08.json"), 13)
+    apply_unplayed_week(out, os.path.join(DATA, "verified-finals-2026-12-09.json"), 14)
     buf = out.get((9, "BUF@MIN")) or {}
     if buf.get("state") != "post" or buf.get("away_score") != 23 or buf.get("home_score") != 6:
         raise SystemExit("BUF@MIN verified final is not BUF 23, MIN 6")
@@ -6342,10 +6367,162 @@ def validate_week14():
         raise SystemExit("record pending table still has a Week 13 row")
     if "Week 14 has no card in the repo" not in live or "assets/live.js" in live or final13 not in live:
         raise SystemExit("live board is still treating an older card as current")
-    if "<title>AI Picks Week 14 pending |" not in ai or "No sides were invented." not in ai or status not in ai:
-        raise SystemExit("AI page is not the Week 14 pending board")
+    if "<title>AI Picks Week 14 2026 |" not in ai or "<title>AI Picks Week 14 2026 archive |" in ai:
+        raise SystemExit("AI page title is not the Week 14 board")
+    if "AI Picks Week 14 pending" in ai or "No sides were invented." in ai or status in ai or "Week 14 card pending" in ai:
+        raise SystemExit("AI page still says Week 14 picks are unpublished")
+    if "All 14 games are pending." in ai or "All 16 games are pending." in ai or "Same prompt, four AIs, and us." in ai or "four chatbots" in ai:
+        raise SystemExit("current AI page is still an older board or says four AIs answered")
+    if "No answer this week" in home or "Partial board." in home or "No answer this week" in card or "Partial board." in record or "Partial board." in live:
+        raise SystemExit("Week 14 AI notice leaked off the AI picks page")
+    for needle in (
+        "Wed Dec 9, 2026",
+        "Westgate line",
+        "Westgate SuperContest Week 14",
+        "Partial board.",
+        "Grok did not answer. Nothing was filled in.",
+        "Grok: No answer this week.",
+        "paid modes require a paid plan on this account",
+        "two free Fast-mode tries",
+        "Something went wrong",
+        "GROK IS MISSING THIS WEEK",
+        "three of four AIs (Grok missing this week)",
+        "three chatbots who answered",
+        "All 15 games are pending.",
+        "Entertainment only.",
+        'id="missing-grok"',
+        'id="missing-ais"',
+        "Claude vs Gemini vs ChatGPT (Grok: no answer), plus Vector",
+        "Every-game sides (provisional)",
+        "Provisional top 5",
+        "CIN +2.5",
+        "ai-picks-2026-w14.html",
+        "ai-picks-2026-w13.html",
+        'href="game.html"',
+    ):
+        if needle not in ai:
+            raise SystemExit(f"AI page is missing {needle}")
+    if "No Best Bets" in ai or "Provisional top 5 (not Best Bets)" in ai:
+        raise SystemExit("Week 14 AI page still uses the Week 13 no-Best-Bet label")
+    if "Final:" in ai.split('id="scoreboard"', 1)[0]:
+        raise SystemExit("Week 14 AI board graded a game that is not final")
+    grid = re.search(r'<table class="rec-table ai-grid">.*?</table>', ai, re.S)
+    if not grid or "Westgate line" not in grid.group(0):
+        raise SystemExit("Week 14 AI grid is missing")
+    game_rows = re.findall(r'<tr><td class="game">.*?</tr>', grid.group(0), re.S)
+    if len(game_rows) != 15:
+        raise SystemExit(f"Week 14 AI grid has {len(game_rows)} games, expected 15")
+    header = grid.group(0).split("</tr>", 1)[0]
+    for name in ("Claude", "Gemini", "Grok", "ChatGPT", "Vector"):
+        if name not in header:
+            raise SystemExit(f"Week 14 grid header is missing {name}")
+    if not (header.find("Claude") < header.find("Gemini") < header.find("Grok") < header.find("ChatGPT") < header.find("Vector")):
+        raise SystemExit("Week 14 grid is not Claude, Gemini, Grok, ChatGPT, Vector")
+    if "no answer" not in header.split("Grok", 1)[1].split("</th>", 1)[0]:
+        raise SystemExit("Grok column header does not say no answer")
+    for row in game_rows:
+        cell = re.search(r'<td data-l="Grok"[^>]*>(.*?)</td>', row, re.S)
+        text = re.sub(r"<[^>]+>", " ", cell.group(1) if cell else "")
+        if not cell or "No answer this week" not in cell.group(1) or re.search(r"\b[A-Z]{2,3}\s+[+\u2212-]\d", text):
+            raise SystemExit("A Grok cell was hidden or filled in with a pick")
+    kc = next(row for row in game_rows if "KC @ CIN" in row)
+    if "KC \u22122.5" not in kc:
+        raise SystemExit("KC @ CIN Westgate line is not KC −2.5")
+    vec_kc = re.search(r'<td data-l="Vector"[^>]*>(.*?)</td>', kc, re.S)
+    if not vec_kc or "CIN +2.5" not in vec_kc.group(1) or "tier-bestbet" not in vec_kc.group(1):
+        raise SystemExit("Vector KC @ CIN side is not the CIN +2.5 Best Bet")
+    for row in game_rows:
+        if "KC @ CIN" in row:
+            continue
+        if "tier-bestbet" in row:
+            raise SystemExit("Vector Best Bet badge is on a game other than KC @ CIN")
+    for label, side in (
+        ("MIN @ NE", "NE +4.5"),
+        ("HOU @ WAS", "HOU \u22122.5"),
+        ("TB @ BAL", "TB +2.5"),
+        ("DEN @ NYJ", "DEN \u22122.5"),
+        ("NO @ CAR", "NO +5.5"),
+        ("ATL @ CLE", "ATL +3.5"),
+        ("CHI @ MIA", "MIA +16.5"),
+        ("IND @ PHI", "PHI \u22122.5"),
+        ("TEN @ DET", "DET \u22129.5"),
+        ("LAC @ LV", "LAC +3"),
+        ("NYG @ SEA", "SEA \u22127"),
+        ("LAR @ SF", "LAR +6.5"),
+        ("BUF @ GB", "BUF \u22122.5"),
+        ("PIT @ JAX", "PIT +6.5"),
+    ):
+        body_row = next(row for row in game_rows if label in row)
+        cell = re.search(r'<td data-l="Vector"[^>]*>(.*?)</td>', body_row, re.S)
+        if not cell or side not in cell.group(1):
+            raise SystemExit(f"Vector {label} is not {side}")
+    grok_card = re.search(r'<div class="panel" id="missing-grok">.*?</div>', ai, re.S)
+    if not grok_card or "No answer this week" not in grok_card.group(0) or "<ol" in grok_card.group(0) or "Best bets" in grok_card.group(0):
+        raise SystemExit("Grok card is missing or lists picks")
+    vec_card = re.search(r'<div class="panel vec-card"><h2>Vector</h2>.*?</div>', ai, re.S)
+    if not vec_card or "CIN +2.5" not in vec_card.group(0) or "KC @ CIN" not in vec_card.group(0):
+        raise SystemExit("Vector card is missing the CIN +2.5 Best Bet")
+    ol = re.search(r'Provisional top 5</h3><ol class="picks">(.*?)</ol>', vec_card.group(0), re.S)
+    got = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw)).strip() for raw in re.findall(r"<li[^>]*>(.*?)</li>", ol.group(1) if ol else "", re.S)]
+    want = ["CIN +2.5", "SEA \u22127", "NE +4.5", "DEN \u22122.5", "LAR +6.5"]
+    if got != want:
+        raise SystemExit(f"Vector provisional top 5 is {got}")
+    if ai.count("Provisional top 5</h3>") < 2:
+        raise SystemExit("Vector provisional top 5 label is missing from the card or the summary")
+    lean_lists = re.findall(r'Every-game sides \(provisional\)</h3><ul class="picks">(.*?)</ul>', ai, re.S)
+    if len(lean_lists) < 2:
+        raise SystemExit("Vector every-game sides list is missing")
+    for raw in lean_lists:
+        items = re.findall(r"<li[^>]*>(.*?)</li>", raw, re.S)
+        text = re.sub(r"<[^>]+>", " ", raw)
+        if len(items) != 14 or "CIN +2.5" in text:
+            raise SystemExit("Vector leans must be the other 14 sides and must exclude the Best Bet")
+    if "<b>Grok</b>" not in ai.split('id="scoreboard"', 1)[-1]:
+        raise SystemExit("season scoreboard dropped Grok")
+    board = json.load(open(os.path.join(DATA, "ai-picks", "2026-w14.json"), encoding="utf-8"))
+    if board.get("partial") is not True or board.get("week") != 14 or board.get("as_of") != "Wed Dec 9, 2026":
+        raise SystemExit("Week 14 file is not the Wednesday partial board")
+    if (board.get("missing_ais") or [{}])[0].get("id") != "grok":
+        raise SystemExit("Week 14 file is not the partial Grok-missing board")
+    if "paid modes require a paid plan" not in (board["missing_ais"][0].get("reason") or ""):
+        raise SystemExit("Week 14 Grok reason was rewritten")
+    if [a.get("id") for a in board.get("ais") or []] != ["claude", "gemini", "chatgpt"]:
+        raise SystemExit("Week 14 answers are not Claude, Gemini, and ChatGPT only")
+    if "grok" in (board.get("grades") or {}):
+        raise SystemExit("Week 14 graded Grok without an answer")
+    if len(board.get("games") or []) != 15 or board.get("ungraded_games") != [g["game"] for g in board["games"]]:
+        raise SystemExit("Week 14 is not 15 ungraded games")
+    if board.get("graded") is not False or board.get("results"):
+        raise SystemExit("Week 14 stored a result before any game is final")
+    vec = board.get("vector") or {}
+    if vec.get("pick5_label") != "Provisional top 5" or vec.get("lean_label") != "Every-game sides (provisional)":
+        raise SystemExit("Vector top 5 or leans label was rewritten")
+    if [b.get("pick") for b in vec.get("best_bets") or []] != ["CIN +2.5"] or vec.get("pick5") != ["CIN +2.5", "SEA -7", "NE +4.5", "DEN -2.5", "LAR +6.5"]:
+        raise SystemExit("Vector Best Bet or top 5 picks were rewritten")
+    if any(row.get("pick") == "CIN +2.5" for row in vec.get("leans") or []):
+        raise SystemExit("Vector leans include the Best Bet")
+    if len(vec.get("leans") or []) != 14 or len(vec.get("sides") or {}) != 15:
+        raise SystemExit("Vector does not have 15 sides and 14 leans")
+    if board["vector"]["sides"].get("KC@CIN") != "CIN +2.5" or board["ais"][0]["sides"]["TB@BAL"].get("pick") != "TB +2.5":
+        raise SystemExit("A Week 14 side was rewritten")
+    if board["ais"][0].get("tiebreaker") != 41 or board["ais"][1].get("tiebreaker") != 42 or board["ais"][2].get("tiebreaker") != 42:
+        raise SystemExit("A Week 14 tiebreaker was rewritten")
+    low = ai.lower().replace("webmanifest", "")
+    for bad in ("draftkings", "fanduel", "betmgm", "bet365", "pff", "walter", "dr. bob", "dr bob", "unexpected points", "kevin cole", "lineup field", "splash", "bman"):
+        if bad in low:
+            raise SystemExit(f"AI page names a source that stays off the site: {bad}")
+    if re.search(r"\bsharp\b", low):
+        raise SystemExit("AI page names a source that stays off the site: sharp")
+    w14_ai = open(os.path.join(OUT, "ai-picks-2026-w14.html"), encoding="utf-8").read()
+    if "<title>AI Picks Week 14 2026 archive |" not in w14_ai or "All 15 games are pending." not in w14_ai or "Grok: No answer this week." not in w14_ai:
+        raise SystemExit("Week 14 AI archive was not written")
     if "All 14 games are pending." not in w13_ai or "Partial board." not in w13_ai or "Grok: No answer this week." not in w13_ai:
         raise SystemExit("Week 13 AI archive was rewritten")
+    if "Wed Dec 9, 2026" in w13_ai or "All 15 games are pending." in w13_ai or "MIN @ NE" in w13_ai:
+        raise SystemExit("Week 13 AI archive picked up the Week 14 board")
+    sitemap = open(os.path.join(OUT, "sitemap.xml"), encoding="utf-8").read()
+    if "https://www.vectorpicks.com/ai-picks-2026-w14.html" not in sitemap or "https://www.vectorpicks.com/ai-picks-2026-w13.html" not in sitemap:
+        raise SystemExit("sitemap is missing a Week 14 or Week 13 AI archive")
     for vid in ("5N802Ns-7fI", "YyUakGWw4LM", "Mpd8tQDqli0", "LsvJ61LLLmY", "vrJB_xGHe2o", "0NC66TPywiY", "VMwVPQtbbeo"):
         if vid not in shorts:
             raise SystemExit(f"shorts page dropped {vid}")
