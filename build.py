@@ -4220,8 +4220,10 @@ def validate_sources(weeks, rows, shorts):
         card14 = json.load(open(card14_path))
         if card14.get("as_of") != "Thu Dec 10, 2026 8:30 AM PT":
             raise SystemExit("week 14 card stamp is not Thu Dec 10, 2026 8:30 AM PT")
-        if card14.get("video_url"):
-            raise SystemExit("week 14 Thursday Short link must stay empty until a verified id is added")
+        if card14.get("video_url") != "https://www.youtube.com/shorts/ODVM4-DEcr4":
+            raise SystemExit("week 14 Thursday Short is not https://www.youtube.com/shorts/ODVM4-DEcr4")
+        if (card14.get("short") or {}).get("youtube_url") != card14.get("video_url"):
+            raise SystemExit("week 14 card short does not match video_url")
         if card14["summary"].get("best_bets") != ["CIN +2.5 vs KC", "LAR +6.5 at SF"]:
             raise SystemExit("week 14 Best Bet list changed")
         if card14["summary"].get("leans") != [
@@ -6334,11 +6336,8 @@ def validate_week14():
         "<b>SF</b></td><td>5.5</td><td>9</td><td class=\"pos\">+7</td>",
         "<b>SEA</b></td><td>5.3</td><td>2</td><td class=\"neg\">\u22121</td>",
         "<b>MIA</b></td><td>\u221210.0</td><td>32</td><td>0</td>",
-        'data-yt="5N802Ns-7fI"',
-        "Week 13 Westgate SuperContest Top 5 Leaders",
-        "YyUakGWw4LM",
-        "Mpd8tQDqli0",
-        "LsvJ61LLLmY",
+        'data-yt="ODVM4-DEcr4"',
+        "Week 14 NFL AI Picks: NE +4.5 Lean Tonight (MIN @ NE) | Week 13 Recap",
         "Entertainment only, not betting advice.",
     ):
         if needle not in home:
@@ -6364,6 +6363,7 @@ def validate_week14():
         "&middot; 3 pending",
         "&middot; 10 pending",
         "&middot; 13 pending",
+        'data-yt="5N802Ns-7fI"',
     ):
         if stale in home:
             raise SystemExit(f"home still has a stale marker ({stale})")
@@ -6423,8 +6423,13 @@ def validate_week14():
     ):
         if needle not in card:
             raise SystemExit(f"weekly card is missing {needle}")
-    if status in card or "No Week 14 picks, edges, or line comparisons" in card or "youtube.com/shorts/" in card.split('id="tnf"', 1)[0]:
-        raise SystemExit("Week 14 card still says the card is pending or renders a Short")
+    if status in card or "No Week 14 picks, edges, or line comparisons" in card:
+        raise SystemExit("Week 14 card still says the card is pending")
+    hero = card.split('id="tnf"', 1)[0]
+    if "https://www.youtube.com/shorts/ODVM4-DEcr4" not in hero or "ODVM4-DEcr4" not in hero:
+        raise SystemExit("Week 14 card hero is missing the Thursday Short")
+    if "5N802Ns-7fI" in hero or "YyUakGWw4LM" in hero or "LsvJ61LLLmY" in hero or "Mpd8tQDqli0" in hero:
+        raise SystemExit("Week 14 card hero is showing an earlier Short")
     table = card.split("Full card: Market vs Our Spread", 1)[-1].split("</section>", 1)[0]
     if table.count("PENDING") != 15 or 'res-win">WIN' in table or 'res-loss">LOSS' in table:
         raise SystemExit("Week 14 card table is not 15 pending rows")
@@ -6665,9 +6670,11 @@ def validate_week14():
     sitemap = open(os.path.join(OUT, "sitemap.xml"), encoding="utf-8").read()
     if "https://www.vectorpicks.com/ai-picks-2026-w14.html" not in sitemap or "https://www.vectorpicks.com/ai-picks-2026-w13.html" not in sitemap:
         raise SystemExit("sitemap is missing a Week 14 or Week 13 AI archive")
-    for vid in ("5N802Ns-7fI", "YyUakGWw4LM", "Mpd8tQDqli0", "LsvJ61LLLmY", "vrJB_xGHe2o", "0NC66TPywiY", "VMwVPQtbbeo"):
+    for vid in ("ODVM4-DEcr4", "5N802Ns-7fI", "YyUakGWw4LM", "Mpd8tQDqli0", "LsvJ61LLLmY", "vrJB_xGHe2o", "0NC66TPywiY", "VMwVPQtbbeo"):
         if vid not in shorts:
             raise SystemExit(f"shorts page dropped {vid}")
+    if shorts.find("ODVM4-DEcr4") > shorts.find("5N802Ns-7fI"):
+        raise SystemExit("Week 14 Thursday Short is not ahead of the earlier Shorts")
     week13 = json.load(open(os.path.join(DATA, "rankings", "2026-w13.json")))
     if week13["rows"][0]["team"] != "BUF" or week13["rows"][0]["rating"] != 5.6 or week13["rows"][-1]["rating"] != -10.6:
         raise SystemExit("Week 13 rankings archive was rewritten")

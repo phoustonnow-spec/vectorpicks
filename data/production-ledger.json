@@ -758,6 +758,29 @@
         "The Week 14 AI board stays its own board",
         "Entertainment only, not betting advice"
       ]
+    },
+    {
+      "week": 14,
+      "season": 2026,
+      "published_at_pt": "2026-12-10",
+      "dedup_key": "2026-w14-thursday-short",
+      "source": "Public YouTube Short https://www.youtube.com/shorts/ODVM4-DEcr4 on Vector Picks, title Week 14 NFL AI Picks: NE +4.5 Lean Tonight (MIN @ NE) | Week 13 Recap. Verified public Thu Dec 10, 2026. The earlier Shorts stay listed.",
+      "included": [
+        "Week 14 Thursday YouTube Short on the home Latest Short",
+        "Same Short on the Week 14 card video slot",
+        "Same Short listed first on the Shorts page",
+        "Earlier Shorts kept"
+      ],
+      "public_video_ids": [
+        "ODVM4-DEcr4"
+      ],
+      "never_embed": [
+        "cXnzFQPN7mE"
+      ],
+      "gaps": [
+        "The Short is the published Thursday card. It is not a line change.",
+        "Entertainment only, not betting advice"
+      ]
     }
   ]
 }

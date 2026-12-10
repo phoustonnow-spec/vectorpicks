@@ -10,8 +10,12 @@
   "market_source": "no separate market table on this Thursday card (blank, not invented)",
   "hfa_note": "Home field is about 2 points, and 0 at a neutral site. Thursday injury update uses the official Wednesday practice reports. Not a fully reconciled rerun.",
   "update_note": "Thursday Dec 10, 2026 card. Thursday injury update uses the official Wednesday practice reports (MIN/NE final game statuses for TNF; Thursday reports for Sunday games not out yet; PIT/JAX reports not out). Not a fully reconciled rerun. Every game has a side; no passes. Tiers are confidence labels, not proven probabilities. Thursday picks, Saturday update. Byes: ARI, DAL. Entertainment only, not betting advice.",
-  "video_url": null,
-  "video_url_note": "Placeholder: the Week 14 Thursday Short will be added in a follow-up with a verified YouTube ID; leave empty until then.",
+  "video_url": "https://www.youtube.com/shorts/ODVM4-DEcr4",
+  "video_url_note": "Verified public YouTube Short on @VectorPicks, published Thu Dec 10, 2026.",
+  "short": {
+    "title": "Week 14 NFL AI Picks: NE +4.5 Lean Tonight (MIN @ NE) | Week 13 Recap",
+    "youtube_url": "https://www.youtube.com/shorts/ODVM4-DEcr4"
+  },
   "tnf": {
     "game": "MIN @ NE",
     "kickoff_pt": "Thu Dec 10, 5:15 PM PT",
@@ -311,7 +315,7 @@
     }
   ],
   "missing": [
-    "The Week 14 Thursday Short is not posted yet. The video slot stays empty until a follow-up adds a verified YouTube ID.",
+    "The Week 14 Thursday Short is https://www.youtube.com/shorts/ODVM4-DEcr4. It is the published Thursday card. It is not a line change.",
     "Thursday injury update uses the official Wednesday practice reports (MIN/NE final game statuses for TNF; Thursday reports for Sunday games not out yet; PIT/JAX reports not out). Not a fully reconciled rerun.",
     "The Tuesday Dec 8 board was a provisional market board. This Thursday card is the first card on the Westgate Week 14 sheet and is the card of record. Tuesday provisional board: NE +4.5, Lean, gap 3.1, kept as history.",
     "MIA +16.5 is model side only, not a recommendation. It stays on the full card and is not a Best Bet, a Lean, or a highlight.",

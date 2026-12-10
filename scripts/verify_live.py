@@ -89,22 +89,17 @@ HOME_MARKERS = (
     "&middot; 11 pending",
     "&middot; 15 pending",
     "Tracked weeks",
-    "5N802Ns-7fI",
-    'data-yt="5N802Ns-7fI"',
-    "Week 13 Westgate SuperContest Top 5 Leaders",
-    "Texans &amp; Packers on 3 of 5",
+    "ODVM4-DEcr4",
+    'data-yt="ODVM4-DEcr4"',
+    "Week 14 NFL AI Picks: NE +4.5 Lean Tonight (MIN @ NE) | Week 13 Recap",
     "HAWAIIAN HAMMAH-2 42-21-2",
-    "YyUakGWw4LM",
-    "Week 13 Saturday Update: Purdy &amp; Penix Questionable, 4 Leans | Vector Picks #Shorts",
-    "Mpd8tQDqli0",
-    "AI predicts TNF: Rams 23, Chiefs 21 | Vector Picks",
-    "Also this week",
-    "LsvJ61LLLmY",
-    "Week 13 NFL AI Picks: LAR +2.5 Best Bet Tonight (KC @ LAR) | Week 12 Recap",
     "Entertainment only, not betting advice",
     "Entertainment and opinion only. Not betting advice.",
 )
 SHORTS_MARKERS = (
+    "ODVM4-DEcr4",
+    "youtube-nocookie.com/embed/ODVM4-DEcr4",
+    "Week 14 NFL AI Picks: NE +4.5 Lean Tonight (MIN @ NE) | Week 13 Recap",
     "5N802Ns-7fI",
     "youtube-nocookie.com/embed/5N802Ns-7fI",
     "Week 13 Westgate SuperContest Top 5 Leaders",
@@ -191,6 +186,8 @@ SHORTS_MARKERS = (
 CARD_MARKERS = (
     "Thu Dec 10, 2026 8:30 AM PT",
     "Thursday Dec 10, 2026 card",
+    "ODVM4-DEcr4",
+    "https://www.youtube.com/shorts/ODVM4-DEcr4",
     "Byes: ARI, DAL.",
     "Week 13 final 5-9-0 (Best Bets 0-1-0, Leans 1-2-0, Card 4-6-0).",
     "DAL 10, SEA 36",
@@ -538,12 +535,12 @@ def check(name, status, body, markers):
         or "13 games pending" in body
     ):
         present.append("Week 14 Thursday card table is not 15 pending contest-line rows")
-    if name == "homepage" and ('data-yt="5N802Ns-7fI"' not in body or 'data-yt="YyUakGWw4LM"' in body or 'data-yt="Mpd8tQDqli0"' in body or 'data-yt="LsvJ61LLLmY"' in body or 'data-yt="vrJB_xGHe2o"' in body or 'data-yt="0NC66TPywiY"' in body or 'data-yt="VMwVPQtbbeo"' in body or 'data-yt="aXnadwU-Z7U"' in body or 'data-yt="Qd7DWqq_jy8"' in body):
-        present.append("home latest Short is not the Week 13 leaders Short")
+    if name == "homepage" and ('data-yt="ODVM4-DEcr4"' not in body or 'data-yt="5N802Ns-7fI"' in body or 'data-yt="YyUakGWw4LM"' in body or 'data-yt="Mpd8tQDqli0"' in body or 'data-yt="LsvJ61LLLmY"' in body or 'data-yt="vrJB_xGHe2o"' in body or 'data-yt="0NC66TPywiY"' in body or 'data-yt="VMwVPQtbbeo"' in body or 'data-yt="aXnadwU-Z7U"' in body or 'data-yt="Qd7DWqq_jy8"' in body):
+        present.append("home latest Short is not the Week 14 Thursday Short")
     if name == "card":
         hero = body.split('id="tnf"', 1)[0]
-        if "youtube.com/shorts/" in hero or "Thu Dec 10, 2026 8:30 AM PT" not in hero:
-            present.append("Week 14 card hero renders a Short or lost the Thursday stamp")
+        if "ODVM4-DEcr4" not in hero or "Thu Dec 10, 2026 8:30 AM PT" not in hero:
+            present.append("Week 14 card hero is missing the Thursday Short or the Thursday stamp")
     if name == "live" and ("assets/live.js" not in body or "Our Spread is the Week 14" not in body or "Week 14 has no card in the repo" in body or "Week 14 card pending" in body):
         present.append("live board is not the Week 14 card")
     if name in ("card", "record"):
@@ -606,7 +603,8 @@ def check(name, status, body, markers):
     if name == "week10-card" and ("Week 11" in body or "IND +12.5" in body or "WAS +6.5" in body or "LqjTjbZOWb4" in body or "aXnadwU-Z7U" in body):
         present.append("week 11 card leaked into the week 10 archive")
     order_bad = name == "shorts" and (
-        body.find("5N802Ns-7fI") > body.find("YyUakGWw4LM")
+        body.find("ODVM4-DEcr4") > body.find("5N802Ns-7fI")
+        or body.find("5N802Ns-7fI") > body.find("YyUakGWw4LM")
         or body.find("YyUakGWw4LM") > body.find("Mpd8tQDqli0")
         or body.find("Mpd8tQDqli0") > body.find("LsvJ61LLLmY")
         or body.find("LsvJ61LLLmY") > body.find("vrJB_xGHe2o")
