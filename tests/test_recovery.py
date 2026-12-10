@@ -133,20 +133,18 @@ def test_built_pages():
     assert "Vector power rankings entering Week 10" not in home
     assert "Vector power rankings entering Week 11" not in home
     shorts = open(os.path.join(root, "shorts.html"), encoding="utf-8").read()
-    assert "5N802Ns-7fI" in home and 'data-yt="5N802Ns-7fI"' in home
-    assert "Week 13 Westgate SuperContest Top 5 Leaders | Texans &amp; Packers on 3 of 5 #Shorts" in home
-    assert "Week 13 Saturday Update: Purdy &amp; Penix Questionable, 4 Leans | Vector Picks #Shorts" in home
-    assert 'data-yt="YyUakGWw4LM"' not in home and 'data-yt="Mpd8tQDqli0"' not in home and 'data-yt="LsvJ61LLLmY"' not in home
-    assert "Also this week" in home and "https://www.youtube.com/shorts/YyUakGWw4LM" in home and "https://www.youtube.com/shorts/LsvJ61LLLmY" in home and "https://www.youtube.com/shorts/Mpd8tQDqli0" in home
+    assert "ODVM4-DEcr4" in home and 'data-yt="ODVM4-DEcr4"' in home
+    assert "Week 14 NFL AI Picks: NE +4.5 Lean Tonight (MIN @ NE) | Week 13 Recap" in home
+    assert 'data-yt="5N802Ns-7fI"' not in home and 'data-yt="YyUakGWw4LM"' not in home and 'data-yt="Mpd8tQDqli0"' not in home and 'data-yt="LsvJ61LLLmY"' not in home
     assert "HAWAIIAN HAMMAH-2 42-21-2" in home and "MATTLEGEND27-1 42-21-2" in home
     assert "These standings are not Vector picks." in home
-    assert "AI predicts TNF: Rams 23, Chiefs 21 | Vector Picks" in home
-    assert "Week 13 NFL AI Picks: LAR +2.5 Best Bet Tonight (KC @ LAR) | Week 12 Recap" in home
     assert 'data-yt="vrJB_xGHe2o"' not in home and 'data-yt="0NC66TPywiY"' not in home and 'data-yt="VMwVPQtbbeo"' not in home
     assert 'data-yt="aXnadwU-Z7U"' not in home and 'data-yt="Qd7DWqq_jy8"' not in home
     assert "Entertainment only, not betting advice" in home
     assert "MATTLEGEND27-1 34-16" in shorts and "RJ551155-3 33-17" in shorts and "TB +7 (4 of 5)" in shorts
     assert "Contest-leader rows are not Vector picks" in shorts
+    assert "ODVM4-DEcr4" in shorts and shorts.find("ODVM4-DEcr4") < shorts.find("5N802Ns-7fI")
+    assert "youtube-nocookie.com/embed/ODVM4-DEcr4" in shorts
     assert "5N802Ns-7fI" in shorts and shorts.find("5N802Ns-7fI") < shorts.find("YyUakGWw4LM")
     assert "youtube-nocookie.com/embed/5N802Ns-7fI" in shorts
     assert "HAWAIIAN HAMMAH-2 39-19-2" in shorts and "MATTLEGEND27-1 38-20-2" in shorts and "5th is alone at 38-20-2" in shorts
@@ -159,7 +157,8 @@ def test_built_pages():
     pred_card = shorts.split("youtube-nocookie.com/embed/Mpd8tQDqli0", 1)[1].split('<div class="short">', 1)[0]
     for bad in ("spread", "odds", "vegas", "westgate", "best bet", "21+"):
         assert bad not in pred_card.lower()
-    assert "Mpd8tQDqli0" not in card and "youtube.com/shorts/" not in card.split('id="tnf"', 1)[0]
+    assert "Mpd8tQDqli0" not in card
+    assert "https://www.youtube.com/shorts/ODVM4-DEcr4" in card.split('id="tnf"', 1)[0]
     w13_card = open(os.path.join(root, "card-2026-w13.html"), encoding="utf-8").read()
     assert "5N802Ns-7fI" in w13_card and "YyUakGWw4LM" in w13_card and "LsvJ61LLLmY" in w13_card
     assert "HAWAIIAN HAMMAH-2 39-19-2" in w13_card and "Contest-leader rows are not Vector picks" in w13_card
@@ -277,7 +276,7 @@ def test_built_pages():
     assert "Qd7DWqq_jy8" in hero and "aXnadwU-Z7U" not in hero
     assert "Model side only, not a recommendation" in card
     hero = card.split('id="tnf"', 1)[0]
-    assert "Thu Dec 10, 2026 8:30 AM PT" in hero and "youtube.com/shorts/" not in hero
+    assert "Thu Dec 10, 2026 8:30 AM PT" in hero and "ODVM4-DEcr4" in hero
     assert "vrJB_xGHe2o" not in card and "0NC66TPywiY" not in card and "5N802Ns-7fI" not in card
     assert "LAMBDA LAMBDA LAMBDA-1" in card and "45-17-3" in card
     w13_hero = w13_card.split('id="tnf"', 1)[0]
