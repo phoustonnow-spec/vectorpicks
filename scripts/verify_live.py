@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Check the live site after a merge. A local build is not a publish.
 
-Exit 0 only when https://www.vectorpicks.com serves the Wednesday Dec 9 package:
-Week 14 AI board (15 games, Grok missing, Vector Best Bet CIN +2.5),
-Week 14 power rankings and a pending card (no card picks or lines),
-Week 13 Thursday card final 5-9-0 (Best Bets 0-1-0, Leans 1-2-0, Card 4-6-0),
-tracked weeks 13-11 / 20-28 / 19-26-3 / 53-66-3,
-and the Week 13 Shorts still posted.
+Exit 0 only when https://www.vectorpicks.com serves the Thursday Dec 10 package:
+Week 14 Thursday card (15 games, contest lines, NE +4.5 Lean, Best Bets CIN +2.5 and LAR +6.5),
+Week 14 power rankings from Tuesday, Week 13 final 5-9-0,
+tracked weeks 13-11 / 20-28 / 19-26-3 / 53-66-3 with 15 Week 14 rows pending,
+the Week 13 leader recap, the Week 14 AI board left as posted,
+and the Week 13 Shorts still posted. The Week 14 Thursday Short slot stays empty.
 Exit 1 when production is still an older card or is missing a marker.
 
   python3 scripts/verify_live.py
@@ -26,59 +26,51 @@ W9_CARD_URL = "https://www.vectorpicks.com/card-2026-w09.html"
 W10_CARD_URL = "https://www.vectorpicks.com/card-2026-w10.html"
 LIVE_MARKERS = (
     "Live Board",
-    "Week 14 has no card in the repo",
-    "Week 13 final 5-9 (Best Bets 0-1, Leans 1-2, Card 4-6).",
-    "Week 14 card pending",
-    "No Week 14 picks, edges, or line comparisons",
+    "assets/live.js",
+    "Our Spread is the Week 14",
+    "NE +4.5",
     "Entertainment and opinion only",
 )
 HOME_MARKERS = (
     "Week 14",
-    "Wednesday, Dec 9, 2026 PT",
-    "Week 14 power rankings are posted. The Week 14 card is not.",
-    'id="week-14-status"',
-    "Week 14 card pending: the Westgate SuperContest Week 14 sheet was not posted as of Tue Dec 8, 2026 8:55 AM PT.",
+    "Thursday, Dec 10, 2026 PT",
+    "Thu Dec 10, 2026 8:30 AM PT",
+    "Thursday Dec 10, 2026 card",
     "Byes: ARI, DAL.",
-    "MIN @ NE (TNF Thu Dec 10)",
-    "PIT @ JAX (MNF Mon Dec 14)",
-    "No Week 14 picks, edges, or line comparisons are published here.",
-    'id="week-13-final"',
-    "Week 13 final 5-9 (Best Bets 0-1, Leans 1-2, Card 4-6).",
+    "15 games pending. Not graded.",
+    'id="week-13-recap"',
     "Week 13 final 5-9-0 (Best Bets 0-1-0, Leans 1-2-0, Card 4-6-0).",
     'id="tnf"',
-    "LAR +2.5",
-    "Best Bet",
-    "KC @ LAR",
-    "Thu Dec 3, 5:15 PM PT",
-    "KC \u22122.5",
-    "Our Spread LAR \u22121.8",
-    "Gap 4.3",
-    "LOSS",
-    "ATL +5.5",
-    "NO +6.5",
-    "NE +9.5",
+    "NE +4.5",
+    "Lean",
+    "MIN @ NE",
+    "Thu Dec 10, 5:15 PM PT",
+    "MIN \u22124.5",
+    "Our Spread MIN \u22120.5",
+    "Gap 4.0",
+    "Tuesday Dec 8 provisional market board: NE +4.5, Lean, gap 3.1",
+    "never a Best Bet",
+    "CIN +2.5",
+    "LAR +6.5",
+    "SEA \u22127",
     "MIA +16.5",
     "Model side only, not a recommendation",
-    "Saturday update (Dec 5, 2026)",
-    "No Saturday Best Bet - 4 Leans",
     "KC 17, LAR 10",
     "DAL 10, SEA 36",
+    "SEA -6.5 won",
     "Thursday card",
-    "CAR +6.5 at MIN (new)",
     "Tiers are confidence labels, not proven probabilities.",
     "Thursday picks, Saturday update.",
-    "Week 12 final 6-8-2 (Best Bets 0-0-0, Leans 2-1-0, Card 4-7-2).",
-    "CAR 38, TB 20",
-    "TB -3 lost",
-    "Graded rows stay the Wednesday card.",
-    'id="week-12-recap"',
+    "Graded rows stay the Thursday card.",
+    'id="week-13-recap"',
     "LAMBDA LAMBDA LAMBDA-1",
-    "41-16-3",
-    "Wk12 2-1-2",
+    "45-17-3",
+    "Wk13 4-1",
+    "JERRYDABEST-1",
+    "39-24-2",
+    "new leader",
     "BIG LIB-1",
-    "36-22-2",
-    "took the lead",
-    "THREAD CLOD FOOL-1",
+    "fell to 3rd",
     'id="rankings"',
     "Vector power rankings entering Week 14",
     "Injury adjustments are built player by player but remain provisional until Week 14 practice reports",
@@ -93,16 +85,15 @@ HOME_MARKERS = (
     "-8u",
     "-7u",
     "-13u",
-    "&middot; 0 pending",
+    "&middot; 2 pending",
+    "&middot; 11 pending",
+    "&middot; 15 pending",
     "Tracked weeks",
     "5N802Ns-7fI",
     'data-yt="5N802Ns-7fI"',
     "Week 13 Westgate SuperContest Top 5 Leaders",
     "Texans &amp; Packers on 3 of 5",
-    "HAWAIIAN HAMMAH-2 39-19-2",
-    "MATTLEGEND27-1 38-20-2",
-    "HOU -2.5 and GB -6.5 (3 of 5 each)",
-    "5th is alone at 38-20-2",
+    "HAWAIIAN HAMMAH-2 42-21-2",
     "YyUakGWw4LM",
     "Week 13 Saturday Update: Purdy &amp; Penix Questionable, 4 Leans | Vector Picks #Shorts",
     "Mpd8tQDqli0",
@@ -174,7 +165,6 @@ SHORTS_MARKERS = (
     "Week 4 Westgate SuperContest Top 5 Leaders",
     "LAMBDA LAMBDA LAMBDA-1 29-10-1",
     "LAMBDA LAMBDA LAMBDA-1 32-12-1",
-    "Official Westgate Week 12 standings",
     "LAMBDA LAMBDA LAMBDA-1 41-16-3",
     "LAMBDA LAMBDA LAMBDA-1 39-15-1",
     "LAMBDA LAMBDA LAMBDA-1 36-13-1",
@@ -184,6 +174,8 @@ SHORTS_MARKERS = (
     "Unofficial.",
     "Not Westgate official standings",
     "until Westgate posts the Week 9 standings",
+    "Official Westgate Week 13 standings",
+    "LAMBDA LAMBDA LAMBDA-1 45-17-3",
     "SuperContest top 5",
     "SuperContest Gold top 6",
     "tie for fifth",
@@ -197,52 +189,54 @@ SHORTS_MARKERS = (
     "BUF@MIN (Monday night) is Pending",
 )
 CARD_MARKERS = (
-    "Week 14 card pending",
-    "No Week 14 picks, edges, or line comparisons",
+    "Thu Dec 10, 2026 8:30 AM PT",
+    "Thursday Dec 10, 2026 card",
     "Byes: ARI, DAL.",
     "Week 13 final 5-9-0 (Best Bets 0-1-0, Leans 1-2-0, Card 4-6-0).",
     "DAL 10, SEA 36",
-    "Thu Dec 3, 2026 8:35 AM PT",
-    "Thursday Dec 3, 2026 card",
+    "SEA -6.5 won",
     'id="card-as-of"',
     'id="tnf"',
-    "LAR +2.5",
-    "Best Bet",
-    "KC @ LAR",
-    "Thu Dec 3, 5:15 PM PT",
-    "KC \u22122.5",
-    "Our Spread LAR \u22121.8",
-    "Gap 4.3",
-    "Tuesday Dec 1 provisional market board: LAR +2.5, Card, gap 2.8",
-    "Jaylon Moore",
+    "NE +4.5",
+    "Lean",
+    "MIN @ NE",
+    "Thu Dec 10, 5:15 PM PT",
+    "MIN \u22124.5",
+    "Our Spread MIN \u22120.5",
+    "Gap 4.0",
+    "Tuesday Dec 8 provisional market board: NE +4.5, Lean, gap 3.1",
+    "Tommy DeVito",
     'id="changes-since-tuesday"',
-    "ATL +5.5",
-    "NO +6.5",
-    "NE +9.5",
+    "CIN +2.5",
+    "LAR +6.5",
+    "SEA \u22127",
+    "HOU \u22122.5",
+    "BAL \u22122.5",
+    "DEN \u22122.5",
+    "CAR \u22125.5",
+    "CLE \u22123.5",
+    "CHI \u221216.5",
+    "PHI \u22122.5",
+    "DET \u22129.5",
+    "LV \u22123",
+    "SF \u22126.5",
+    "KC \u22122.5",
+    "BUF \u22122.5",
+    "JAX \u22126.5",
     "MIA +16.5",
     "Model side only, not a recommendation",
     "Not a fully reconciled rerun.",
     "Tiers are confidence labels, not proven probabilities.",
     "Thursday picks, Saturday update.",
+    "45-17-3",
+    "JERRYDABEST-1",
+    "Westgate SuperContest Week 14 selection sheet",
     "Entertainment only, not betting advice.",
-    "Saturday update (Dec 5, 2026)",
-    "No Saturday Best Bet - 4 Leans",
-    "Thursday card. Preserved unchanged.",
-    "YyUakGWw4LM",
-    "LsvJ61LLLmY",
-    "5N802Ns-7fI",
-    "HAWAIIAN HAMMAH-2 39-19-2",
-    "Contest-leader rows are not Vector picks",
     "KC 17, LAR 10",
-    "Week 12 final 6-8-2 (Best Bets 0-0-0, Leans 2-1-0, Card 4-7-2).",
-    "CAR 38, TB 20",
-    "TB -3 lost",
     "LAMBDA LAMBDA LAMBDA-1",
-    "41-16-3",
     "BIG LIB-1",
-    "took the lead",
-    "WIN",
-    "LOSS",
+    "fell to 3rd",
+    "PENDING",
 )
 AI_MARKERS = (
     "AI Picks Week 14 2026",
@@ -340,8 +334,9 @@ RECORD_MARKERS = (
     "-2u",
     "-6u",
     "The other 12 Week 11 rows stay pending",
-    "Official Westgate Week 12 standings",
-    "LAMBDA LAMBDA LAMBDA-1 41-16-3",
+    "Official Westgate Week 13 standings",
+    "LAMBDA LAMBDA LAMBDA-1 45-17-3",
+    "JERRYDABEST-1",
     "Gaps, not a complete season",
     "Saturday tier changes are not folded in.",
     "GB@LAR",
@@ -381,9 +376,12 @@ RECORD_MARKERS = (
     "KC@LAR",
     "LAR +2.5",
     "MIA +16.5",
-    "&middot; 0 pending",
-    "None yet.",
-    "41-16-3",
+    "&middot; 2 pending",
+    "&middot; 11 pending",
+    "&middot; 15 pending",
+    "MIN@NE",
+    "NE +4.5",
+    "Thu Dec 10, 2026 8:30 AM PT",
     "BIG LIB-1",
 )
 W11_URL = "https://www.vectorpicks.com/ai-picks-2026-w11.html"
@@ -472,7 +470,7 @@ STALE = (
 
 
 def fetch(url):
-    bust = url + ("&" if "?" in url else "?") + "cb=20261208tue"
+    bust = url + ("&" if "?" in url else "?") + "cb=20261210thu"
     request = urllib.request.Request(bust, headers={
         "Cache-Control": "no-cache",
         "Pragma": "no-cache",
@@ -499,18 +497,20 @@ def check(name, status, body, markers):
     if name == "homepage":
         week_card = body.split('class="panel week-card"', 1)[-1].split("</section>", 1)[0]
         bets = week_card.split('<ul class="picks big">', 1)[-1].split("</ul>", 1)[0] if '<ul class="picks big">' in week_card else ""
-        if bets.count("<li>") != 1 or "LAR +2.5" not in bets or "MIA" in bets:
-            present.append("home Best Bet is not LAR +2.5 alone")
+        if bets.count("<li>") != 2 or "CIN +2.5" not in bets or "LAR +6.5" not in bets or "MIA" in bets or "NE +4.5" in bets:
+            present.append("home Best Bets are not CIN +2.5 and LAR +6.5")
         leans = body.split("Leans:", 1)[-1].split("</p>", 1)[0]
-        if "ATL +5.5" not in leans or "NO +6.5" not in leans or "NE +9.5" not in leans or "MIA" in leans:
-            present.append("home Leans are not ATL, NO, and NE")
+        if "NE +4.5" not in leans or "SEA \u22127" not in leans or "MIA" in leans:
+            present.append("home Leans are not NE and SEA")
         if "13 games pending. Not graded." in body or "1 of 13 graded. 12 games pending." in body or "7-7-1" in body or "36-42-1" in body or "12-10-0" in body:
             present.append("home still shows a pending or pre-grade Week 11 record")
         if "16 games pending. Not graded." in body or "1 of 16 graded. 15 games pending." in body or "5 of 16 graded" in body or "Week 12 so far" in body or "Week 12 to date" in body or "through Friday" in body or "18-25-0" in body or "45-51-1" in body:
             present.append("home still shows an in-progress Week 12 record")
         tnf = body.split('id="tnf"', 1)[-1].split("</div>", 1)[0]
-        if "LAR +2.5" not in tnf or "Best Bet" not in tnf or "KC @ LAR" not in tnf or "LOSS" not in tnf or "KC 17, LAR 10" not in tnf or "MIA" in tnf:
-            present.append("home TNF is not graded LAR +2.5 Best Bet loss")
+        if "NE +4.5" not in tnf or "tier-lean" not in tnf or "MIN @ NE" not in tnf or "tier-bestbet" in tnf or "MIA" in tnf or "LOSS" in tnf:
+            present.append("home TNF is not NE +4.5 Lean")
+        if "Week 14 card pending" in body or "No Week 14 picks, edges, or line comparisons" in body:
+            present.append("home still says the Week 14 card is pending")
         if "TB +7 at DET (QB status pending)" in body or "Vector numbers are provisional: injury layer still being reconciled" in body:
             present.append("home Week 11 block still reads as pending or provisional")
         if "Week 12 card pending" in body or "No Week 12 picks, edges, or line comparisons" in body or "Week 13 card pending" in body:
@@ -521,31 +521,31 @@ def check(name, status, body, markers):
             present.append("home is still on the Week 13 rankings")
     card_table = body.split("Full card: Market vs Our Spread", 1)[-1].split("</section>", 1)[0] if name == "card" else ""
     if name == "card" and (
-        "PENDING" in card_table
-        or card_table.count('res-loss">LOSS') != 9
-        or card_table.count('res-win">WIN') != 5
+        card_table.count("PENDING") != 15
+        or 'res-loss">LOSS' in card_table
+        or 'res-win">WIN' in card_table
         or "Model side only, not a recommendation" not in card_table
-        or "LAR +2.5" not in card_table
+        or "NE +4.5" not in card_table
+        or "CIN +2.5" not in card_table
+        or "LAR +6.5" not in card_table
         or "MIA +16.5" not in card_table
-        or "KC 17, LAR 10" not in card_table
-        or "DAL 10, SEA 36" not in card_table
-        or "JAX +3.5" not in card_table
-        or "CIN \u22126.5" not in card_table
-        or "TEN +4.5" not in card_table
-        or "SEA \u22126.5" not in card_table
-        or "NYG +6.5" not in card_table
+        or "MIN \u22124.5" not in card_table
+        or "CHI \u221216.5" not in card_table
+        or "JAX \u22126.5" not in card_table
+        or "Week 14 card pending" in body
+        or "No Week 14 picks, edges, or line comparisons" in body
         or "Week 13 to date" in body
         or "13 games pending" in body
     ):
-        present.append("Week 13 Thursday card table is not the final 5-9")
+        present.append("Week 14 Thursday card table is not 15 pending contest-line rows")
     if name == "homepage" and ('data-yt="5N802Ns-7fI"' not in body or 'data-yt="YyUakGWw4LM"' in body or 'data-yt="Mpd8tQDqli0"' in body or 'data-yt="LsvJ61LLLmY"' in body or 'data-yt="vrJB_xGHe2o"' in body or 'data-yt="0NC66TPywiY"' in body or 'data-yt="VMwVPQtbbeo"' in body or 'data-yt="aXnadwU-Z7U"' in body or 'data-yt="Qd7DWqq_jy8"' in body):
         present.append("home latest Short is not the Week 13 leaders Short")
     if name == "card":
         hero = body.split('id="tnf"', 1)[0]
-        if "YyUakGWw4LM" not in body or "LsvJ61LLLmY" not in body or "5N802Ns-7fI" not in body or "Mpd8tQDqli0" in body or "YyUakGWw4LM" not in hero or "5N802Ns-7fI" in hero:
-            present.append("Week 13 card Shorts are not the Saturday Short, the Thursday Short, and the leaders Short")
-    if name == "live" and ("assets/live.js" in body or "Our Spread is the Week 13" in body or "Week 14 has no card in the repo" not in body or "Week 13 final 5-9" not in body):
-        present.append("live board is still showing a card as current")
+        if "youtube.com/shorts/" in hero or "Thu Dec 10, 2026 8:30 AM PT" not in hero:
+            present.append("Week 14 card hero renders a Short or lost the Thursday stamp")
+    if name == "live" and ("assets/live.js" not in body or "Our Spread is the Week 14" not in body or "Week 14 has no card in the repo" in body or "Week 14 card pending" in body):
+        present.append("live board is not the Week 14 card")
     if name in ("card", "record"):
         for edge in (
             "the Week 10 Vector card publishes after the official contest lines are out",

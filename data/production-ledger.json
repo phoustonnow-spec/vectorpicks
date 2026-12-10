@@ -730,6 +730,34 @@
         "The Week 13 AI board stays its own board and is not graded from this package",
         "Entertainment only, not betting advice"
       ]
+    },
+    {
+      "week": 14,
+      "season": 2026,
+      "published_at_pt": "2026-12-10",
+      "dedup_key": "2026-w14-thursday-westgate",
+      "source": "Thursday Dec 10, 2026 Vector card at the Westgate SuperContest Week 14 selection sheet (official PDF created Wed Dec 9, 2026 10:09 AM PT; downloaded Wed Dec 9 2:16 PM PT; re-read Thu Dec 10). Stamp Thu Dec 10, 2026 8:30 AM PT. Wednesday practice reports. Not a fully reconciled rerun. The Thursday Short slot stays empty.",
+      "included": [
+        "Week 14 Thursday Vector card, contest lines, a side on all 15 games",
+        "Best Bets CIN +2.5 and LAR +6.5; TNF Lean NE +4.5 vs MIN, kickoff Thu Dec 10, 5:15 PM PT",
+        "Lean SEA -7; Card tier on the other 11, including MIA +16.5 model side only",
+        "Week 13 recap final 5-9-0 and official Week 13 contest standings",
+        "Tuesday Dec 8 provisional board kept as history"
+      ],
+      "public_video_ids": [],
+      "never_embed": [
+        "cXnzFQPN7mE"
+      ],
+      "gaps": [
+        "Week 14 Thursday Short is not posted. video_url stays empty",
+        "Not a fully reconciled rerun. Thursday reports for Sunday games are not out. PIT/JAX reports are not out",
+        "MIA +16.5 stays model side only, not a recommendation",
+        "Tiers are confidence labels, not proven probabilities",
+        "Thursday picks, Saturday update",
+        "Week 13 Saturday notes stay off the graded rows",
+        "The Week 14 AI board stays its own board",
+        "Entertainment only, not betting advice"
+      ]
     }
   ]
 }
