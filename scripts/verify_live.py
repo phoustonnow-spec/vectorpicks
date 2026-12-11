@@ -37,7 +37,7 @@ HOME_MARKERS = (
     "Thu Dec 10, 2026 8:30 AM PT",
     "Thursday Dec 10, 2026 card",
     "Byes: ARI, DAL.",
-    "15 games pending. Not graded.",
+    "14 games pending. Not graded.",
     'id="week-13-recap"',
     "Week 13 final 5-9-0 (Best Bets 0-1-0, Leans 1-2-0, Card 4-6-0).",
     'id="tnf"',
@@ -86,8 +86,8 @@ HOME_MARKERS = (
     "-7u",
     "-13u",
     "&middot; 2 pending",
-    "&middot; 11 pending",
-    "&middot; 15 pending",
+    "&middot; 10 pending",
+    "&middot; 14 pending",
     "Tracked weeks",
     "ODVM4-DEcr4",
     'data-yt="ODVM4-DEcr4"',
@@ -374,8 +374,8 @@ RECORD_MARKERS = (
     "LAR +2.5",
     "MIA +16.5",
     "&middot; 2 pending",
-    "&middot; 11 pending",
-    "&middot; 15 pending",
+    "&middot; 10 pending",
+    "&middot; 14 pending",
     "MIN@NE",
     "NE +4.5",
     "Thu Dec 10, 2026 8:30 AM PT",
@@ -508,6 +508,8 @@ def check(name, status, body, markers):
             present.append("home TNF is not NE +4.5 Lean")
         if "Week 14 card pending" in body or "No Week 14 picks, edges, or line comparisons" in body:
             present.append("home still says the Week 14 card is pending")
+        if "ATL +3.5" in body:
+            present.append("home still lists ATL +3.5")
         if "TB +7 at DET (QB status pending)" in body or "Vector numbers are provisional: injury layer still being reconciled" in body:
             present.append("home Week 11 block still reads as pending or provisional")
         if "Week 12 card pending" in body or "No Week 12 picks, edges, or line comparisons" in body or "Week 13 card pending" in body:
@@ -518,7 +520,8 @@ def check(name, status, body, markers):
             present.append("home is still on the Week 13 rankings")
     card_table = body.split("Full card: Market vs Our Spread", 1)[-1].split("</section>", 1)[0] if name == "card" else ""
     if name == "card" and (
-        card_table.count("PENDING") != 15
+        card_table.count("PENDING") != 14
+        or "ATL +3.5" in body
         or 'res-loss">LOSS' in card_table
         or 'res-win">WIN' in card_table
         or "Model side only, not a recommendation" not in card_table

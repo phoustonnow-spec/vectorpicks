@@ -781,6 +781,26 @@
         "The Short is the published Thursday card. It is not a line change.",
         "Entertainment only, not betting advice"
       ]
+    },
+    {
+      "week": 14,
+      "season": 2026,
+      "published_at_pt": "2026-12-10",
+      "dedup_key": "2026-w14-drop-atl",
+      "source": "Owner decision Thu Dec 10, 2026, 6:19 PM PT. ATL @ CLE is not a Week 14 pick and is not replaced with a CLE side.",
+      "included": [
+        "ATL @ CLE removed from the Week 14 pick lists and the pending tracker",
+        "The game stays on the card as no pick"
+      ],
+      "public_video_ids": [],
+      "never_embed": [
+        "cXnzFQPN7mE"
+      ],
+      "gaps": [
+        "Graded totals are unchanged",
+        "The Wednesday AI board is unchanged",
+        "Entertainment only, not betting advice"
+      ]
     }
   ]
 }
