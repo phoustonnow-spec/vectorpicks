@@ -119,11 +119,11 @@
       "our_team": "Cleveland Browns",
       "our_point": -0.9,
       "our_label": "CLE -0.9",
-      "pick_team": null,
-      "pick_abbr": null,
-      "pick_line": null,
-      "pick_label": null,
-      "tier": "Pass"
+      "pick_team": "Atlanta Falcons",
+      "pick_abbr": "ATL",
+      "pick_line": 3.5,
+      "pick_label": "ATL +3.5",
+      "tier": "Card"
     },
     {
       "away_team": "Chicago Bears",

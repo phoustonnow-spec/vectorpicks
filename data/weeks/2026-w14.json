@@ -9,7 +9,7 @@
   "line_provenance_note": "The Tuesday Dec 8 board was a PROVISIONAL market board (the Westgate sheet was not posted yet). This Thursday card is the first Vector card on the Westgate Week 14 sheet and is the card of record. Westgate lines differ from Tuesday's market numbers in several games (for example KC@CIN +2.5 vs +3, ATL@CLE +3.5 vs +4.5, TEN@DET -9.5 vs -8.5, LAR@SF +6.5 vs +5.5, HOU@WAS +2.5 vs +3, DEN@NYJ 2.5 vs 3, IND@PHI -2.5 vs -3, LAC@LV +3 vs +3.5).",
   "market_source": "no separate market table on this Thursday card (blank, not invented)",
   "hfa_note": "Home field is about 2 points, and 0 at a neutral site. Thursday injury update uses the official Wednesday practice reports. Not a fully reconciled rerun.",
-  "update_note": "Thursday Dec 10, 2026 card. Thursday injury update uses the official Wednesday practice reports (MIN/NE final game statuses for TNF; Thursday reports for Sunday games not out yet; PIT/JAX reports not out). Not a fully reconciled rerun. ATL @ CLE is not a pick this week. Every other game has a side. Tiers are confidence labels, not proven probabilities. Thursday picks, Saturday update. Byes: ARI, DAL. Entertainment only, not betting advice.",
+  "update_note": "Thursday Dec 10, 2026 card. Thursday injury update uses the official Wednesday practice reports (MIN/NE final game statuses for TNF; Thursday reports for Sunday games not out yet; PIT/JAX reports not out). Not a fully reconciled rerun. Every game has a side; no passes. Tiers are confidence labels, not proven probabilities. Thursday picks, Saturday update. Byes: ARI, DAL. Entertainment only, not betting advice.",
   "video_url": "https://www.youtube.com/shorts/ODVM4-DEcr4",
   "video_url_note": "Verified public YouTube Short on @VectorPicks, published Thu Dec 10, 2026.",
   "short": {
@@ -84,7 +84,7 @@
     "IND@PHI: PHI -3 (model side only) -> IND +2.5, Card (PHI Wednesday practice limits).",
     "Card star -> Card: TEN@DET DET -9.5 (was -8.5, gap 1.5 -> 0.4); LAC@LV LAC +3 (was +3.5, gap 2.9 -> 1.4).",
     "Card -> Card star: NO +5.5 (gap 1.3 -> 1.9), BUF -2.5 (gap 1.2 -> 2.0).",
-    "Westgate line differences: DEN -2.5 (was -3). ATL @ CLE is not a pick this week."
+    "Westgate line differences: ATL +3.5 (was +4.5), DEN -2.5 (was -3)."
   ],
   "summary": {
     "best_bets": [
@@ -100,6 +100,7 @@
       "TB +2.5 at BAL",
       "DEN -2.5 at NYJ",
       "NO +5.5 at CAR",
+      "ATL +3.5 at CLE",
       "IND +2.5 at PHI",
       "DET -9.5 vs TEN",
       "LAC +3 at LV",
@@ -110,13 +111,10 @@
       "MIA +16.5 vs CHI"
     ],
     "flags": [
-      "ATL @ CLE is not a pick this week.",
       "Tiers are confidence labels, not proven probabilities.",
       "Thursday picks, Saturday update."
     ],
-    "passes": [
-      "ATL @ CLE"
-    ]
+    "passes": []
   },
   "games": [
     {
@@ -193,9 +191,9 @@
       "market": "",
       "our": "CLE -0.9",
       "gap": 2.6,
-      "tier": "Pass",
-      "pick": "No side",
-      "note": "No pick. The Falcons are not a pick this week."
+      "tier": "Card",
+      "pick": "ATL +3.5",
+      "note": "Card star. Dalton starts for ATL (Penix IR): backup QB, never a Best Bet. CLE had five Wednesday DNPs (OT Howard, C Jenkins, DT Graham, RB Judkins, TE Fannin). Westgate +3.5 (Tuesday market +4.5)."
     },
     {
       "game": "CHI@MIA",
@@ -320,7 +318,6 @@
     "The Week 14 Thursday Short is https://www.youtube.com/shorts/ODVM4-DEcr4. It is the published Thursday card. It is not a line change.",
     "Thursday injury update uses the official Wednesday practice reports (MIN/NE final game statuses for TNF; Thursday reports for Sunday games not out yet; PIT/JAX reports not out). Not a fully reconciled rerun.",
     "The Tuesday Dec 8 board was a provisional market board. This Thursday card is the first card on the Westgate Week 14 sheet and is the card of record. Tuesday provisional board: NE +4.5, Lean, gap 3.1, kept as history.",
-    "ATL @ CLE is not a pick this week. It is not replaced with a CLE side.",
     "MIA +16.5 is model side only, not a recommendation. It stays on the full card and is not a Best Bet, a Lean, or a highlight.",
     "Tiers are confidence labels, not proven probabilities. Thursday picks, Saturday update. Entertainment only, not betting advice."
   ]

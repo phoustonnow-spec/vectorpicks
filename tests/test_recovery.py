@@ -82,14 +82,13 @@ def test_built_pages():
     assert "Thu Dec 10, 5:15 PM PT" in home and "MIN \u22124.5" in home and "Gap 4.0" in home
     assert "Tuesday Dec 8 provisional market board: NE +4.5, Lean, gap 3.1" in home
     assert "CIN +2.5" in home and "LAR +6.5" in home and "SEA \u22127" in home
-    assert "14 games pending. Not graded." in home
-    assert "ATL +3.5" not in home
+    assert "15 games pending. Not graded." in home
     assert "Model side only, not a recommendation: MIA +16.5 vs CHI." in home
     assert 'id="week-13-recap"' in home
     assert "Week 13 final 5-9-0 (Best Bets 0-1-0, Leans 1-2-0, Card 4-6-0)." in home
     assert "KC 17, LAR 10" in home and "DAL 10, SEA 36" in home and "SEA -6.5 won" in home
     assert "1 of 14 graded. 13 games pending." not in home
-    assert "15 games pending. Not graded." not in home
+    assert "14 games pending. Not graded." not in home
     assert "Week 13 to date" not in home and "13 games pending" not in home and "13 pending" not in home
     assert "Thursday card" in home
     assert "LAMBDA LAMBDA LAMBDA-1" in home and "45-17-3" in home and "Wk13 4-1" in home
@@ -116,10 +115,10 @@ def test_built_pages():
     assert "+3u" not in box and "-9u" not in box and "-10u" not in box and "-5u" not in box
     assert "-2u" not in home and "-6u" not in home
     assert "7-7-1" not in home and "36-42-1" not in home and "12-10-0" not in home
-    assert "&middot; 2 pending" in box and "&middot; 10 pending" in box and "&middot; 14 pending" in box
+    assert "&middot; 2 pending" in box and "&middot; 11 pending" in box and "&middot; 15 pending" in box
     assert box.count("&middot; 0 pending") == 0
     assert "&middot; 1 pending" not in box and "&middot; 3 pending" not in box
-    assert "&middot; 11 pending" not in box and "&middot; 13 pending" not in box and "&middot; 15 pending" not in box
+    assert "&middot; 10 pending" not in box and "&middot; 13 pending" not in box and "&middot; 14 pending" not in box
     assert "9 pending" not in home and "12 pending" not in home and "16 pending" not in home
     assert 'id="rankings"' in home and "<b>BUF</b>" in home and "6.5" in home
     assert "Injury adjustments are built player by player" in home
@@ -226,10 +225,7 @@ def test_built_pages():
     assert "Week 13 to date" not in card and "13 games pending" not in card
     assert "Week 12 card pending" not in card and "No Week 12 picks, edges, or line comparisons" not in card
     card_table = card.split("Full card: Market vs Our Spread", 1)[-1].split("</section>", 1)[0]
-    assert card_table.count("PENDING") == 14
-    assert "ATL +3.5" not in card
-    atl_row = card_table.split("ATL @ CLE", 1)[-1].split("</tr>", 1)[0]
-    assert "No side" in atl_row and "Pass" in atl_row and "PENDING" not in atl_row
+    assert card_table.count("PENDING") == 15
     assert 'res-loss">LOSS' not in card_table and 'res-win">WIN' not in card_table
     ne_row = card_table.split("MIN @ NE", 1)[-1].split("</tr>", 1)[0]
     assert "NE +4.5" in ne_row and "PENDING" in ne_row and "MIN \u22124.5" in ne_row
