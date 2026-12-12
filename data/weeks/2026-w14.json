@@ -91,6 +91,9 @@
       "CIN +2.5 vs KC",
       "LAR +6.5 at SF"
     ],
+    "card_label": "Thursday card",
+    "best_bets_heading": "Thursday card",
+    "best_bets_note": "Thursday card preserved. NE +4.5 won, MIN 10, NE 9. Saturday Best Bets stay CIN +2.5 and LAR +6.5. Saturday has no Leans. SEA -7 is a Lean on this Thursday card and Card star in the Saturday update.",
     "leans": [
       "NE +4.5 vs MIN (TNF Thu; backup QB DeVito; never a Best Bet)",
       "SEA -7 vs NYG"
@@ -314,11 +317,316 @@
       "note": "MNF. PIT/JAX injury reports not out yet; numbers unchanged from Tuesday. Card star."
     }
   ],
+  "saturday_update": {
+    "as_of": "Sat Dec 12, 2026 ~9:45 AM PT",
+    "title": "Saturday update (Dec 12, 2026)",
+    "folded_into_grades": false,
+    "latest_on_card": true,
+    "embed_on_card": true,
+    "preserve_label": true,
+    "prior_card": "Thursday",
+    "prior_short_label": "Thursday Short",
+    "line_of_record": "Westgate SuperContest Week 14 selection sheet (fixed contest lines; official PDF created Wed Dec 9, 2026)",
+    "model_note": "Vector numbers: Thursday model build with Saturday official injury statuses (Friday final reports) applied player by player; only the injury layer changed. Monday's PIT @ JAX uses Friday practice reports only (provisional). Every game has a side; no passes. Tiers are confidence labels, not proven probabilities.",
+    "disclaimer": "Entertainment only. Not betting advice. AI-generated voice and opinions.",
+    "tnf_result": {
+      "game": "MIN @ NE",
+      "final": "MIN 10, NE 9",
+      "thursday_pick": "NE +4.5",
+      "westgate": "MIN -4.5",
+      "tier": "Lean",
+      "result": "WIN",
+      "note": "Covered by 3.5.",
+      "source": "ESPN final score, checked Sat Dec 12, 2026 9:17 AM PT"
+    },
+    "best_bets": [
+      "CIN +2.5 vs KC",
+      "LAR +6.5 at SF"
+    ],
+    "best_bets_heading": "Saturday: 2 Best Bets (CIN +2.5, LAR +6.5) - no Leans",
+    "best_bets_note": "Both Thursday Best Bets stay. CIN gap 3.0 to 3.8; LAR gap 3.7 to 3.1.",
+    "leans": [],
+    "leans_note": "No Saturday Lean: SEA -7 drops to Card star (gap 4.0 to 2.3). Thursday's Lean NE +4.5 already won.",
+    "model_only_not_recommended": [
+      "MIA +16.5 vs CHI"
+    ],
+    "card_columns": [
+      "game",
+      "kickoff",
+      "westgate_line",
+      "our_spread",
+      "pick",
+      "gap",
+      "tier",
+      "thursday_pick",
+      "thursday_tier",
+      "thursday_gap",
+      "note"
+    ],
+    "card": [
+      [
+        "HOU @ WAS",
+        "HOU -2.5",
+        "HOU -2.0",
+        "WAS +2.5",
+        0.5,
+        "Card",
+        "HOU -2.5",
+        "Card",
+        0.4,
+        "Side change, coin flip: Jayden Daniels is good to go (full practice, no designation) and Commanders LB Frankie Luvu, T Sam Cosmi and CB Amik Robertson have no designation; DE Charles Omenihu is out. Texans tackles Trent Brown and Aireontae Ersery are out. Our number moved from Houston by 2.9 to Houston by 2.0.",
+        "Sun 10:00 AM PT"
+      ],
+      [
+        "TB @ BAL",
+        "BAL -2.5",
+        "BAL -0.2",
+        "TB +2.5",
+        2.3,
+        "Card star",
+        "TB +2.5",
+        "Card star",
+        1.9,
+        "Buccaneers WR Chris Godwin and G Cody Mauch are questionable after full practices; S Antoine Winfield Jr. is out. Ravens edge Trey Hendrickson is out. Gap grew from 1.9 to 2.3.",
+        "Sun 10:00 AM PT"
+      ],
+      [
+        "DEN @ NYJ",
+        "DEN -2.5",
+        "DEN -5.0",
+        "DEN -2.5",
+        2.5,
+        "Card star",
+        "DEN -2.5",
+        "Card star",
+        2.5,
+        "No net change: both teams cleared defenders. Gap 2.5.",
+        "Sun 10:00 AM PT"
+      ],
+      [
+        "NO @ CAR",
+        "CAR -5.5",
+        "CAR -3.1",
+        "NO +5.5",
+        2.4,
+        "Card star",
+        "NO +5.5",
+        "Card star",
+        1.9,
+        "Spencer Rattler starts for New Orleans (Tyler Shough out). Saints linemen cleared. Backup QB: never a Best Bet. Gap grew from 1.9 to 2.4.",
+        "Sun 10:00 AM PT"
+      ],
+      [
+        "ATL @ CLE",
+        "CLE -3.5",
+        "CLE -2.0",
+        "ATL +3.5",
+        1.5,
+        "Card star",
+        "ATL +3.5",
+        "Card star",
+        2.6,
+        "Andy Dalton starts for Atlanta (Michael Penix Jr. on injured reserve). Five Browns starters who missed Wednesday practice have no designation, so the gap fell from 2.6 to 1.5.",
+        "Sun 10:00 AM PT"
+      ],
+      [
+        "CHI @ MIA",
+        "CHI -16.5",
+        "CHI -12.0",
+        "MIA +16.5",
+        4.5,
+        "Card",
+        "MIA +16.5",
+        "Card",
+        3.0,
+        "Model side only, not a recommendation (Miami excluded). Malik Willis is questionable and still on injured reserve; Kyle McCord starts if he is not activated.",
+        "Sun 10:00 AM PT"
+      ],
+      [
+        "IND @ PHI",
+        "PHI -2.5",
+        "PHI -1.4",
+        "IND +2.5",
+        1.1,
+        "Card",
+        "IND +2.5",
+        "Card",
+        0.8,
+        "Eagles ruled out TE Dallas Goedert, LB Jeremiah Trotter Jr., CB Jonathan Jones and DB Riq Woolen. Colts edge Arden Key is out. Gap 0.8 to 1.1.",
+        "Sun 10:00 AM PT"
+      ],
+      [
+        "TEN @ DET",
+        "DET -9.5",
+        "DET -9.9",
+        "DET -9.5",
+        0.4,
+        "Card",
+        "DET -9.5",
+        "Card",
+        0.4,
+        "Thin edge (0.4). Titans T Dan Moore Jr. is out; Lions RB Jahmyr Gibbs is questionable.",
+        "Sun 10:00 AM PT"
+      ],
+      [
+        "LAC @ LV",
+        "LV -3",
+        "LV -1.7",
+        "LAC +3",
+        1.3,
+        "Card",
+        "LAC +3",
+        "Card",
+        1.4,
+        "Raiders edge Maxx Crosby has no designation; Chargers TE David Njoku cleared, LB Daiyan Henley out, WR Tre Harris questionable. Gap 1.3.",
+        "Sun 1:05 PM PT"
+      ],
+      [
+        "NYG @ SEA",
+        "SEA -7",
+        "SEA -9.3",
+        "SEA -7",
+        2.3,
+        "Card star",
+        "SEA -7",
+        "Lean",
+        4.0,
+        "Down from Lean to Card star (gap 4.0 to 2.3): Seahawks RT Abraham Lucas is out and G Quenton Nelson is questionable; Giants WR Malik Nabers, RB Cam Skattebo and three other starters have no designation.",
+        "Sun 1:25 PM PT"
+      ],
+      [
+        "LAR @ SF",
+        "SF -6.5",
+        "SF -3.4",
+        "LAR +6.5",
+        3.1,
+        "Best Bet",
+        "LAR +6.5",
+        "Best Bet",
+        3.7,
+        "Best Bet stays (gap 3.7 to 3.1). 49ers WRs Mike Evans and Deebo Samuel are questionable after limited practices; Rams edge Myles Garrett is questionable and CB Josh Wallace doubtful. Matthew Stafford has no designation. If both 49ers receivers play, the gap is about 2.8.",
+        "Sun 1:25 PM PT"
+      ],
+      [
+        "KC @ CIN",
+        "KC -2.5",
+        "CIN -1.3",
+        "CIN +2.5",
+        3.8,
+        "Best Bet",
+        "CIN +2.5",
+        "Best Bet",
+        3.0,
+        "Best Bet stays and grows (gap 3.0 to 3.8): Joe Burrow and WR Tee Higgins are good to go with no designation.",
+        "Sun 10:00 AM PT"
+      ],
+      [
+        "BUF @ GB",
+        "BUF -2.5",
+        "BUF -3.0",
+        "BUF -2.5",
+        0.5,
+        "Card",
+        "BUF -2.5",
+        "Card star",
+        2.0,
+        "Down to Card (gap 2.0 to 0.5): Packers linemen Jacob Monk and Jonathan Ford return as questionable and several Packers starters cleared. Bills edge Greg Rousseau is out. Sunday night.",
+        "SNF Sun 5:20 PM PT"
+      ],
+      [
+        "PIT @ JAX",
+        "JAX -6.5",
+        "JAX -5.3",
+        "PIT +6.5",
+        1.2,
+        "Card",
+        "PIT +6.5",
+        "Card star",
+        1.6,
+        "Down to Card (gap 1.6 to 1.2), provisional: Monday game, only Friday practice reports so far (Steelers stars T.J. Watt, Cameron Heyward and Jalen Ramsey were rest days).",
+        "MNF Mon 12/14 5:15 PM PT"
+      ]
+    ],
+    "changes": {
+      "side_changes": [
+        {
+          "game": "HOU @ WAS",
+          "from": "HOU -2.5",
+          "to": "WAS +2.5",
+          "tier": "Card",
+          "reason": "Coin flip. Jayden Daniels good to go and four Commanders starters cleared; Texans tackles Trent Brown and Aireontae Ersery out. Our number Houston by 2.0."
+        }
+      ],
+      "tier_changes": [
+        {
+          "game": "NYG @ SEA",
+          "from": "Lean",
+          "to": "Card star",
+          "reason": "Seahawks RT Abraham Lucas out; Giants WR Malik Nabers and four other starters cleared. Gap 4.0 to 2.3."
+        },
+        {
+          "game": "BUF @ GB",
+          "from": "Card star",
+          "to": "Card",
+          "reason": "Packers linemen back as questionable; several Packers starters cleared. Gap 2.0 to 0.5."
+        },
+        {
+          "game": "PIT @ JAX",
+          "from": "Card star",
+          "to": "Card",
+          "reason": "Jaguars TE Brenton Strange full practice. Gap 1.6 to 1.2. Monday game, provisional."
+        }
+      ],
+      "note": "Thursday card preserved unchanged; graded results use the Thursday picks. The other ten games keep their Thursday sides and tiers."
+    },
+    "flags": [
+      "Saturday: 2 Best Bets (CIN +2.5, LAR +6.5). No Saturday Lean.",
+      "SEA -7 is a Lean on the Thursday card and Card star in this Saturday update.",
+      "WAS +2.5 replaces HOU -2.5, coin flip.",
+      "BUF -2.5 and PIT +6.5 drop from Card star to Card. Monday PIT @ JAX is provisional.",
+      "MIA +16.5 is model side only, not a recommendation. PHI stays off Best Bets and Leans.",
+      "Tiers are confidence labels, not proven probabilities."
+    ],
+    "key_injuries_official": [
+      "WAS QB Jayden Daniels: no designation, good to go",
+      "CIN QB Joe Burrow and WR Tee Higgins: no designation, good to go",
+      "MIA QB Malik Willis questionable (groin), still on injured reserve; Kyle McCord starts if not activated",
+      "ATL QB Michael Penix Jr. on injured reserve; Andy Dalton starts",
+      "NO QB Tyler Shough out; Spencer Rattler starts",
+      "NYG QB Jaxson Dart on injured reserve; J.J. McCarthy starts",
+      "SF WRs Mike Evans and Deebo Samuel questionable",
+      "SEA RT Abraham Lucas out",
+      "BUF edge Greg Rousseau out",
+      "HOU T Trent Brown and T Aireontae Ersery out"
+    ],
+    "season_tracker": {
+      "best_bets": "13-11",
+      "leans": "21-28",
+      "card_tier": "19-26-3",
+      "full_card": "54-66-3",
+      "note": "Weeks 3-14 through Thursday's game; passes excluded; includes Week 5 Hold 1-0 and Provisional 0-1. Graded at the Westgate line. Week 14 rows pending: 14."
+    },
+    "week_to_date": {
+      "graded": "1 of 15",
+      "full_card": "1-0",
+      "best_bets": "0-0",
+      "leans": "1-0",
+      "card": "0-0"
+    },
+    "video_url": "https://www.youtube.com/shorts/b57SmSZGz0M",
+    "video_title": "Week 14 Saturday Update: TNF Lean Covered, CIN & LAR Best Bets Stay | Vector Picks #Shorts",
+    "video_note": "Saturday Short URL added after publish (b57SmSZGz0M)",
+    "thursday_video_url": "https://www.youtube.com/shorts/ODVM4-DEcr4"
+  },
   "missing": [
     "The Week 14 Thursday Short is https://www.youtube.com/shorts/ODVM4-DEcr4. It is the published Thursday card. It is not a line change.",
     "Thursday injury update uses the official Wednesday practice reports (MIN/NE final game statuses for TNF; Thursday reports for Sunday games not out yet; PIT/JAX reports not out). Not a fully reconciled rerun.",
     "The Tuesday Dec 8 board was a provisional market board. This Thursday card is the first card on the Westgate Week 14 sheet and is the card of record. Tuesday provisional board: NE +4.5, Lean, gap 3.1, kept as history.",
     "MIA +16.5 is model side only, not a recommendation. It stays on the full card and is not a Best Bet, a Lean, or a highlight.",
-    "Tiers are confidence labels, not proven probabilities. Thursday picks, Saturday update. Entertainment only, not betting advice."
+    "Tiers are confidence labels, not proven probabilities. Thursday picks, Saturday update. Entertainment only, not betting advice.",
+    "Saturday update (Dec 12, 2026) is separate from the Thursday card. Thursday card preserved. Graded results use the Thursday picks. TNF NE +4.5 won, MIN 10, NE 9, covered by 3.5. Saturday Best Bets are CIN +2.5 and LAR +6.5, both unchanged from Thursday. No Saturday Lean. SEA -7 is a Lean on the Thursday card and Card star in the Saturday update. WAS +2.5 replaces HOU -2.5, a coin flip. BUF -2.5 and PIT +6.5 drop from Card star to Card. Those Saturday sides and tiers are not folded into the graded rows.",
+    "Vector numbers: Thursday model build with Saturday official injury statuses applied player by player; only the injury layer changed. Monday's PIT @ JAX uses Friday practice reports only (provisional). Tiers are confidence labels, not proven probabilities.",
+    "MIA and PHI stay off Best Bets, Leans, and highlights. MIA +16.5 remains model side only, not a recommendation.",
+    "The Saturday Short is https://www.youtube.com/shorts/b57SmSZGz0M. The Thursday Short https://www.youtube.com/shorts/ODVM4-DEcr4 stays listed. Neither Short is a line change."
   ]
 }

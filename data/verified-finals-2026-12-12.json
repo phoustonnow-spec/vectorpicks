@@ -1,0 +1,20 @@
+{
+  "captured": "2026-12-12",
+  "timezone": "source times are ESPN competition timestamps; card dates stay the US game date",
+  "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?week=14&seasontype=2&dates=2026",
+  "note": "Fetched Sat Dec 12, 2026 9:17 AM PT. MIN @ NE is final, MIN 10, NE 9. The other Week 14 games were still pregame and are not given scores here.",
+  "weeks": {
+    "14": [
+      {
+        "game": "MIN@NE",
+        "away_abbr": "MIN",
+        "home_abbr": "NE",
+        "away_score": 10,
+        "home_score": 9,
+        "state": "post",
+        "detail": "Final",
+        "final": "MIN 10, NE 9"
+      }
+    ]
+  }
+}

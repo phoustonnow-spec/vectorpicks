@@ -781,6 +781,37 @@
         "The Short is the published Thursday card. It is not a line change.",
         "Entertainment only, not betting advice"
       ]
+    },
+    {
+      "week": 14,
+      "season": 2026,
+      "published_at_pt": "2026-12-12",
+      "dedup_key": "2026-w14-saturday",
+      "source": "Saturday Dec 12, 2026 update. ESPN final checked 9:17 AM PT is MIN 10, NE 9. Thursday card preserved. Saturday card is a separate section. Public YouTube Short https://www.youtube.com/shorts/b57SmSZGz0M. The Thursday Short stays listed.",
+      "included": [
+        "MIN @ NE graded at the Thursday line: NE +4.5 Lean win, MIN 10, NE 9, +1u",
+        "Saturday update separate from the Thursday card, 14 rows",
+        "Saturday Best Bets CIN +2.5 and LAR +6.5, no Saturday Lean",
+        "Week 14 Saturday YouTube Short on the home Latest Short",
+        "Thursday YouTube Short kept"
+      ],
+      "public_video_ids": [
+        "b57SmSZGz0M"
+      ],
+      "never_embed": [
+        "cXnzFQPN7mE"
+      ],
+      "gaps": [
+        "14 Week 14 games are still pending. Sunday and Monday have not kicked off",
+        "Vector numbers: Thursday model build with Saturday official injury statuses applied player by player. Only the injury layer changed. Monday PIT @ JAX uses Friday practice reports only",
+        "No Saturday Lean. SEA -7 is a Lean on the Thursday card and Card star in the Saturday update",
+        "The Saturday card is not folded into the graded rows. TNF is graded at the Thursday line",
+        "Tiers are confidence labels, not proven probabilities",
+        "MIA +16.5 is model side only, not a recommendation. MIA and PHI stay off Best Bets, Leans, and highlights",
+        "Thursday picks, Saturday update",
+        "The AI board stays its own board and is not graded from this update",
+        "Entertainment only, not betting advice"
+      ]
     }
   ]
 }
