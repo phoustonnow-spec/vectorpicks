@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Check the live site after a merge. A local build is not a publish.
 
-Exit 0 only when https://www.vectorpicks.com serves the Saturday Dec 12 package:
+Exit 0 only when https://www.vectorpicks.com serves the Sunday Dec 13 package:
 Week 14 Thursday card preserved (15 games, contest lines, NE +4.5 Lean graded WIN),
 Saturday update with 2 Best Bets and no Leans, Week 13 final 5-9-0,
 tracked weeks 13-11 / 21-28 / 19-26-3 / 54-66-3 with 14 Week 14 rows pending,
-the Week 14 Saturday Short, the Thursday Short still listed,
+the Week 14 leaders Short first, the Saturday Short and the Thursday Short still listed,
 and the Week 14 AI board left ungraded.
 Exit 1 when production is still an older card or is missing a marker.
 
@@ -33,7 +33,7 @@ LIVE_MARKERS = (
 )
 HOME_MARKERS = (
     "Week 14",
-    "Saturday, Dec 12, 2026 PT",
+    "Sunday, Dec 13, 2026 PT",
     "Thu Dec 10, 2026 8:30 AM PT",
     "Thursday Dec 10, 2026 card",
     "Byes: ARI, DAL.",
@@ -95,8 +95,15 @@ HOME_MARKERS = (
     "&middot; 11 pending",
     "&middot; 14 pending",
     "Tracked weeks",
+    "K7FP7elGkwE",
+    'data-yt="K7FP7elGkwE"',
+    "Week 14 Westgate SuperContest Top 5 Leaders",
+    "Bengals, Rams, Ravens &amp; Falcons on 3 of 5",
+    "HIPPOBOY320-1 41-22-2",
+    "ALL NEVADA TRENDS-1 41-22-2",
+    "three entries tied for 4th at 41-22-2",
+    "CIN +2.5, LAR +6.5, BAL -2.5 and ATL +3.5 (3 of 5 each)",
     "b57SmSZGz0M",
-    'data-yt="b57SmSZGz0M"',
     "Week 14 Saturday Update: TNF Lean Covered, CIN &amp; LAR Best Bets Stay | Vector Picks #Shorts",
     "ODVM4-DEcr4",
     "Week 14 NFL AI Picks: NE +4.5 Lean Tonight (MIN @ NE) | Week 13 Recap",
@@ -105,6 +112,18 @@ HOME_MARKERS = (
     "Entertainment and opinion only. Not betting advice.",
 )
 SHORTS_MARKERS = (
+    "K7FP7elGkwE",
+    "youtube-nocookie.com/embed/K7FP7elGkwE",
+    "Week 14 Westgate SuperContest Top 5 Leaders",
+    "Bengals, Rams, Ravens &amp; Falcons on 3 of 5",
+    "HIPPOBOY320-1 41-22-2",
+    "ALL NEVADA TRENDS-1 41-22-2",
+    "three entries tied for 4th at 41-22-2",
+    "Rigged NFL-1 went 2-3 and is out",
+    "2nd is a 2-way tie at 42-21-2",
+    "CIN +2.5, LAR +6.5, BAL -2.5 and ATL +3.5 (3 of 5 each)",
+    "BUF -2.5 and LAC +3 (2 of 5 each)",
+    "MIN 10-9",
     "b57SmSZGz0M",
     "youtube-nocookie.com/embed/b57SmSZGz0M",
     "Week 14 Saturday Update: TNF Lean Covered, CIN &amp; LAR Best Bets Stay | Vector Picks #Shorts",
@@ -199,6 +218,11 @@ CARD_MARKERS = (
     "Thursday Dec 10, 2026 card",
     "b57SmSZGz0M",
     "https://www.youtube.com/shorts/b57SmSZGz0M",
+    "K7FP7elGkwE",
+    "https://www.youtube.com/shorts/K7FP7elGkwE",
+    "HIPPOBOY320-1 41-22-2",
+    "ALL NEVADA TRENDS-1 41-22-2",
+    "Contest-leader rows are not Vector picks",
     "Saturday update (Dec 12, 2026)",
     "Saturday: 2 Best Bets (CIN +2.5, LAR +6.5) - no Leans",
     "Thursday card. Preserved unchanged.",
@@ -555,12 +579,12 @@ def check(name, status, body, markers):
         or "13 games pending" in body
     ):
         present.append("Week 14 Thursday card table is not 14 pending rows plus the graded TNF win")
-    if name == "homepage" and ('data-yt="b57SmSZGz0M"' not in body or 'data-yt="ODVM4-DEcr4"' in body or 'data-yt="5N802Ns-7fI"' in body or 'data-yt="YyUakGWw4LM"' in body or 'data-yt="Mpd8tQDqli0"' in body or 'data-yt="LsvJ61LLLmY"' in body or 'data-yt="vrJB_xGHe2o"' in body or 'data-yt="0NC66TPywiY"' in body or 'data-yt="VMwVPQtbbeo"' in body or 'data-yt="aXnadwU-Z7U"' in body or 'data-yt="Qd7DWqq_jy8"' in body):
-        present.append("home latest Short is not the Week 14 Saturday Short")
+    if name == "homepage" and ('data-yt="K7FP7elGkwE"' not in body or 'data-yt="b57SmSZGz0M"' in body or 'data-yt="ODVM4-DEcr4"' in body or 'data-yt="5N802Ns-7fI"' in body or 'data-yt="YyUakGWw4LM"' in body or 'data-yt="Mpd8tQDqli0"' in body or 'data-yt="LsvJ61LLLmY"' in body or 'data-yt="vrJB_xGHe2o"' in body or 'data-yt="0NC66TPywiY"' in body or 'data-yt="VMwVPQtbbeo"' in body or 'data-yt="aXnadwU-Z7U"' in body or 'data-yt="Qd7DWqq_jy8"' in body):
+        present.append("home latest Short is not the Week 14 leaders Short")
     if name == "card":
         hero = body.split('id="tnf"', 1)[0]
-        if "ODVM4-DEcr4" not in hero or "b57SmSZGz0M" not in hero or "Thu Dec 10, 2026 8:30 AM PT" not in hero:
-            present.append("Week 14 card hero is missing a Short or the Thursday stamp")
+        if "ODVM4-DEcr4" not in hero or "b57SmSZGz0M" not in hero or "K7FP7elGkwE" in hero or "Thu Dec 10, 2026 8:30 AM PT" not in hero or "K7FP7elGkwE" not in body:
+            present.append("Week 14 card Shorts are not the Saturday Short in the hero plus the leaders Short")
     if name == "live" and ("assets/live.js" not in body or "Our Spread is the Week 14" not in body or "Week 14 has no card in the repo" in body or "Week 14 card pending" in body):
         present.append("live board is not the Week 14 card")
     if name in ("card", "record"):
@@ -623,7 +647,8 @@ def check(name, status, body, markers):
     if name == "week10-card" and ("Week 11" in body or "IND +12.5" in body or "WAS +6.5" in body or "LqjTjbZOWb4" in body or "aXnadwU-Z7U" in body):
         present.append("week 11 card leaked into the week 10 archive")
     order_bad = name == "shorts" and (
-        body.find("b57SmSZGz0M") > body.find("ODVM4-DEcr4")
+        body.find("K7FP7elGkwE") > body.find("b57SmSZGz0M")
+        or body.find("b57SmSZGz0M") > body.find("ODVM4-DEcr4")
         or body.find("ODVM4-DEcr4") > body.find("5N802Ns-7fI")
         or body.find("5N802Ns-7fI") > body.find("YyUakGWw4LM")
         or body.find("YyUakGWw4LM") > body.find("Mpd8tQDqli0")

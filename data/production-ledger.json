@@ -812,6 +812,32 @@
         "The AI board stays its own board and is not graded from this update",
         "Entertainment only, not betting advice"
       ]
+    },
+    {
+      "week": 14,
+      "season": 2026,
+      "published_at_pt": "2026-12-13",
+      "dedup_key": "2026-w14-leaders-short",
+      "source": "Public YouTube Short https://www.youtube.com/shorts/K7FP7elGkwE on Vector Picks. Leader records and Week 14 picks are the supplied Westgate contest-line figures through Week 13. Tie at the cut: three entries tied for 4th at 41-22-2 for two spots. None is near the top of SuperContest Gold, so the tiebreak was Week 13 record: All Nevada Trends-1 and Hippoboy320-1 went 4-1, Rigged NFL-1 went 2-3 and is out. 2nd is a 2-way tie at 42-21-2. No Sunday games were graded. The Saturday and Thursday Shorts stay listed.",
+      "included": [
+        "Week 14 Westgate SuperContest Top 5 Leaders Short",
+        "Saturday YouTube Short kept",
+        "Thursday YouTube Short kept"
+      ],
+      "public_video_ids": [
+        "K7FP7elGkwE"
+      ],
+      "never_embed": [
+        "cXnzFQPN7mE"
+      ],
+      "gaps": [
+        "Contest-leader rows are not Vector picks and are not on the record",
+        "No Sunday games were graded from this Short",
+        "Week 14 to date stays 1-0 with 14 games pending",
+        "Shorts contest-leader block stays the Sunday Nov 8 unofficial snapshot",
+        "Saturday card is not folded into the graded rows",
+        "Entertainment only, not betting advice"
+      ]
     }
   ]
 }
