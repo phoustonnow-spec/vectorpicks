@@ -12,7 +12,7 @@
     }
   ],
   "intro": "Same prompt, three of four AIs with usable picks (Grok's reply didn't match the lines this week), and us. Entertainment only. Graded at the Westgate line each side was asked.",
-  "prompt_note": "Asked Wednesday Dec 16, 2026 (sent 2:27 to 2:28 PM PT; replies finished by about 2:47 PM PT) on the official Westgate SuperContest Week 15 selection sheet (PDF created Wed Dec 16, 10:18 AM PT). 16 games, no byes, no neutral-site games. Each AI got the identical prompt and was asked to pick all 16 games with a 1-10 confidence, three Best Bets and a ranked top 5. Claude, Gemini and ChatGPT answered all 16 games at the posted lines. GROK IS NOT SHOWN THIS WEEK: Grok answered (free Fast mode; its Expert, Auto and Heavy modes require a paid plan on this account), but its reply could not be matched to the Westgate lines: its 16-game table printed the favorite with a plus sign in 14 games (for example 'SF +10.5' when the line is SF -10.5), and its Best Bets contradict its own table (DEN -7 as a Best Bet, LV +7 in the table). Because its sides are ambiguous, no Grok picks are shown or graded for Week 15. Nothing was filled in for it. Replies were saved from each site's page text (tables reformatted, same cell values; inline citation chips left out). Two Claude reasons were shortened because they cited a private subscription source. Vector's sides come from the Tuesday model update, checked against Wednesday afternoon injury news (no change of a point or more). This is not a fresh fully reconciled model run. Vector has no Best Bet this week and its top 5 is provisional. Vector's LV and DAL sides are model sides only, kept so every game has a side, and are excluded from its top 5. All 16 games are pending.",
+  "prompt_note": "Asked Wednesday Dec 16, 2026 (sent 2:27 to 2:28 PM PT; replies finished by about 2:47 PM PT) on the official Westgate SuperContest Week 15 selection sheet (PDF created Wed Dec 16, 10:18 AM PT). 16 games, no byes, no neutral-site games. Each AI got the identical prompt and was asked to pick all 16 games with a 1-10 confidence, three Best Bets and a ranked top 5. Claude, Gemini and ChatGPT answered all 16 games at the posted lines. GROK IS NOT SHOWN THIS WEEK: Grok answered (free Fast mode; its Expert, Auto and Heavy modes require a paid plan on this account), but its reply could not be matched to the Westgate lines: its 16-game table printed the favorite with a plus sign in 14 games (for example 'SF +10.5' when the line is SF -10.5), and its Best Bets contradict its own table (DEN -7 as a Best Bet, LV +7 in the table). Because its sides are ambiguous, no Grok picks are shown or graded for Week 15. Nothing was filled in for it. Replies were saved from each site's page text (tables reformatted, same cell values; inline citation chips left out). Two Claude reasons were shortened because they cited a private subscription source. Vector's sides come from the Tuesday model update, checked against Wednesday afternoon injury news (no change of a point or more). This is not a fresh fully reconciled model run. Vector has no Best Bet this week and its top 5 is provisional. Vector's PHI side is a model side only, never recommended, kept so every game has a side, and is excluded from its top 5. Vector's LV and DAL sides are model sides only, kept so every game has a side, and are excluded from its top 5. All 16 games are pending.",
   "line_source": "Westgate SuperContest Week 15 selection sheet, Wednesday Dec 16, 2026 (PDF created 10:18 AM PT)",
   "line_label": "Westgate line",
   "score_source": "ESPN NFL scoreboard (https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?week=15&seasontype=2&dates=2026). Only games with status final are stored. No Week 15 finals stored yet.",
@@ -480,7 +480,10 @@
     "received": "Wed Dec 16, 2026 (Tuesday model update, checked against Wednesday afternoon injury news, graded at the Westgate Week 15 sheet)",
     "sides": {
       "SF@LAC": "LAC +10.5",
-      "SEA@PHI": "PHI +11.5",
+      "SEA@PHI": {
+        "pick": "PHI +11.5",
+        "note": "model side only, never recommended"
+      },
       "CHI@BUF": "BUF -3",
       "ATL@WAS": "WAS -5.5",
       "MIA@GB": "GB -13.5",
@@ -504,7 +507,8 @@
       },
       {
         "pick": "PHI +11.5",
-        "game": "SEA@PHI"
+        "game": "SEA@PHI",
+        "note": "model side only, never recommended"
       },
       {
         "pick": "BUF -3",
@@ -565,11 +569,11 @@
     ],
     "lean_label": "Every-game sides (provisional)",
     "pick5": [
-      "PHI +11.5",
       "LAC +10.5",
       "JAX +3.5",
       "NYJ -4.5",
-      "NE +10.5"
+      "NE +10.5",
+      "BUF -3"
     ],
     "pick5_label": "Provisional top 5 (no Best Bet this week)"
   },

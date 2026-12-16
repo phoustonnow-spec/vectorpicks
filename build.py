@@ -2978,7 +2978,14 @@ def build_ai_picks(w, ai_weeks, fname):
         bb = "".join(pick_li(pk, res=(res.get(gid) or {}).get(pk), units=bet_units.get(gid), sub=(games.get(gid) or {}).get("label")) for gid, pk in best.items())
         if not bb and int(w.get("week") or 0) >= 12 and not w.get("provisional"):
             bb = "<li>No Best Bets</li>"
-        ln = "".join(pick_li(pk, res=(res.get(gid) or {}).get(pk), sub=(games.get(gid) or {}).get("label")) for gid, pk in leans.items())
+        def vec_sub(gid):
+            label = (games.get(gid) or {}).get("label") or ""
+            raw = (vec.get("sides") or {}).get(gid)
+            note = str(raw.get("note") or "").strip() if isinstance(raw, dict) else ""
+            if label and note:
+                return f"{label} · {note}"
+            return note or label
+        ln = "".join(pick_li(pk, res=(res.get(gid) or {}).get(pk), sub=vec_sub(gid)) for gid, pk in leans.items())
         lean_title = e(vec.get("lean_label") or "Leans")
         leans_html = f'<h3>{lean_title}</h3><ul class="picks">{ln}</ul>' if leans else ""
         if p5_list:
@@ -2997,7 +3004,7 @@ def build_ai_picks(w, ai_weeks, fname):
             if gid not in games:
                 continue
             mark = (res.get(gid) or {}).get(pk)
-            out += pick_li(pk, res=mark, units=bet_units.get(gid) if with_units else None, sub=games[gid]["label"])
+            out += pick_li(pk, res=mark, units=bet_units.get(gid) if with_units else None, sub=vec_sub(gid))
         return out
     n_ais = {3: "three", 4: "four", 5: "five"}.get(len(ais), str(len(ais)))
     card_link = card_link_for(w)
@@ -6710,9 +6717,23 @@ def validate_week14():
         raise SystemExit("Vector card does not say there is no Best Bet")
     ol = re.search(r'Provisional top 5 \(no Best Bet this week\)</h3><ol class="picks">(.*?)</ol>', vec_card.group(0), re.S)
     got = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw)).strip() for raw in re.findall(r"<li[^>]*>(.*?)</li>", ol.group(1) if ol else "", re.S)]
-    want = ["PHI +11.5", "LAC +10.5", "JAX +3.5", "NYJ \u22124.5", "NE +10.5"]
+    want = ["LAC +10.5", "JAX +3.5", "NYJ \u22124.5", "NE +10.5", "BUF \u22123"]
     if got != want:
         raise SystemExit(f"Vector provisional top 5 is {got}")
+    if any("PHI" in item or "MIA" in item for item in got):
+        raise SystemExit("Vector top 5 recommends PHI or MIA")
+    phi_row = next(row for row in game_rows if "SEA @ PHI" in row)
+    phi_cell = re.search(r'<td data-l="Vector"[^>]*>(.*?)</td>', phi_row, re.S)
+    if not phi_cell or "PHI +11.5" not in phi_cell.group(1) or "model side only, never recommended" not in phi_cell.group(1):
+        raise SystemExit("SEA @ PHI is not labeled model side only, never recommended")
+    nyj = next(row for row in game_rows if "NYJ @ ARI" in row)
+    nyj_line = re.search(r'data-l="Westgate line"[^>]*>(.*?)</td>', nyj, re.S)
+    if not nyj_line or "NYJ \u22124.5" not in nyj_line.group(1):
+        raise SystemExit("NYJ @ ARI Westgate number is not NYJ −4.5")
+    buf = next(row for row in game_rows if "CHI @ BUF" in row)
+    buf_line = re.search(r'data-l="Westgate line"[^>]*>(.*?)</td>', buf, re.S)
+    if not buf_line or "BUF \u22123" not in buf_line.group(1):
+        raise SystemExit("CHI @ BUF Westgate number is not BUF −3")
     if ai.count("Provisional top 5 (no Best Bet this week)</h3>") < 2:
         raise SystemExit("Vector provisional top 5 label is missing from the card or the summary")
     lean_lists = re.findall(r'Every-game sides \(provisional\)</h3><ul class="picks">(.*?)</ul>', ai, re.S)
@@ -6744,8 +6765,13 @@ def validate_week14():
     vec = board.get("vector") or {}
     if vec.get("pick5_label") != "Provisional top 5 (no Best Bet this week)" or vec.get("lean_label") != "Every-game sides (provisional)":
         raise SystemExit("Vector top 5 or leans label was rewritten")
-    if vec.get("best_bets") != [] or vec.get("pick5") != ["PHI +11.5", "LAC +10.5", "JAX +3.5", "NYJ -4.5", "NE +10.5"]:
+    if vec.get("best_bets") != [] or vec.get("pick5") != ["LAC +10.5", "JAX +3.5", "NYJ -4.5", "NE +10.5", "BUF -3"]:
         raise SystemExit("Vector Best Bet or top 5 picks were rewritten")
+    phi_side = vec.get("sides", {}).get("SEA@PHI")
+    if not isinstance(phi_side, dict) or phi_side.get("pick") != "PHI +11.5" or phi_side.get("note") != "model side only, never recommended":
+        raise SystemExit("PHI side is not kept as a model side only")
+    if "PHI" in " ".join(vec.get("pick5") or []) or "MIA" in " ".join(vec.get("pick5") or []):
+        raise SystemExit("Vector top 5 recommends PHI or MIA")
     if len(vec.get("leans") or []) != 16 or len(vec.get("sides") or {}) != 16:
         raise SystemExit("Vector does not have 16 sides and 16 leans")
     if board["vector"]["sides"].get("SF@LAC") != "LAC +10.5" or board["ais"][0]["sides"]["BAL@PIT"].get("pick") != "PIT -2.5":
@@ -6856,7 +6882,7 @@ def validate_week14():
     if week14.get("byes") != ["ARI", "DAL"] or len(week14.get("games") or []) != 15:
         raise SystemExit("Week 14 schedule or byes changed")
     print("OK week 14: leaders Short is first, Saturday update unchanged, TNF NE +4.5 Lean WIN, Best Bets CIN +2.5 and LAR +6.5, no Saturday Lean, Week 13 final 5-9-0, tracked 13-11 / 21-28 / 19-26-3 / 54-66-3, 14 pending")
-    print("OK week 15 AI: partial board, Grok not shown, 16 pending games, no Vector Best Bet, provisional top 5 PHI +11.5, LAC +10.5, JAX +3.5, NYJ -4.5, NE +10.5")
+    print("OK week 15 AI: partial board, Grok not shown, 16 pending games, no Vector Best Bet, PHI model side only, provisional top 5 LAC +10.5, JAX +3.5, NYJ -4.5, NE +10.5, BUF -3")
 
 
 def main():

@@ -318,7 +318,10 @@ def test_built_pages():
     assert "Grok: No answer this week." in ai and "could not be matched to the Westgate lines" in ai
     assert "three of four AIs with usable picks" in ai and "three chatbots who answered" in ai and "four chatbots" not in ai
     assert "All 16 games are pending." in ai and "All 15 games are pending." not in ai and "All 14 games are pending." not in ai
-    assert "PHI +11.5" in ai and "LAC +10.5" in ai and "JAX +3.5" in ai and "NYJ \u22124.5" in ai and "NE +10.5" in ai
+    assert "PHI +11.5" in ai and "model side only, never recommended" in ai
+    assert "LAC +10.5" in ai and "JAX +3.5" in ai and "NYJ \u22124.5" in ai and "NE +10.5" in ai and "BUF \u22123" in ai
+    top5 = ai.split("Provisional top 5 (no Best Bet this week)</h3><ol class=\"picks\">", 1)[1].split("</ol>", 1)[0]
+    assert "PHI" not in top5 and "MIA" not in top5 and "BUF" in top5 and "NYJ" in top5
     assert "Provisional top 5 (no Best Bet this week)" in ai and "Every-game sides (provisional)" in ai and "No Best Bets" in ai
     assert "ai-picks-2026-w15.html" in ai and "ai-picks-2026-w14.html" in ai
     w15_ai = open(os.path.join(root, "ai-picks-2026-w15.html"), encoding="utf-8").read()

@@ -299,6 +299,8 @@ AI_MARKERS = (
     "JAX +3.5",
     "NYJ \u22124.5",
     "NE +10.5",
+    "BUF \u22123",
+    "model side only, never recommended",
     "SF @ LAC",
     "Entertainment only.",
     "ai-picks-2026-w15.html",
@@ -630,6 +632,11 @@ def check(name, status, body, markers):
             if edge in body:
                 present.append(edge)
     if name == "ai-picks":
+        top5 = ""
+        if "Provisional top 5 (no Best Bet this week)</h3><ol class=\"picks\">" in body:
+            top5 = body.split("Provisional top 5 (no Best Bet this week)</h3><ol class=\"picks\">", 1)[1].split("</ol>", 1)[0]
+        if "PHI" in top5 or "MIA" in top5 or "BUF" not in top5 or "NYJ" not in top5:
+            present.append("Vector top 5 still recommends PHI or MIA, or dropped BUF or NYJ")
         for edge in (
             "Week 10 early look",
             "Week 11 AI picks pending",
