@@ -1,0 +1,170 @@
+{
+  "captured": "2026-12-16",
+  "timezone": "source times are ESPN competition timestamps; card dates stay the US game date",
+  "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?week=15&seasontype=2&dates=2026",
+  "note": "Fetched Wed Dec 16, 2026. All 16 Week 15 games are scheduled and not final. No byes. ESPN abbreviates Washington as WSH; this file uses WAS, the abbreviation already on the site. No scores are stored.",
+  "weeks": {
+    "15": [
+      {
+        "game": "ATL@WAS",
+        "away_abbr": "ATL",
+        "home_abbr": "WAS",
+        "away_score": 0,
+        "home_score": 0,
+        "state": "pre",
+        "detail": "12/20 - 1:00 PM EST",
+        "date_utc": "2026-12-20"
+      },
+      {
+        "game": "BAL@PIT",
+        "away_abbr": "BAL",
+        "home_abbr": "PIT",
+        "away_score": 0,
+        "home_score": 0,
+        "state": "pre",
+        "detail": "12/20 - 1:00 PM EST",
+        "date_utc": "2026-12-20"
+      },
+      {
+        "game": "CHI@BUF",
+        "away_abbr": "CHI",
+        "home_abbr": "BUF",
+        "away_score": 0,
+        "home_score": 0,
+        "state": "pre",
+        "detail": "12/19 - 8:20 PM EST",
+        "date_utc": "2026-12-20"
+      },
+      {
+        "game": "CIN@CAR",
+        "away_abbr": "CIN",
+        "home_abbr": "CAR",
+        "away_score": 0,
+        "home_score": 0,
+        "state": "pre",
+        "detail": "12/20 - 1:00 PM EST",
+        "date_utc": "2026-12-20"
+      },
+      {
+        "game": "CLE@NYG",
+        "away_abbr": "CLE",
+        "home_abbr": "NYG",
+        "away_score": 0,
+        "home_score": 0,
+        "state": "pre",
+        "detail": "12/20 - 1:00 PM EST",
+        "date_utc": "2026-12-20"
+      },
+      {
+        "game": "DAL@LAR",
+        "away_abbr": "DAL",
+        "home_abbr": "LAR",
+        "away_score": 0,
+        "home_score": 0,
+        "state": "pre",
+        "detail": "12/20 - 4:25 PM EST",
+        "date_utc": "2026-12-20"
+      },
+      {
+        "game": "DEN@LV",
+        "away_abbr": "DEN",
+        "home_abbr": "LV",
+        "away_score": 0,
+        "home_score": 0,
+        "state": "pre",
+        "detail": "12/20 - 4:25 PM EST",
+        "date_utc": "2026-12-20"
+      },
+      {
+        "game": "DET@MIN",
+        "away_abbr": "DET",
+        "home_abbr": "MIN",
+        "away_score": 0,
+        "home_score": 0,
+        "state": "pre",
+        "detail": "12/20 - 8:20 PM EST",
+        "date_utc": "2026-12-21"
+      },
+      {
+        "game": "IND@TEN",
+        "away_abbr": "IND",
+        "home_abbr": "TEN",
+        "away_score": 0,
+        "home_score": 0,
+        "state": "pre",
+        "detail": "12/20 - 1:00 PM EST",
+        "date_utc": "2026-12-20"
+      },
+      {
+        "game": "JAX@HOU",
+        "away_abbr": "JAX",
+        "home_abbr": "HOU",
+        "away_score": 0,
+        "home_score": 0,
+        "state": "pre",
+        "detail": "12/20 - 1:00 PM EST",
+        "date_utc": "2026-12-20"
+      },
+      {
+        "game": "MIA@GB",
+        "away_abbr": "MIA",
+        "home_abbr": "GB",
+        "away_score": 0,
+        "home_score": 0,
+        "state": "pre",
+        "detail": "12/20 - 1:00 PM EST",
+        "date_utc": "2026-12-20"
+      },
+      {
+        "game": "NE@KC",
+        "away_abbr": "NE",
+        "home_abbr": "KC",
+        "away_score": 0,
+        "home_score": 0,
+        "state": "pre",
+        "detail": "12/21 - 8:15 PM EST",
+        "date_utc": "2026-12-22"
+      },
+      {
+        "game": "NO@TB",
+        "away_abbr": "NO",
+        "home_abbr": "TB",
+        "away_score": 0,
+        "home_score": 0,
+        "state": "pre",
+        "detail": "12/20 - 1:00 PM EST",
+        "date_utc": "2026-12-20"
+      },
+      {
+        "game": "NYJ@ARI",
+        "away_abbr": "NYJ",
+        "home_abbr": "ARI",
+        "away_score": 0,
+        "home_score": 0,
+        "state": "pre",
+        "detail": "12/20 - 4:05 PM EST",
+        "date_utc": "2026-12-20"
+      },
+      {
+        "game": "SEA@PHI",
+        "away_abbr": "SEA",
+        "home_abbr": "PHI",
+        "away_score": 0,
+        "home_score": 0,
+        "state": "pre",
+        "detail": "12/19 - 5:00 PM EST",
+        "date_utc": "2026-12-19"
+      },
+      {
+        "game": "SF@LAC",
+        "away_abbr": "SF",
+        "home_abbr": "LAC",
+        "away_score": 0,
+        "home_score": 0,
+        "state": "pre",
+        "detail": "12/17 - 8:15 PM EST",
+        "date_utc": "2026-12-18"
+      }
+    ]
+  }
+}
