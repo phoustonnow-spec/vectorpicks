@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Check the live site after a merge. A local build is not a publish.
 
-Exit 0 only when https://www.vectorpicks.com serves the Sunday Dec 13 package:
+Exit 0 only when https://www.vectorpicks.com serves the Wednesday Dec 16 package:
 Week 14 Thursday card preserved (15 games, contest lines, NE +4.5 Lean graded WIN),
 Saturday update with 2 Best Bets and no Leans, Week 13 final 5-9-0,
 tracked weeks 13-11 / 21-28 / 19-26-3 / 54-66-3 with 14 Week 14 rows pending,
 the Week 14 leaders Short first, the Saturday Short and the Thursday Short still listed,
-and the Week 14 AI board left ungraded.
+and the Week 15 AI board current (Grok not shown, 16 games pending, no Vector Best Bet).
+The home date line is Wednesday, Dec 16, 2026 PT because that is the pinned build date.
 Exit 1 when production is still an older card or is missing a marker.
 
   python3 scripts/verify_live.py
@@ -33,7 +34,7 @@ LIVE_MARKERS = (
 )
 HOME_MARKERS = (
     "Week 14",
-    "Sunday, Dec 13, 2026 PT",
+    "Wednesday, Dec 16, 2026 PT",
     "Thu Dec 10, 2026 8:30 AM PT",
     "Thursday Dec 10, 2026 card",
     "Byes: ARI, DAL.",
@@ -276,7 +277,38 @@ CARD_MARKERS = (
     "PENDING",
 )
 AI_MARKERS = (
-    "AI Picks Week 14 2026",
+    "AI Picks Week 15 2026",
+    "Wed Dec 16, 2026",
+    "Westgate line",
+    "Westgate SuperContest Week 15",
+    "Partial board.",
+    "Grok did not answer. Nothing was filled in.",
+    "Grok: No answer this week.",
+    "could not be matched to the Westgate lines",
+    "SF +10.5",
+    "GROK IS NOT SHOWN THIS WEEK",
+    "three of four AIs with usable picks",
+    "three chatbots who answered",
+    "All 16 games are pending.",
+    "Claude vs Gemini vs ChatGPT (Grok: no answer), plus Vector",
+    "Every-game sides (provisional)",
+    "Provisional top 5 (no Best Bet this week)",
+    "No Best Bets",
+    "PHI +11.5",
+    "LAC +10.5",
+    "JAX +3.5",
+    "NYJ \u22124.5",
+    "NE +10.5",
+    "BUF \u22123",
+    "model side only, never recommended",
+    "SF @ LAC",
+    "Entertainment only.",
+    "ai-picks-2026-w15.html",
+    "ai-picks-2026-w14.html",
+    "game.html",
+)
+AI_W14_ARCHIVE_MARKERS = (
+    "AI Picks Week 14 2026 archive",
     "Wed Dec 9, 2026",
     "Westgate line",
     "Westgate SuperContest Week 14",
@@ -294,15 +326,7 @@ AI_MARKERS = (
     "Every-game sides (provisional)",
     "Provisional top 5",
     "CIN +2.5",
-    "SEA \u22127",
-    "NE +4.5",
-    "DEN \u22122.5",
-    "LAR +6.5",
-    "MIN @ NE",
     "Entertainment only.",
-    "ai-picks-2026-w14.html",
-    "ai-picks-2026-w13.html",
-    "game.html",
 )
 AI_ARCHIVE_MARKERS = (
     "AI Picks Week 13 2026 archive",
@@ -511,7 +535,7 @@ STALE = (
 
 
 def fetch(url):
-    bust = url + ("&" if "?" in url else "?") + "cb=20261212sat"
+    bust = url + ("&" if "?" in url else "?") + "cb=20261216w15"
     request = urllib.request.Request(bust, headers={
         "Cache-Control": "no-cache",
         "Pragma": "no-cache",
@@ -603,24 +627,36 @@ def check(name, status, body, markers):
         for edge in ("Leans 19-23", "Card tier 9-7-1", "Full card 39-39-1"):
             if edge in body:
                 present.append(edge)
+    if name == "ai-picks-w14":
+        for edge in ("Wed Dec 16, 2026", "All 16 games are pending.", "SF @ LAC", "No Best Bets"):
+            if edge in body:
+                present.append(edge)
     if name == "ai-picks":
+        top5 = ""
+        if "Provisional top 5 (no Best Bet this week)</h3><ol class=\"picks\">" in body:
+            top5 = body.split("Provisional top 5 (no Best Bet this week)</h3><ol class=\"picks\">", 1)[1].split("</ol>", 1)[0]
+        if "PHI" in top5 or "MIA" in top5 or "BUF" not in top5 or "NYJ" not in top5:
+            present.append("Vector top 5 still recommends PHI or MIA, or dropped BUF or NYJ")
         for edge in (
             "Week 10 early look",
             "Week 11 AI picks pending",
-            "All 16 games are pending.",
+            "All 15 games are pending.",
             "All 14 games are pending.",
             "1:16 PM PT",
             "DraftKings line",
             "GB @ LAR",
+            "AI Picks Week 15 pending",
             "AI Picks Week 14 pending",
             "AI Picks Week 13 pending",
+            "Week 15 card pending",
             "Week 14 card pending",
             "Week 13 card pending",
             "No sides were invented.",
-            "No Best Bets",
+            "Provisional top 5 (not Best Bets)",
             "Same prompt, four AIs, and us.",
             "four chatbots",
             "LAR +2.5",
+            "CIN +2.5",
         ):
             if edge in body:
                 present.append(edge)
@@ -689,6 +725,7 @@ def main():
         ("card", CARD_URL, CARD_MARKERS),
         ("record", RECORD_URL, RECORD_MARKERS),
         ("ai-picks", AI_URL, AI_MARKERS),
+        ("ai-picks-w14", "https://www.vectorpicks.com/ai-picks-2026-w14.html", AI_W14_ARCHIVE_MARKERS),
         ("ai-picks-w13", "https://www.vectorpicks.com/ai-picks-2026-w13.html", AI_ARCHIVE_MARKERS),
         ("ai-picks-w11", W11_URL, W11_MARKERS),
         ("ai-picks-w10", W10_URL, W10_MARKERS),

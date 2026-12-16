@@ -1,0 +1,684 @@
+{
+  "season": 2026,
+  "week": 15,
+  "as_of": "Wed Dec 16, 2026",
+  "provisional": false,
+  "partial": true,
+  "missing_ais": [
+    {
+      "id": "grok",
+      "name": "Grok",
+      "reason": "Grok answered (free Fast mode; its Expert, Auto and Heavy modes require a paid plan on this account), but its reply could not be matched to the Westgate lines: its 16-game table printed the favorite with a plus sign in 14 games (for example 'SF +10.5' when the line is SF -10.5), and its Best Bets contradict its own table (DEN -7 as a Best Bet, LV +7 in the table). Because its sides are ambiguous, no Grok picks are shown or graded for Week 15. Nothing was filled in for it."
+    }
+  ],
+  "intro": "Same prompt, three of four AIs with usable picks (Grok's reply didn't match the lines this week), and us. Entertainment only. Graded at the Westgate line each side was asked.",
+  "prompt_note": "Asked Wednesday Dec 16, 2026 (sent 2:27 to 2:28 PM PT; replies finished by about 2:47 PM PT) on the official Westgate SuperContest Week 15 selection sheet (PDF created Wed Dec 16, 10:18 AM PT). 16 games, no byes, no neutral-site games. Each AI got the identical prompt and was asked to pick all 16 games with a 1-10 confidence, three Best Bets and a ranked top 5. Claude, Gemini and ChatGPT answered all 16 games at the posted lines. GROK IS NOT SHOWN THIS WEEK: Grok answered (free Fast mode; its Expert, Auto and Heavy modes require a paid plan on this account), but its reply could not be matched to the Westgate lines: its 16-game table printed the favorite with a plus sign in 14 games (for example 'SF +10.5' when the line is SF -10.5), and its Best Bets contradict its own table (DEN -7 as a Best Bet, LV +7 in the table). Because its sides are ambiguous, no Grok picks are shown or graded for Week 15. Nothing was filled in for it. Replies were saved from each site's page text (tables reformatted, same cell values; inline citation chips left out). Two Claude reasons were shortened because they cited a private subscription source. Vector's sides come from the Tuesday model update, checked against Wednesday afternoon injury news (no change of a point or more). This is not a fresh fully reconciled model run. Vector has no Best Bet this week and its top 5 is provisional. Vector's PHI side is a model side only, never recommended, kept so every game has a side, and is excluded from its top 5. Vector's LV and DAL sides are model sides only, kept so every game has a side, and are excluded from its top 5. All 16 games are pending.",
+  "line_source": "Westgate SuperContest Week 15 selection sheet, Wednesday Dec 16, 2026 (PDF created 10:18 AM PT)",
+  "line_label": "Westgate line",
+  "score_source": "ESPN NFL scoreboard (https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?week=15&seasontype=2&dates=2026). Only games with status final are stored. No Week 15 finals stored yet.",
+  "games": [
+    {
+      "game": "SF@LAC",
+      "label": "SF @ LAC",
+      "day": "Thu",
+      "date": "2026-12-17",
+      "westgate": "SF -10.5",
+      "kickoff_pt": "Thu night 5:15 PM"
+    },
+    {
+      "game": "SEA@PHI",
+      "label": "SEA @ PHI",
+      "day": "Sat",
+      "date": "2026-12-19",
+      "westgate": "SEA -11.5",
+      "kickoff_pt": "Sat 2:00 PM"
+    },
+    {
+      "game": "CHI@BUF",
+      "label": "CHI @ BUF",
+      "day": "Sat",
+      "date": "2026-12-19",
+      "westgate": "BUF -3",
+      "kickoff_pt": "Sat night 5:20 PM"
+    },
+    {
+      "game": "ATL@WAS",
+      "label": "ATL @ WAS",
+      "day": "Sun",
+      "date": "2026-12-20",
+      "westgate": "WAS -5.5",
+      "kickoff_pt": "10:00 AM"
+    },
+    {
+      "game": "MIA@GB",
+      "label": "MIA @ GB",
+      "day": "Sun",
+      "date": "2026-12-20",
+      "westgate": "GB -13.5",
+      "kickoff_pt": "10:00 AM"
+    },
+    {
+      "game": "CIN@CAR",
+      "label": "CIN @ CAR",
+      "day": "Sun",
+      "date": "2026-12-20",
+      "westgate": "CIN -3.5",
+      "kickoff_pt": "10:00 AM"
+    },
+    {
+      "game": "CLE@NYG",
+      "label": "CLE @ NYG",
+      "day": "Sun",
+      "date": "2026-12-20",
+      "westgate": "NYG -3",
+      "kickoff_pt": "10:00 AM"
+    },
+    {
+      "game": "JAX@HOU",
+      "label": "JAX @ HOU",
+      "day": "Sun",
+      "date": "2026-12-20",
+      "westgate": "HOU -3.5",
+      "kickoff_pt": "10:00 AM"
+    },
+    {
+      "game": "IND@TEN",
+      "label": "IND @ TEN",
+      "day": "Sun",
+      "date": "2026-12-20",
+      "westgate": "TEN -1.5",
+      "kickoff_pt": "10:00 AM"
+    },
+    {
+      "game": "NO@TB",
+      "label": "NO @ TB",
+      "day": "Sun",
+      "date": "2026-12-20",
+      "westgate": "TB -6.5",
+      "kickoff_pt": "10:00 AM"
+    },
+    {
+      "game": "BAL@PIT",
+      "label": "BAL @ PIT",
+      "day": "Sun",
+      "date": "2026-12-20",
+      "westgate": "PIT -2.5",
+      "kickoff_pt": "10:00 AM"
+    },
+    {
+      "game": "NYJ@ARI",
+      "label": "NYJ @ ARI",
+      "day": "Sun",
+      "date": "2026-12-20",
+      "westgate": "NYJ -4.5",
+      "kickoff_pt": "1:05 PM"
+    },
+    {
+      "game": "DAL@LAR",
+      "label": "DAL @ LAR",
+      "day": "Sun",
+      "date": "2026-12-20",
+      "westgate": "LAR -3.5",
+      "kickoff_pt": "1:25 PM"
+    },
+    {
+      "game": "DEN@LV",
+      "label": "DEN @ LV",
+      "day": "Sun",
+      "date": "2026-12-20",
+      "westgate": "DEN -7",
+      "kickoff_pt": "1:25 PM"
+    },
+    {
+      "game": "DET@MIN",
+      "label": "DET @ MIN",
+      "day": "Sun",
+      "date": "2026-12-20",
+      "westgate": "MIN -4.5",
+      "kickoff_pt": "Sun night 5:20 PM"
+    },
+    {
+      "game": "NE@KC",
+      "label": "NE @ KC",
+      "day": "Mon",
+      "date": "2026-12-21",
+      "westgate": "KC -10.5",
+      "kickoff_pt": "Mon night 5:15 PM"
+    }
+  ],
+  "ais": [
+    {
+      "id": "claude",
+      "name": "Claude",
+      "received": "Wed Dec 16, 2026, by about 2:47 PM PT (sent 2:27 PM PT)",
+      "sides": {
+        "SF@LAC": {
+          "pick": "LAC +10.5",
+          "confidence": "1/10",
+          "reason": "Coin flip; raw sits on the line"
+        },
+        "SEA@PHI": {
+          "pick": "SEA -11.5",
+          "confidence": "1/10",
+          "reason": "Coin flip; raw matches the line"
+        },
+        "CHI@BUF": {
+          "pick": "BUF -3",
+          "confidence": "1/10",
+          "reason": "Coin flip (rest of this reason cited a private subscription source and is left out)"
+        },
+        "ATL@WAS": {
+          "pick": "ATL +5.5",
+          "confidence": "3/10",
+          "reason": "WAS is -19 on the 2nd-easiest schedule"
+        },
+        "MIA@GB": {
+          "pick": "MIA +13.5",
+          "confidence": "5/10",
+          "reason": "GB's +2 diff can't carry 13.5; Kraft and Cisse out"
+        },
+        "CIN@CAR": {
+          "pick": "CAR +3.5",
+          "confidence": "2/10",
+          "reason": "Number lands on 3; the hook is the value"
+        },
+        "CLE@NYG": {
+          "pick": "CLE +3",
+          "confidence": "5/10",
+          "reason": "NYG is 7-5-1 on a -22 diff and a soft schedule"
+        },
+        "JAX@HOU": {
+          "pick": "JAX +3.5",
+          "confidence": "3/10",
+          "reason": "Priced Lawrence 80% out, still short of 3.5"
+        },
+        "IND@TEN": {
+          "pick": "IND +1.5",
+          "confidence": "1/10",
+          "reason": "Near coin flip; Gardner loss erases IND's edge"
+        },
+        "NO@TB": {
+          "pick": "TB -6.5",
+          "confidence": "2/10",
+          "reason": "Rattler for Shough; number lands on 7"
+        },
+        "BAL@PIT": {
+          "pick": "PIT -2.5",
+          "confidence": "6/10",
+          "reason": "PIT is 6 better on a neutral field; widest gap, so likeliest model miss"
+        },
+        "NYJ@ARI": {
+          "pick": "ARI +4.5",
+          "confidence": "3/10",
+          "reason": "NYJ (-3.7 SRS) shouldn't lay 4.5 on the road"
+        },
+        "DAL@LAR": {
+          "pick": "LAR -3.5",
+          "confidence": "2/10",
+          "reason": "Rams banged up, but DAL's defense rates worst (-8.0)"
+        },
+        "DEN@LV": {
+          "pick": "LV +7",
+          "confidence": "5/10",
+          "reason": "DEN is 10-3 on a +2.8 margin"
+        },
+        "DET@MIN": {
+          "pick": "MIN -4.5",
+          "confidence": "1/10",
+          "reason": "Coin flip (rest of this reason cited a private subscription source and is left out)"
+        },
+        "NE@KC": {
+          "pick": "NE +10.5",
+          "confidence": "2/10",
+          "reason": "QB drop is priced in; Mahomes' hamstring trims KC"
+        }
+      },
+      "best_bets": [
+        {
+          "pick": "PIT -2.5",
+          "game": "BAL@PIT"
+        },
+        {
+          "pick": "LV +7",
+          "game": "DEN@LV"
+        },
+        {
+          "pick": "CLE +3",
+          "game": "CLE@NYG"
+        }
+      ],
+      "pick5": [
+        "PIT -2.5",
+        "LV +7",
+        "CLE +3",
+        "MIA +13.5",
+        "ARI +4.5"
+      ],
+      "tiebreaker": 41
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "received": "Wed Dec 16, 2026, by about 2:33 PM PT (sent 2:28 PM PT)",
+      "sides": {
+        "SF@LAC": {
+          "pick": "SF -10.5",
+          "confidence": "5/10",
+          "reason": "Massive +17.6 SRS gulf still clears 10.5 even with Lenoir out and a short road week."
+        },
+        "SEA@PHI": {
+          "pick": "SEA -11.5",
+          "confidence": "7/10",
+          "reason": "PHI lost Greenard/Hunt to IR on top of Milton at QB and a 27-0 shutout; SEA is rolling."
+        },
+        "CHI@BUF": {
+          "pick": "BUF -3",
+          "confidence": "4/10",
+          "reason": "Slight edge to Josh Allen at home against a Bears squad thinned at TE and narrow vs. weak foes."
+        },
+        "ATL@WAS": {
+          "pick": "ATL +5.5",
+          "confidence": "3/10",
+          "reason": "Coin flip; ATL's brutal +2.4 SoS vs. WAS's soft -1.7 SoS makes 5.5 slightly too steep."
+        },
+        "MIA@GB": {
+          "pick": "MIA +13.5",
+          "confidence": "3/10",
+          "reason": "Coin flip; MIA is battered in the trenches, but GB loses Tucker Kraft while laying 13.5."
+        },
+        "CIN@CAR": {
+          "pick": "CIN -3.5",
+          "confidence": "1/10",
+          "reason": "Dead coin flip right on the number; slight nod to Burrow vs. Carolina's banged-up LBs."
+        },
+        "CLE@NYG": {
+          "pick": "CLE +3",
+          "confidence": "6/10",
+          "reason": "Browns hold the better SRS (-1.4 vs. -2.9) and defense (+3.0 DSRS) getting the key +3."
+        },
+        "JAX@HOU": {
+          "pick": "JAX +3.5",
+          "confidence": "5/10",
+          "reason": "Even discounting heavily for Lawrence's concussion/OT IRs, JAX's +5.0 DSRS holds value at +3.5 (QB-dependent)."
+        },
+        "IND@TEN": {
+          "pick": "TEN -1.5",
+          "confidence": "1/10",
+          "reason": "Pure coin flip; Sauce Gardner's IR stint and Quenton Nelson's DNP erase Indy's road edge."
+        },
+        "NO@TB": {
+          "pick": "TB -6.5",
+          "confidence": "4/10",
+          "reason": "Near coin flip; TB owns a 6.5-point SRS advantage and playoff urgency vs. a reeling Saints defense."
+        },
+        "BAL@PIT": {
+          "pick": "PIT -2.5",
+          "confidence": "7/10",
+          "reason": "Steelers are 6-0 at home with a +3.9 DSRS against an 8-loss-skid, Lamar-less Ravens squad."
+        },
+        "NYJ@ARI": {
+          "pick": "ARI +4.5",
+          "confidence": "6/10",
+          "reason": "4-9 Jets laying 4.5 on the road is too rich against a battle-tested (+1.9 SoS) Cardinals team starting Slovis."
+        },
+        "DAL@LAR": {
+          "pick": "LAR -3.5",
+          "confidence": "5/10",
+          "reason": "Stafford's elbow sprain adds risk, but LAR's +5.1 DSRS overwhelms a Cowboys team inflated by a -2.4 SoS."
+        },
+        "DEN@LV": {
+          "pick": "LV +7",
+          "confidence": "4/10",
+          "reason": "Near coin flip; Denver's +37 PD and narrow W14 win at NYJ make laying a full road TD slightly rich."
+        },
+        "DET@MIN": {
+          "pick": "MIN -4.5",
+          "confidence": "7/10",
+          "reason": "Detroit enters U.S. Bank Stadium without Sewell, Miller, Cochran, Mays, and Chuck Clark vs. Minnesota's #1 defense."
+        },
+        "NE@KC": {
+          "pick": "NE +10.5",
+          "confidence": "4/10",
+          "reason": "Low-total grinder (O/U 38.5-39.5) with NE on a mini-bye and KC averaging 15.7 PPG over its last 3."
+        }
+      },
+      "best_bets": [
+        {
+          "pick": "PIT -2.5",
+          "game": "BAL@PIT"
+        },
+        {
+          "pick": "SEA -11.5",
+          "game": "SEA@PHI"
+        },
+        {
+          "pick": "MIN -4.5",
+          "game": "DET@MIN"
+        }
+      ],
+      "pick5": [
+        "PIT -2.5",
+        "SEA -11.5",
+        "MIN -4.5",
+        "ARI +4.5",
+        "CLE +3"
+      ],
+      "tiebreaker": 37
+    },
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "received": "Wed Dec 16, 2026, by about 2:40 PM PT (sent 2:27 PM PT; Thinking mode)",
+      "sides": {
+        "SF@LAC": {
+          "pick": "SF -10.5",
+          "confidence": "6/10",
+          "reason": "San Francisco's +138 differential is substantially better than the Chargers' -108; the 49ers' injury deductions keep this from being higher."
+        },
+        "SEA@PHI": {
+          "pick": "PHI +11.5",
+          "confidence": "3/10",
+          "reason": "The blended number is virtually identical to the market; forced pick is the home points. Coin flip."
+        },
+        "CHI@BUF": {
+          "pick": "CHI +3",
+          "confidence": "4/10",
+          "reason": "Chicago has the toughest SOS and a +93 differential; Buffalo's home field makes this close."
+        },
+        "ATL@WAS": {
+          "pick": "WAS -5.5",
+          "confidence": "6/10",
+          "reason": "Washington's opponent-adjusted profile is stronger than Atlanta's, and Jayden Daniels practiced fully."
+        },
+        "MIA@GB": {
+          "pick": "MIA +13.5",
+          "confidence": "3/10",
+          "reason": "The model and line are almost exactly aligned; Miami's quarterback uncertainty adds volatility. Coin flip."
+        },
+        "CIN@CAR": {
+          "pick": "CIN -3.5",
+          "confidence": "4/10",
+          "reason": "Cincinnati's 9-4 record and +86 differential narrowly support laying the points. Coin flip."
+        },
+        "CLE@NYG": {
+          "pick": "CLE +3",
+          "confidence": "4/10",
+          "reason": "Cleveland's 8-5 record and New York's narrow rating edge make the full field goal attractive."
+        },
+        "JAX@HOU": {
+          "pick": "JAX +3.5",
+          "confidence": "6/10",
+          "reason": "Jacksonville's +137 differential gives it a strong rating edge, even after a quarterback-risk deduction. Lawrence's availability is a major condition."
+        },
+        "IND@TEN": {
+          "pick": "IND +1.5",
+          "confidence": "5/10",
+          "reason": "The ratings make this essentially even; getting the points is the side."
+        },
+        "NO@TB": {
+          "pick": "TB -6.5",
+          "confidence": "6/10",
+          "reason": "New Orleans' quarterback situation and -82 differential leave Tampa Bay with the stronger projection."
+        },
+        "BAL@PIT": {
+          "pick": "PIT -2.5",
+          "confidence": "5/10",
+          "reason": "Pittsburgh's 8-5 record and home field give it a modest edge, although its schedule was very soft."
+        },
+        "NYJ@ARI": {
+          "pick": "NYJ -4.5",
+          "confidence": "5/10",
+          "reason": "Arizona's -141 differential is the worst in the NFC; Slovis is a confirmed starter, but this remains a road favorite."
+        },
+        "DAL@LAR": {
+          "pick": "LAR -3.5",
+          "confidence": "4/10",
+          "reason": "The Rams' +52 differential compares favorably with Dallas at -2. Close to a coin flip."
+        },
+        "DEN@LV": {
+          "pick": "LV +7",
+          "confidence": "4/10",
+          "reason": "My blended number falls just short of a full touchdown; the Raiders get the key cushion. Coin flip."
+        },
+        "DET@MIN": {
+          "pick": "DET +4.5",
+          "confidence": "6/10",
+          "reason": "Detroit's +79 differential against the second-toughest schedule makes the points appealing."
+        },
+        "NE@KC": {
+          "pick": "KC -10.5",
+          "confidence": "4/10",
+          "reason": "Kansas City still rates higher, but the final number is effectively the market. Mahomes' status and New England's QB situation are important. Coin flip."
+        }
+      },
+      "best_bets": [
+        {
+          "pick": "JAX +3.5",
+          "game": "JAX@HOU"
+        },
+        {
+          "pick": "DET +4.5",
+          "game": "DET@MIN"
+        },
+        {
+          "pick": "IND +1.5",
+          "game": "IND@TEN"
+        }
+      ],
+      "pick5": [
+        "JAX +3.5",
+        "DET +4.5",
+        "IND +1.5",
+        "TB -6.5",
+        "SF -10.5"
+      ],
+      "tiebreaker": 40
+    }
+  ],
+  "vector": {
+    "name": "Super Agent Vector",
+    "received": "Wed Dec 16, 2026 (Tuesday model update, checked against Wednesday afternoon injury news, graded at the Westgate Week 15 sheet)",
+    "sides": {
+      "SF@LAC": "LAC +10.5",
+      "SEA@PHI": {
+        "pick": "PHI +11.5",
+        "note": "model side only, never recommended"
+      },
+      "CHI@BUF": "BUF -3",
+      "ATL@WAS": "WAS -5.5",
+      "MIA@GB": "GB -13.5",
+      "CIN@CAR": "CAR +3.5",
+      "CLE@NYG": "CLE +3",
+      "JAX@HOU": "JAX +3.5",
+      "IND@TEN": "IND +1.5",
+      "NO@TB": "NO +6.5",
+      "BAL@PIT": "BAL +2.5",
+      "NYJ@ARI": "NYJ -4.5",
+      "DAL@LAR": "DAL +3.5",
+      "DEN@LV": "LV +7",
+      "DET@MIN": "MIN -4.5",
+      "NE@KC": "NE +10.5"
+    },
+    "best_bets": [],
+    "leans": [
+      {
+        "pick": "LAC +10.5",
+        "game": "SF@LAC"
+      },
+      {
+        "pick": "PHI +11.5",
+        "game": "SEA@PHI",
+        "note": "model side only, never recommended"
+      },
+      {
+        "pick": "BUF -3",
+        "game": "CHI@BUF"
+      },
+      {
+        "pick": "WAS -5.5",
+        "game": "ATL@WAS"
+      },
+      {
+        "pick": "GB -13.5",
+        "game": "MIA@GB"
+      },
+      {
+        "pick": "CAR +3.5",
+        "game": "CIN@CAR"
+      },
+      {
+        "pick": "CLE +3",
+        "game": "CLE@NYG"
+      },
+      {
+        "pick": "JAX +3.5",
+        "game": "JAX@HOU"
+      },
+      {
+        "pick": "IND +1.5",
+        "game": "IND@TEN"
+      },
+      {
+        "pick": "NO +6.5",
+        "game": "NO@TB"
+      },
+      {
+        "pick": "BAL +2.5",
+        "game": "BAL@PIT"
+      },
+      {
+        "pick": "NYJ -4.5",
+        "game": "NYJ@ARI"
+      },
+      {
+        "pick": "DAL +3.5",
+        "game": "DAL@LAR"
+      },
+      {
+        "pick": "LV +7",
+        "game": "DEN@LV"
+      },
+      {
+        "pick": "MIN -4.5",
+        "game": "DET@MIN"
+      },
+      {
+        "pick": "NE +10.5",
+        "game": "NE@KC"
+      }
+    ],
+    "lean_label": "Every-game sides (provisional)",
+    "pick5": [
+      "LAC +10.5",
+      "JAX +3.5",
+      "NYJ -4.5",
+      "NE +10.5",
+      "BUF -3"
+    ],
+    "pick5_label": "Provisional top 5 (no Best Bet this week)"
+  },
+  "consensus": [
+    "Split: SF -10.5 (Gemini and ChatGPT) against LAC +10.5 (Claude). Vector has LAC +10.5.",
+    "Split: SEA -11.5 (Claude and Gemini) against PHI +11.5 (ChatGPT). Vector has PHI +11.5.",
+    "Split: BUF -3 (Claude and Gemini) against CHI +3 (ChatGPT). Vector has BUF -3.",
+    "Split: ATL +5.5 (Claude and Gemini) against WAS -5.5 (ChatGPT). Vector has WAS -5.5.",
+    "MIA +13.5: all three AIs with usable picks. Vector has GB -13.5.",
+    "Split: CIN -3.5 (Gemini and ChatGPT) against CAR +3.5 (Claude). Vector has CAR +3.5.",
+    "CLE +3: all three AIs with usable picks. Vector has CLE +3.",
+    "JAX +3.5: all three AIs with usable picks. Vector has JAX +3.5.",
+    "Split: IND +1.5 (Claude and ChatGPT) against TEN -1.5 (Gemini). Vector has IND +1.5.",
+    "TB -6.5: all three AIs with usable picks. Vector has NO +6.5.",
+    "PIT -2.5: all three AIs with usable picks. Vector has BAL +2.5.",
+    "Split: ARI +4.5 (Claude and Gemini) against NYJ -4.5 (ChatGPT). Vector has NYJ -4.5.",
+    "LAR -3.5: all three AIs with usable picks. Vector has DAL +3.5.",
+    "LV +7: all three AIs with usable picks. Vector has LV +7.",
+    "Split: MIN -4.5 (Claude and Gemini) against DET +4.5 (ChatGPT). Vector has MIN -4.5.",
+    "Split: NE +10.5 (Claude and Gemini) against KC -10.5 (ChatGPT). Vector has NE +10.5."
+  ],
+  "results": {},
+  "grades": {
+    "claude": {
+      "sides": [
+        0,
+        0,
+        0
+      ],
+      "sides_pending": 16,
+      "best_bet_units": 0,
+      "best_bets_pending": 3,
+      "pick5": [
+        0,
+        0,
+        0
+      ],
+      "pick5_pending": 5
+    },
+    "gemini": {
+      "sides": [
+        0,
+        0,
+        0
+      ],
+      "sides_pending": 16,
+      "best_bet_units": 0,
+      "best_bets_pending": 3,
+      "pick5": [
+        0,
+        0,
+        0
+      ],
+      "pick5_pending": 5
+    },
+    "chatgpt": {
+      "sides": [
+        0,
+        0,
+        0
+      ],
+      "sides_pending": 16,
+      "best_bet_units": 0,
+      "best_bets_pending": 3,
+      "pick5": [
+        0,
+        0,
+        0
+      ],
+      "pick5_pending": 5
+    },
+    "vector": {
+      "sides": [
+        0,
+        0,
+        0
+      ],
+      "sides_pending": 16,
+      "best_bet_units": 0,
+      "best_bets_pending": 0,
+      "pick5": [
+        0,
+        0,
+        0
+      ],
+      "pick5_pending": 5
+    }
+  },
+  "ungraded_games": [
+    "SF@LAC",
+    "SEA@PHI",
+    "CHI@BUF",
+    "ATL@WAS",
+    "MIA@GB",
+    "CIN@CAR",
+    "CLE@NYG",
+    "JAX@HOU",
+    "IND@TEN",
+    "NO@TB",
+    "BAL@PIT",
+    "NYJ@ARI",
+    "DAL@LAR",
+    "DEN@LV",
+    "DET@MIN",
+    "NE@KC"
+  ],
+  "graded": false
+}
