@@ -10,8 +10,12 @@
   "market_source": "no separate market table on this Thursday card (blank, not invented)",
   "hfa_note": "Home field is about 2 points, and 0 at a neutral site. Thursday injury update uses the official NFL.com Week 15 report (SF/LAC final game statuses for TNF; Saturday and Sunday teams = Wednesday practice). Thursday practice reports for Saturday/Sunday games not out yet; NE/KC (MNF) reports not posted. Not a fully reconciled rerun.",
   "update_note": "Thursday Dec 17, 2026 card. Every game has a side; no passes. No Best Bets this week. No Leans this week. Tiers are confidence labels, not proven probabilities. Thursday picks, Saturday update. No byes. Entertainment only, not betting advice.",
-  "video_url": null,
-  "video_url_note": "Placeholder: the Week 15 Thursday Short will be added in a follow-up with a verified YouTube ID; leave empty until then.",
+  "video_url": "https://www.youtube.com/shorts/0Xcpz2yzVew",
+  "video_url_note": "Verified public YouTube Short on @VectorPicks, published Thu Dec 17, 2026.",
+  "short": {
+    "title": "Week 15 NFL AI Picks: LAC +10.5 Tonight (SF @ LAC) | Week 14 Recap",
+    "youtube_url": "https://www.youtube.com/shorts/0Xcpz2yzVew"
+  },
   "tnf": {
     "game": "SF @ LAC",
     "kickoff_pt": "Thu Dec 17, 5:15 PM PT",
@@ -305,7 +309,7 @@
     }
   ],
   "missing": [
-    "The Week 15 Thursday Short is not posted. video_url stays empty until a follow-up adds a verified YouTube ID. Nothing is rendered in the card video slot.",
+    "The Week 15 Thursday Short is https://www.youtube.com/shorts/0Xcpz2yzVew. It is the published Thursday card. It is not a line change.",
     "Thursday injury update uses the official NFL.com Week 15 report (SF/LAC final game statuses for TNF; Saturday and Sunday teams = Wednesday practice). Thursday practice reports for Saturday and Sunday games are not out. NE/KC (MNF) reports are not posted. Not a fully reconciled rerun.",
     "The Tuesday Dec 15 board was a provisional market board. This Thursday card is the card of record on the Westgate Week 15 sheet. Tuesday provisional board: LAC +10.5, gap 2.0, kept as history.",
     "No Best Bets this week. No Leans this week. All 16 sides are Card.",
