@@ -863,6 +863,29 @@
         "The AI board stays its own board",
         "Entertainment only, not betting advice"
       ]
+    },
+    {
+      "week": 15,
+      "season": 2026,
+      "published_at_pt": "2026-12-17",
+      "dedup_key": "2026-w15-thursday-short",
+      "source": "Public YouTube Short https://www.youtube.com/shorts/0Xcpz2yzVew on Vector Picks, title Week 15 NFL AI Picks: LAC +10.5 Tonight (SF @ LAC) | Week 14 Recap. Verified public Thu Dec 17, 2026. The earlier Shorts stay listed.",
+      "included": [
+        "Week 15 Thursday YouTube Short on the home Latest Short",
+        "Same Short on the Week 15 card video slot",
+        "Same Short listed first on the Shorts page",
+        "Earlier Shorts kept"
+      ],
+      "public_video_ids": [
+        "0Xcpz2yzVew"
+      ],
+      "never_embed": [
+        "cXnzFQPN7mE"
+      ],
+      "gaps": [
+        "The Short is the published Thursday card. It is not a line change.",
+        "Entertainment only, not betting advice"
+      ]
     }
   ]
 }

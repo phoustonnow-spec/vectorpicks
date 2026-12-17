@@ -85,18 +85,16 @@ HOME_MARKERS = (
     "&middot; 0 pending",
     "&middot; 16 pending",
     "Tracked weeks",
-    "K7FP7elGkwE",
-    'data-yt="K7FP7elGkwE"',
-    "Week 14 Westgate SuperContest Top 5 Leaders",
-    "Bengals, Rams, Ravens &amp; Falcons on 3 of 5",
-    "b57SmSZGz0M",
-    "Week 14 Saturday Update: TNF Lean Covered, CIN &amp; LAR Best Bets Stay | Vector Picks #Shorts",
-    "ODVM4-DEcr4",
-    "Week 14 NFL AI Picks: NE +4.5 Lean Tonight (MIN @ NE) | Week 13 Recap",
+    "0Xcpz2yzVew",
+    'data-yt="0Xcpz2yzVew"',
+    "Week 15 NFL AI Picks: LAC +10.5 Tonight (SF @ LAC) | Week 14 Recap",
     "Entertainment only, not betting advice",
     "Entertainment and opinion only. Not betting advice.",
 )
 SHORTS_MARKERS = (
+    "0Xcpz2yzVew",
+    "youtube-nocookie.com/embed/0Xcpz2yzVew",
+    "Week 15 NFL AI Picks: LAC +10.5 Tonight (SF @ LAC) | Week 14 Recap",
     "K7FP7elGkwE",
     "youtube-nocookie.com/embed/K7FP7elGkwE",
     "Week 14 Westgate SuperContest Top 5 Leaders",
@@ -202,6 +200,8 @@ SHORTS_MARKERS = (
 CARD_MARKERS = (
     "Thu Dec 17, 2026 8:50 AM PT",
     "Thursday Dec 17, 2026 card",
+    "0Xcpz2yzVew",
+    "https://www.youtube.com/shorts/0Xcpz2yzVew",
     "Week 14 final 8-7-0 (Best Bets 1-1-0, Leans 2-0-0, Card 5-6-0).",
     "PIT 9, JAX 27",
     "PIT +6.5 lost",
@@ -517,7 +517,7 @@ STALE = (
 
 
 def fetch(url):
-    bust = url + ("&" if "?" in url else "?") + "cb=20261217thu"
+    bust = url + ("&" if "?" in url else "?") + "cb=20261217short"
     request = urllib.request.Request(bust, headers={
         "Cache-Control": "no-cache",
         "Pragma": "no-cache",
@@ -580,12 +580,12 @@ def check(name, status, body, markers):
         or "13 games pending" in body
     ):
         present.append("Week 15 Thursday card table is not 16 pending rows")
-    if name == "homepage" and ('data-yt="K7FP7elGkwE"' not in body or 'data-yt="b57SmSZGz0M"' in body or 'data-yt="ODVM4-DEcr4"' in body or 'data-yt="5N802Ns-7fI"' in body or 'data-yt="YyUakGWw4LM"' in body or 'data-yt="Mpd8tQDqli0"' in body or 'data-yt="LsvJ61LLLmY"' in body or 'data-yt="vrJB_xGHe2o"' in body or 'data-yt="0NC66TPywiY"' in body or 'data-yt="VMwVPQtbbeo"' in body or 'data-yt="aXnadwU-Z7U"' in body or 'data-yt="Qd7DWqq_jy8"' in body):
-        present.append("home latest Short is not the Week 14 leaders Short")
+    if name == "homepage" and ('data-yt="0Xcpz2yzVew"' not in body or 'data-yt="K7FP7elGkwE"' in body or 'data-yt="b57SmSZGz0M"' in body or 'data-yt="ODVM4-DEcr4"' in body or 'data-yt="5N802Ns-7fI"' in body or 'data-yt="YyUakGWw4LM"' in body or 'data-yt="Mpd8tQDqli0"' in body or 'data-yt="LsvJ61LLLmY"' in body or 'data-yt="vrJB_xGHe2o"' in body or 'data-yt="0NC66TPywiY"' in body or 'data-yt="VMwVPQtbbeo"' in body or 'data-yt="aXnadwU-Z7U"' in body or 'data-yt="Qd7DWqq_jy8"' in body):
+        present.append("home latest Short is not the Week 15 Thursday Short")
     if name == "card":
         hero = body.split('id="tnf"', 1)[0]
-        if "youtube.com/shorts/" in hero or "data-yt=" in hero or "Thu Dec 17, 2026 8:50 AM PT" not in hero:
-            present.append("Week 15 card hero rendered a Short or lost the Thursday stamp")
+        if "0Xcpz2yzVew" not in hero or "Thu Dec 17, 2026 8:50 AM PT" not in hero or "K7FP7elGkwE" in hero:
+            present.append("Week 15 card hero is missing the Thursday Short or lost the Thursday stamp")
     if name == "live" and ("assets/live.js" not in body or "Our Spread is the Week 15" not in body or "Week 15 has no card in the repo" in body or "Week 15 card pending" in body):
         present.append("live board is not the Week 15 card")
     if name in ("card", "record"):
@@ -660,7 +660,8 @@ def check(name, status, body, markers):
     if name == "week10-card" and ("Week 11" in body or "IND +12.5" in body or "WAS +6.5" in body or "LqjTjbZOWb4" in body or "aXnadwU-Z7U" in body):
         present.append("week 11 card leaked into the week 10 archive")
     order_bad = name == "shorts" and (
-        body.find("K7FP7elGkwE") > body.find("b57SmSZGz0M")
+        body.find("0Xcpz2yzVew") > body.find("K7FP7elGkwE")
+        or body.find("K7FP7elGkwE") > body.find("b57SmSZGz0M")
         or body.find("b57SmSZGz0M") > body.find("ODVM4-DEcr4")
         or body.find("ODVM4-DEcr4") > body.find("5N802Ns-7fI")
         or body.find("5N802Ns-7fI") > body.find("YyUakGWw4LM")
