@@ -838,6 +838,31 @@
         "Saturday card is not folded into the graded rows",
         "Entertainment only, not betting advice"
       ]
+    },
+    {
+      "week": 15,
+      "season": 2026,
+      "published_at_pt": "2026-12-17",
+      "dedup_key": "2026-w15-thursday-card",
+      "source": "Thursday Dec 17, 2026 card. Contest lines are the Westgate SuperContest Week 15 selection sheet (official PDF created Wed Dec 16, 2026 10:18 AM PT; downloaded Wed Dec 16 2:25 PM PT; re-read Thu Dec 17). Week 14 finals are the Thu Dec 17 public scoreboard snapshot. No Thursday Short yet.",
+      "included": [
+        "Week 15 Thursday card, 16 games, all pending, no Best Bets, no Leans",
+        "Week 14 graded complete at the Thursday Dec 10 card, 8-7-0",
+        "Official contest standings after Week 14"
+      ],
+      "public_video_ids": [],
+      "never_embed": [
+        "cXnzFQPN7mE"
+      ],
+      "gaps": [
+        "Week 15 Thursday Short is not posted",
+        "No Week 15 power rankings file",
+        "Thursday injury layer is not a fully reconciled rerun",
+        "PHI +11.5 and MIA +13.5 are model side only, not a recommendation",
+        "Week 14 Saturday notes are not folded into the graded rows",
+        "The AI board stays its own board",
+        "Entertainment only, not betting advice"
+      ]
     }
   ]
 }
