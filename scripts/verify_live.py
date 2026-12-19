@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Check the live site after a merge. A local build is not a publish.
 
-Exit 0 only when https://www.vectorpicks.com serves the Thursday Dec 17 package:
-Week 15 Thursday card (16 games, contest lines, LAC +10.5 Card, no Best Bets, no Leans),
-Week 14 final 8-7-0 at the Thursday Dec 10 card, tracked weeks 14-12 / 22-28 / 24-32-3 / 61-73-3
-with 16 Week 15 rows pending, official contest standings after Week 14,
-the Week 14 leaders Short still first, and the Week 15 AI board unchanged.
-The home date line is Thursday, Dec 17, 2026 PT.
+Exit 0 only when https://www.vectorpicks.com serves the Saturday Dec 19 package:
+Week 15 Saturday update separate from the Thursday card, LAC +10.5 graded win, SF 31, LAC 21,
+no Saturday Best Bets or Leans, top plays NYJ -4.5, BUF -3, HOU -3.5,
+Week 14 final 8-7-0 at the Thursday Dec 10 card, tracked weeks 14-12 / 22-28 / 25-32-3 / 62-73-3
+with 15 Week 15 rows pending, official contest standings after Week 14,
+the Week 15 Saturday Short first, the Thursday Short kept, and the Week 15 AI board unchanged.
+The home date line is Saturday, Dec 19, 2026 PT.
 Exit 1 when production is still an older card or is missing a marker.
 
   python3 scripts/verify_live.py
@@ -32,12 +33,14 @@ LIVE_MARKERS = (
 )
 HOME_MARKERS = (
     "Week 15",
-    "Thursday, Dec 17, 2026 PT",
+    "Saturday, Dec 19, 2026 PT",
     "Thu Dec 17, 2026 8:50 AM PT",
     "Thursday Dec 17, 2026 card",
-    "16 games pending. Not graded.",
+    "1 of 16 graded. 15 games pending.",
     "No Best Bets this week",
-    "No Leans this week.",
+    "Saturday update (Dec 19, 2026)",
+    "Saturday update: no Best Bets, no Leans - top plays NYJ -4.5, BUF -3, HOU -3.5",
+    "SF 31, LAC 21",
     'id="tnf"',
     "LAC +10.5",
     "Card",
@@ -48,7 +51,7 @@ HOME_MARKERS = (
     "Gap 2.2",
     "Card star",
     "Tuesday Dec 15 provisional market board: LAC +10.5, gap 2.0",
-    "PENDING",
+    "WIN",
     "PHI +11.5",
     "MIA +13.5",
     "BUF \u22123",
@@ -76,22 +79,26 @@ HOME_MARKERS = (
     "tied for 2nd",
     "14-12-0",
     "22-28-0",
-    "24-32-3",
-    "61-73-3",
+    "25-32-3",
+    "62-73-3",
     "+2u",
     "-6u",
-    "-8u",
-    "-12u",
+    "-7u",
+    "-11u",
     "&middot; 0 pending",
-    "&middot; 16 pending",
+    "&middot; 15 pending",
     "Tracked weeks",
+    "Px97aqAy3ng",
+    'data-yt="Px97aqAy3ng"',
+    "Week 15 Saturday Update: TNF LAC +10.5 Covered, No Best Bets | Vector Picks #Shorts",
     "0Xcpz2yzVew",
-    'data-yt="0Xcpz2yzVew"',
-    "Week 15 NFL AI Picks: LAC +10.5 Tonight (SF @ LAC) | Week 14 Recap",
     "Entertainment only, not betting advice",
     "Entertainment and opinion only. Not betting advice.",
 )
 SHORTS_MARKERS = (
+    "Px97aqAy3ng",
+    "youtube-nocookie.com/embed/Px97aqAy3ng",
+    "Week 15 Saturday Update: TNF LAC +10.5 Covered, No Best Bets | Vector Picks #Shorts",
     "0Xcpz2yzVew",
     "youtube-nocookie.com/embed/0Xcpz2yzVew",
     "Week 15 NFL AI Picks: LAC +10.5 Tonight (SF @ LAC) | Week 14 Recap",
@@ -200,8 +207,13 @@ SHORTS_MARKERS = (
 CARD_MARKERS = (
     "Thu Dec 17, 2026 8:50 AM PT",
     "Thursday Dec 17, 2026 card",
+    "Px97aqAy3ng",
+    "https://www.youtube.com/shorts/Px97aqAy3ng",
     "0Xcpz2yzVew",
     "https://www.youtube.com/shorts/0Xcpz2yzVew",
+    "Saturday update (Dec 19, 2026)",
+    "Thursday card. Preserved unchanged.",
+    "SF 31, LAC 21",
     "Week 14 final 8-7-0 (Best Bets 1-1-0, Leans 2-0-0, Card 5-6-0).",
     "PIT 9, JAX 27",
     "PIT +6.5 lost",
@@ -252,6 +264,7 @@ CARD_MARKERS = (
     "BIG LIB-1",
     "JERRYDABEST-1",
     "PENDING",
+    "WIN",
 )
 AI_MARKERS = (
     "AI Picks Week 15 2026",
@@ -420,11 +433,13 @@ RECORD_MARKERS = (
     "Thu Dec 10, 2026 8:30 AM PT",
     "BIG LIB-1",
     "&middot; 0 pending",
-    "&middot; 16 pending",
+    "&middot; 15 pending",
     "14-12-0",
     "22-28-0",
-    "24-32-3",
-    "61-73-3",
+    "25-32-3",
+    "62-73-3",
+    "SF@LAC",
+    "SF 31, LAC 21",
     "Week 14 final 8-7-0",
     "PIT 9, JAX 27",
     "Thu Dec 17, 2026 8:50 AM PT",
@@ -517,7 +532,7 @@ STALE = (
 
 
 def fetch(url):
-    bust = url + ("&" if "?" in url else "?") + "cb=20261217short"
+    bust = url + ("&" if "?" in url else "?") + "cb=20261219sat"
     request = urllib.request.Request(bust, headers={
         "Cache-Control": "no-cache",
         "Pragma": "no-cache",
@@ -547,11 +562,11 @@ def check(name, status, body, markers):
             present.append("home still lists a Best Bet or a Lean")
         if "13 games pending. Not graded." in body or "1 of 13 graded. 12 games pending." in body or "7-7-1" in body or "36-42-1" in body or "12-10-0" in body:
             present.append("home still shows a pending or pre-grade Week 11 record")
-        if "1 of 16 graded. 15 games pending." in body or "5 of 16 graded" in body or "Week 12 so far" in body or "Week 12 to date" in body or "through Friday" in body or "18-25-0" in body or "45-51-1" in body:
+        if "16 games pending. Not graded." in body or "5 of 16 graded" in body or "Week 12 so far" in body or "Week 12 to date" in body or "through Friday" in body or "18-25-0" in body or "45-51-1" in body:
             present.append("home still shows an in-progress Week 12 record")
         tnf = body.split('id="tnf"', 1)[-1].split("</div>", 1)[0]
-        if "LAC +10.5" not in tnf or "tier-card" not in tnf or "SF @ LAC" not in tnf or "PENDING" not in tnf or "PHI" in tnf or "MIA" in tnf or "tier-bestbet" in tnf or "tier-lean" in tnf:
-            present.append("home TNF is not pending LAC +10.5 Card")
+        if "LAC +10.5" not in tnf or "tier-card" not in tnf or "SF @ LAC" not in tnf or "WIN" not in tnf or "SF 31, LAC 21" not in tnf or "PENDING" in tnf or "PHI" in tnf or "MIA" in tnf or "tier-bestbet" in tnf or "tier-lean" in tnf:
+            present.append("home TNF is not graded LAC +10.5 Card win, SF 31, LAC 21")
         if "Week 15 card pending" in body or "No Week 15 picks, edges, or line comparisons" in body:
             present.append("home still says the Week 15 card is pending")
         if "TB +7 at DET (QB status pending)" in body or "Vector numbers are provisional: injury layer still being reconciled" in body:
@@ -564,8 +579,8 @@ def check(name, status, body, markers):
             present.append("home is still on the Week 13 rankings")
     card_table = body.split("Full card: Market vs Our Spread", 1)[-1].split("</section>", 1)[0] if name == "card" else ""
     if name == "card" and (
-        card_table.count("PENDING") != 16
-        or 'res-win">WIN' in card_table
+        card_table.count("PENDING") != 15
+        or card_table.count('res-win">WIN') != 1
         or 'res-loss">LOSS' in card_table
         or "Model side only, not a recommendation" not in card_table
         or "LAC +10.5" not in card_table
@@ -579,13 +594,20 @@ def check(name, status, body, markers):
         or "Week 13 to date" in body
         or "13 games pending" in body
     ):
-        present.append("Week 15 Thursday card table is not 16 pending rows")
-    if name == "homepage" and ('data-yt="0Xcpz2yzVew"' not in body or 'data-yt="K7FP7elGkwE"' in body or 'data-yt="b57SmSZGz0M"' in body or 'data-yt="ODVM4-DEcr4"' in body or 'data-yt="5N802Ns-7fI"' in body or 'data-yt="YyUakGWw4LM"' in body or 'data-yt="Mpd8tQDqli0"' in body or 'data-yt="LsvJ61LLLmY"' in body or 'data-yt="vrJB_xGHe2o"' in body or 'data-yt="0NC66TPywiY"' in body or 'data-yt="VMwVPQtbbeo"' in body or 'data-yt="aXnadwU-Z7U"' in body or 'data-yt="Qd7DWqq_jy8"' in body):
-        present.append("home latest Short is not the Week 15 Thursday Short")
+        present.append("Week 15 Thursday card table is not 15 pending rows plus the graded TNF win")
+    if name == "homepage" and ('data-yt="Px97aqAy3ng"' not in body or 'data-yt="0Xcpz2yzVew"' in body or 'data-yt="K7FP7elGkwE"' in body or 'data-yt="b57SmSZGz0M"' in body or 'data-yt="ODVM4-DEcr4"' in body or 'data-yt="5N802Ns-7fI"' in body or 'data-yt="YyUakGWw4LM"' in body or 'data-yt="Mpd8tQDqli0"' in body or 'data-yt="LsvJ61LLLmY"' in body or 'data-yt="vrJB_xGHe2o"' in body or 'data-yt="0NC66TPywiY"' in body or 'data-yt="VMwVPQtbbeo"' in body or 'data-yt="aXnadwU-Z7U"' in body or 'data-yt="Qd7DWqq_jy8"' in body):
+        present.append("home latest Short is not the Week 15 Saturday Short")
     if name == "card":
         hero = body.split('id="tnf"', 1)[0]
-        if "0Xcpz2yzVew" not in hero or "Thu Dec 17, 2026 8:50 AM PT" not in hero or "K7FP7elGkwE" in hero:
-            present.append("Week 15 card hero is missing the Thursday Short or lost the Thursday stamp")
+        if "Px97aqAy3ng" not in hero or "0Xcpz2yzVew" not in hero or "Thu Dec 17, 2026 8:50 AM PT" not in hero or "K7FP7elGkwE" in hero:
+            present.append("Week 15 card hero is missing the Saturday Short, the Thursday Short, or the Thursday stamp")
+        if 'id="week-15-saturday"' not in body or "Saturday update (Dec 19, 2026)" not in body:
+            present.append("Week 15 card is missing the Saturday update")
+        thu = body.split("Full card: Market vs Our Spread", 1)[-1].split("</section>", 1)[0]
+        for game, side in (("JAX @ HOU", "JAX +3.5"), ("IND @ TEN", "IND +1.5"), ("CLE @ NYG", "NYG"), ("ATL @ WAS", "ATL +5.5"), ("NO @ TB", "TB"), ("SF @ LAC", "LAC +10.5"), ("NYJ @ ARI", "NYJ")):
+            row = thu.split(game, 1)[-1].split("</tr>", 1)[0]
+            if side not in row:
+                present.append(f"Thursday card row {game} is not {side}")
     if name == "live" and ("assets/live.js" not in body or "Our Spread is the Week 15" not in body or "Week 15 has no card in the repo" in body or "Week 15 card pending" in body):
         present.append("live board is not the Week 15 card")
     if name in ("card", "record"):
@@ -660,7 +682,8 @@ def check(name, status, body, markers):
     if name == "week10-card" and ("Week 11" in body or "IND +12.5" in body or "WAS +6.5" in body or "LqjTjbZOWb4" in body or "aXnadwU-Z7U" in body):
         present.append("week 11 card leaked into the week 10 archive")
     order_bad = name == "shorts" and (
-        body.find("0Xcpz2yzVew") > body.find("K7FP7elGkwE")
+        body.find("Px97aqAy3ng") > body.find("0Xcpz2yzVew")
+        or body.find("0Xcpz2yzVew") > body.find("K7FP7elGkwE")
         or body.find("K7FP7elGkwE") > body.find("b57SmSZGz0M")
         or body.find("b57SmSZGz0M") > body.find("ODVM4-DEcr4")
         or body.find("ODVM4-DEcr4") > body.find("5N802Ns-7fI")

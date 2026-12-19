@@ -1,0 +1,20 @@
+{
+  "captured": "2026-12-19",
+  "timezone": "source times are ESPN competition timestamps; card dates stay the US game date",
+  "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?week=15&seasontype=2&dates=2026",
+  "note": "Fetched Sat Dec 19, 2026 9:26 AM PT. SF @ LAC is final, SF 31, LAC 21. The other Week 15 games were still pregame and are not given scores here.",
+  "weeks": {
+    "15": [
+      {
+        "game": "SF@LAC",
+        "away_abbr": "SF",
+        "home_abbr": "LAC",
+        "away_score": 31,
+        "home_score": 21,
+        "state": "post",
+        "detail": "Final",
+        "final": "SF 31, LAC 21"
+      }
+    ]
+  }
+}
