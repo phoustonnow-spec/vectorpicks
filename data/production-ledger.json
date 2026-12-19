@@ -886,6 +886,32 @@
         "The Short is the published Thursday card. It is not a line change.",
         "Entertainment only, not betting advice"
       ]
+    },
+    {
+      "week": 15,
+      "season": 2026,
+      "published_at_pt": "2026-12-19",
+      "dedup_key": "2026-w15-saturday-site",
+      "source": "Saturday Dec 19, 2026 update. ESPN final SF 31, LAC 21, checked Sat Dec 19, 2026 9:26 AM PT. Contest lines stay the Week 15 selection sheet. Saturday sides are a separate note and are not folded into the graded rows.",
+      "included": [
+        "Week 15 TNF grade: LAC +10.5 win, SF 31, LAC 21",
+        "Saturday update section, separate from the Thursday card",
+        "Week 15 Saturday YouTube Short",
+        "Thursday YouTube Short kept"
+      ],
+      "public_video_ids": [
+        "Px97aqAy3ng"
+      ],
+      "never_embed": [
+        "cXnzFQPN7mE"
+      ],
+      "gaps": [
+        "15 Week 15 games are still pending",
+        "Saturday card is not folded into the graded rows",
+        "PHI +11.5 and MIA +13.5 are model side only, not a recommendation",
+        "The AI board stays its own board and is not graded here",
+        "Entertainment only, not betting advice"
+      ]
     }
   ]
 }
