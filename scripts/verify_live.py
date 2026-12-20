@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Check the live site after a merge. A local build is not a publish.
 
-Exit 0 only when https://www.vectorpicks.com serves the Saturday Dec 19 package:
+Exit 0 only when https://www.vectorpicks.com serves the Sunday Dec 20 package:
 Week 15 Saturday update separate from the Thursday card, LAC +10.5 graded win, SF 31, LAC 21,
 no Saturday Best Bets or Leans, top plays NYJ -4.5, BUF -3, HOU -3.5,
 Week 14 final 8-7-0 at the Thursday Dec 10 card, tracked weeks 14-12 / 22-28 / 25-32-3 / 62-73-3
 with 15 Week 15 rows pending, official contest standings after Week 14,
-the Week 15 Saturday Short first, the Thursday Short kept, and the Week 15 AI board unchanged.
-The home date line is Saturday, Dec 19, 2026 PT.
+the Week 15 leaders Short first, the Saturday Short and the Thursday Short kept, and the Week 15 AI board unchanged.
+The home date line is Sunday, Dec 20, 2026 PT.
 Exit 1 when production is still an older card or is missing a marker.
 
   python3 scripts/verify_live.py
@@ -33,7 +33,7 @@ LIVE_MARKERS = (
 )
 HOME_MARKERS = (
     "Week 15",
-    "Saturday, Dec 19, 2026 PT",
+    "Sunday, Dec 20, 2026 PT",
     "Thu Dec 17, 2026 8:50 AM PT",
     "Thursday Dec 17, 2026 card",
     "1 of 16 graded. 15 games pending.",
@@ -88,14 +88,35 @@ HOME_MARKERS = (
     "&middot; 0 pending",
     "&middot; 15 pending",
     "Tracked weeks",
+    "BQ5B6eK55KQ",
+    'data-yt="BQ5B6eK55KQ"',
+    "Week 15 Westgate SuperContest Top 5 Leaders",
+    "Bears on 3 of 5, Browns vs Giants split",
+    "HIPPOBOY320-1 43-25-2",
+    "NEOPOLITAN-1 43-26-1",
+    "5th place Hippoboy320-1 43-25-2 stands alone",
+    "CHI +3 (3 of 5)",
+    "CLE +3 vs NYG -3 is a 2-2 split",
     "Px97aqAy3ng",
-    'data-yt="Px97aqAy3ng"',
     "Week 15 Saturday Update: TNF LAC +10.5 Covered, No Best Bets | Vector Picks #Shorts",
     "0Xcpz2yzVew",
     "Entertainment only, not betting advice",
     "Entertainment and opinion only. Not betting advice.",
 )
 SHORTS_MARKERS = (
+    "BQ5B6eK55KQ",
+    "youtube-nocookie.com/embed/BQ5B6eK55KQ",
+    "Week 15 Westgate SuperContest Top 5 Leaders",
+    "Bears on 3 of 5, Browns vs Giants split",
+    "HIPPOBOY320-1 43-25-2",
+    "NEOPOLITAN-1 43-26-1",
+    "5th place Hippoboy320-1 43-25-2 stands alone",
+    "3rd is a two-way tie at 44-24-2",
+    "CHI +3 (3 of 5)",
+    "CIN -3.5, CLE +3, NYG -3, LV +7 and KC -10.5 (2 of 5 each)",
+    "CLE +3 vs NYG -3 is a 2-2 split",
+    "CHI 28-34",
+    "SEA 25-17",
     "Px97aqAy3ng",
     "youtube-nocookie.com/embed/Px97aqAy3ng",
     "Week 15 Saturday Update: TNF LAC +10.5 Covered, No Best Bets | Vector Picks #Shorts",
@@ -211,6 +232,11 @@ CARD_MARKERS = (
     "https://www.youtube.com/shorts/Px97aqAy3ng",
     "0Xcpz2yzVew",
     "https://www.youtube.com/shorts/0Xcpz2yzVew",
+    "BQ5B6eK55KQ",
+    "https://www.youtube.com/shorts/BQ5B6eK55KQ",
+    "HIPPOBOY320-1 43-25-2",
+    "NEOPOLITAN-1 43-26-1",
+    "Contest-leader rows are not Vector picks",
     "Saturday update (Dec 19, 2026)",
     "Thursday card. Preserved unchanged.",
     "SF 31, LAC 21",
@@ -595,12 +621,12 @@ def check(name, status, body, markers):
         or "13 games pending" in body
     ):
         present.append("Week 15 Thursday card table is not 15 pending rows plus the graded TNF win")
-    if name == "homepage" and ('data-yt="Px97aqAy3ng"' not in body or 'data-yt="0Xcpz2yzVew"' in body or 'data-yt="K7FP7elGkwE"' in body or 'data-yt="b57SmSZGz0M"' in body or 'data-yt="ODVM4-DEcr4"' in body or 'data-yt="5N802Ns-7fI"' in body or 'data-yt="YyUakGWw4LM"' in body or 'data-yt="Mpd8tQDqli0"' in body or 'data-yt="LsvJ61LLLmY"' in body or 'data-yt="vrJB_xGHe2o"' in body or 'data-yt="0NC66TPywiY"' in body or 'data-yt="VMwVPQtbbeo"' in body or 'data-yt="aXnadwU-Z7U"' in body or 'data-yt="Qd7DWqq_jy8"' in body):
-        present.append("home latest Short is not the Week 15 Saturday Short")
+    if name == "homepage" and ('data-yt="BQ5B6eK55KQ"' not in body or 'data-yt="Px97aqAy3ng"' in body or 'data-yt="0Xcpz2yzVew"' in body or 'data-yt="K7FP7elGkwE"' in body or 'data-yt="b57SmSZGz0M"' in body or 'data-yt="ODVM4-DEcr4"' in body or 'data-yt="5N802Ns-7fI"' in body or 'data-yt="YyUakGWw4LM"' in body or 'data-yt="Mpd8tQDqli0"' in body or 'data-yt="LsvJ61LLLmY"' in body or 'data-yt="vrJB_xGHe2o"' in body or 'data-yt="0NC66TPywiY"' in body or 'data-yt="VMwVPQtbbeo"' in body or 'data-yt="aXnadwU-Z7U"' in body or 'data-yt="Qd7DWqq_jy8"' in body):
+        present.append("home latest Short is not the Week 15 leaders Short")
     if name == "card":
         hero = body.split('id="tnf"', 1)[0]
-        if "Px97aqAy3ng" not in hero or "0Xcpz2yzVew" not in hero or "Thu Dec 17, 2026 8:50 AM PT" not in hero or "K7FP7elGkwE" in hero:
-            present.append("Week 15 card hero is missing the Saturday Short, the Thursday Short, or the Thursday stamp")
+        if "Px97aqAy3ng" not in hero or "0Xcpz2yzVew" not in hero or "BQ5B6eK55KQ" in hero or "Thu Dec 17, 2026 8:50 AM PT" not in hero or "K7FP7elGkwE" in hero or "BQ5B6eK55KQ" not in body:
+            present.append("Week 15 card Shorts are not the Saturday Short in the hero plus the leaders Short")
         if 'id="week-15-saturday"' not in body or "Saturday update (Dec 19, 2026)" not in body:
             present.append("Week 15 card is missing the Saturday update")
         thu = body.split("Full card: Market vs Our Spread", 1)[-1].split("</section>", 1)[0]
@@ -682,7 +708,8 @@ def check(name, status, body, markers):
     if name == "week10-card" and ("Week 11" in body or "IND +12.5" in body or "WAS +6.5" in body or "LqjTjbZOWb4" in body or "aXnadwU-Z7U" in body):
         present.append("week 11 card leaked into the week 10 archive")
     order_bad = name == "shorts" and (
-        body.find("Px97aqAy3ng") > body.find("0Xcpz2yzVew")
+        body.find("BQ5B6eK55KQ") > body.find("Px97aqAy3ng")
+        or body.find("Px97aqAy3ng") > body.find("0Xcpz2yzVew")
         or body.find("0Xcpz2yzVew") > body.find("K7FP7elGkwE")
         or body.find("K7FP7elGkwE") > body.find("b57SmSZGz0M")
         or body.find("b57SmSZGz0M") > body.find("ODVM4-DEcr4")
