@@ -6520,9 +6520,23 @@ def validate_week15():
         "-7u",
         "-11u",
         "15 pending",
-        'data-yt="Px97aqAy3ng"',
+        'data-yt="BQ5B6eK55KQ"',
+        "Week 15 Westgate SuperContest Top 5 Leaders",
+        "Bears on 3 of 5, Browns vs Giants split",
+        "HIPPOBOY320-1 43-25-2",
+        "NEOPOLITAN-1 43-26-1",
+        "5th place Hippoboy320-1 43-25-2 stands alone",
+        "3rd is a two-way tie at 44-24-2",
+        "CHI +3 (3 of 5)",
+        "CIN -3.5, CLE +3, NYG -3, LV +7 and KC -10.5 (2 of 5 each)",
+        "CLE +3 vs NYG -3 is a 2-2 split",
+        "Vector BUF -3, Card star",
+        "Contest-leader rows are not Vector picks",
         "Week 15 Saturday Update: TNF LAC +10.5 Covered, No Best Bets | Vector Picks #Shorts",
+        "Also this week",
         "0Xcpz2yzVew",
+        "https://www.youtube.com/shorts/Px97aqAy3ng",
+        "https://www.youtube.com/shorts/0Xcpz2yzVew",
     ):
         if needle not in home:
             raise SystemExit(f"home is missing {needle}")
@@ -6542,8 +6556,20 @@ def validate_week15():
     ):
         if stale in home:
             raise SystemExit(f"home still has a stale marker ({stale})")
-    if 'data-yt="Px97aqAy3ng"' not in home or 'data-yt="0Xcpz2yzVew"' in home or 'data-yt="K7FP7elGkwE"' in home or 'data-yt="b57SmSZGz0M"' in home or 'data-yt="ODVM4-DEcr4"' in home:
-        raise SystemExit("home latest Short is not the Week 15 Saturday Short")
+    if 'data-yt="BQ5B6eK55KQ"' not in home or 'data-yt="Px97aqAy3ng"' in home or 'data-yt="0Xcpz2yzVew"' in home or 'data-yt="K7FP7elGkwE"' in home or 'data-yt="b57SmSZGz0M"' in home or 'data-yt="ODVM4-DEcr4"' in home:
+        raise SystemExit("home latest Short is not the Week 15 leaders Short")
+    short_panel = home.split('class="panel home-short"', 1)[1].split("</section>", 1)[0]
+    caption = short_panel.split('<p class="muted">', 1)[1].split("</p>", 1)[0]
+    if caption != "Week 15 Westgate SuperContest Top 5 Leaders | Bears on 3 of 5, Browns vs Giants split #Shorts":
+        raise SystemExit("home Latest Short title is not the Week 15 leaders Short")
+    for bad in ("spread", "odds", "vegas", "best bet", "21+"):
+        if bad in caption.lower():
+            raise SystemExit(f"leaders Short title includes {bad}")
+    if "Also this week" not in short_panel or "https://www.youtube.com/shorts/Px97aqAy3ng" not in short_panel or "https://www.youtube.com/shorts/0Xcpz2yzVew" not in short_panel:
+        raise SystemExit("home dropped the Saturday Short or the Thursday Short")
+    also = short_panel.split("Also this week", 1)[1]
+    if also.find("Px97aqAy3ng") > also.find("0Xcpz2yzVew"):
+        raise SystemExit("Also this week is not the Saturday Short, then the Thursday Short")
     tnf = home.split('id="tnf"', 1)[1].split("</div>", 1)[0]
     if "LAC +10.5" not in tnf or "tier-card" not in tnf or "SF @ LAC" not in tnf or "WIN" not in tnf or "SF 31, LAC 21" not in tnf or "PENDING" in tnf:
         raise SystemExit("home TNF is not LAC +10.5 Card, WIN, SF 31, LAC 21")
@@ -6606,8 +6632,10 @@ def validate_week15():
         raise SystemExit("Week 15 card hero is missing the Saturday Short")
     if "https://www.youtube.com/shorts/0Xcpz2yzVew" not in hero or "0Xcpz2yzVew" not in hero:
         raise SystemExit("Week 15 card hero dropped the Thursday Short")
-    if "K7FP7elGkwE" in hero or "b57SmSZGz0M" in hero or "ODVM4-DEcr4" in hero:
-        raise SystemExit("Week 15 card hero is showing an earlier Short")
+    if "BQ5B6eK55KQ" in hero or "K7FP7elGkwE" in hero or "b57SmSZGz0M" in hero or "ODVM4-DEcr4" in hero:
+        raise SystemExit("Week 15 card hero is showing a Short other than the Saturday Short")
+    if "BQ5B6eK55KQ" not in card or "HIPPOBOY320-1 43-25-2" not in card or "NEOPOLITAN-1 43-26-1" not in card or "Contest-leader rows are not Vector picks" not in card:
+        raise SystemExit("Week 15 card is missing the leaders Short")
     if 'id="week-15-saturday"' not in card:
         raise SystemExit("Week 15 card is missing the Saturday section")
     table = card.split("Full card: Market vs Our Spread", 1)[-1].split("</section>", 1)[0]
@@ -7240,10 +7268,21 @@ def _validate_ai_shorts_rankings():
     sitemap = open(os.path.join(OUT, "sitemap.xml"), encoding="utf-8").read()
     if "https://www.vectorpicks.com/ai-picks-2026-w15.html" not in sitemap or "https://www.vectorpicks.com/ai-picks-2026-w14.html" not in sitemap or "https://www.vectorpicks.com/ai-picks-2026-w13.html" not in sitemap:
         raise SystemExit("sitemap is missing a Week 15, Week 14, or Week 13 AI archive")
-    for vid in ("Px97aqAy3ng", "0Xcpz2yzVew", "K7FP7elGkwE", "b57SmSZGz0M", "ODVM4-DEcr4", "5N802Ns-7fI", "YyUakGWw4LM", "Mpd8tQDqli0", "LsvJ61LLLmY", "vrJB_xGHe2o", "0NC66TPywiY", "VMwVPQtbbeo"):
+    for vid in ("BQ5B6eK55KQ", "Px97aqAy3ng", "0Xcpz2yzVew", "K7FP7elGkwE", "b57SmSZGz0M", "ODVM4-DEcr4", "5N802Ns-7fI", "YyUakGWw4LM", "Mpd8tQDqli0", "LsvJ61LLLmY", "vrJB_xGHe2o", "0NC66TPywiY", "VMwVPQtbbeo"):
         if vid not in shorts:
             raise SystemExit(f"shorts page dropped {vid}")
     for needle in (
+        "Week 15 Westgate SuperContest Top 5 Leaders",
+        "Bears on 3 of 5, Browns vs Giants split",
+        "HIPPOBOY320-1 43-25-2",
+        "NEOPOLITAN-1 43-26-1",
+        "5th place Hippoboy320-1 43-25-2 stands alone",
+        "3rd is a two-way tie at 44-24-2",
+        "CHI +3 (3 of 5)",
+        "CIN -3.5, CLE +3, NYG -3, LV +7 and KC -10.5 (2 of 5 each)",
+        "CLE +3 vs NYG -3 is a 2-2 split",
+        "CHI 28-34",
+        "SEA 25-17",
         "Week 14 Westgate SuperContest Top 5 Leaders",
         "Bengals, Rams, Ravens &amp; Falcons on 3 of 5",
         "HIPPOBOY320-1 41-22-2",
@@ -7257,25 +7296,56 @@ def _validate_ai_shorts_rankings():
     ):
         if needle not in shorts:
             raise SystemExit(f"shorts page is missing {needle}")
-    if shorts.find("Px97aqAy3ng") > shorts.find("0Xcpz2yzVew") or shorts.find("0Xcpz2yzVew") > shorts.find("K7FP7elGkwE") or shorts.find("K7FP7elGkwE") > shorts.find("b57SmSZGz0M") or shorts.find("b57SmSZGz0M") > shorts.find("ODVM4-DEcr4") or shorts.find("ODVM4-DEcr4") > shorts.find("5N802Ns-7fI"):
-        raise SystemExit("Week 15 Saturday Short is not ahead of the Thursday Short and the Week 14 Shorts")
+    if shorts.find("BQ5B6eK55KQ") > shorts.find("Px97aqAy3ng") or shorts.find("Px97aqAy3ng") > shorts.find("0Xcpz2yzVew") or shorts.find("0Xcpz2yzVew") > shorts.find("K7FP7elGkwE") or shorts.find("K7FP7elGkwE") > shorts.find("b57SmSZGz0M") or shorts.find("b57SmSZGz0M") > shorts.find("ODVM4-DEcr4") or shorts.find("ODVM4-DEcr4") > shorts.find("5N802Ns-7fI"):
+        raise SystemExit("Week 15 leaders Short is not ahead of the Saturday Short, the Thursday Short, and the Week 14 Shorts")
     listed = json.load(open(os.path.join(DATA, "shorts.json")))["shorts"]
+    leaders_title_w15 = "Week 15 Westgate SuperContest Top 5 Leaders | Bears on 3 of 5, Browns vs Giants split #Shorts"
     sat_title_w15 = "Week 15 Saturday Update: TNF LAC +10.5 Covered, No Best Bets | Vector Picks #Shorts"
     thu_title_w15 = "Week 15 NFL AI Picks: LAC +10.5 Tonight (SF @ LAC) | Week 14 Recap"
-    if "Px97aqAy3ng" not in (listed[0].get("youtube_url") or "") or listed[0].get("date") != "2026-12-19" or int(listed[0].get("week") or 0) != 15:
-        raise SystemExit("shorts.json does not lead with the Week 15 Saturday Short")
-    if listed[0].get("title") != sat_title_w15:
+    if "BQ5B6eK55KQ" not in (listed[0].get("youtube_url") or "") or listed[0].get("date") != "2026-12-20" or int(listed[0].get("week") or 0) != 15:
+        raise SystemExit("shorts.json does not lead with the Week 15 leaders Short")
+    if listed[0].get("title") != leaders_title_w15:
+        raise SystemExit("Week 15 leaders Short title does not match")
+    leaders_note_w15 = listed[0].get("note") or ""
+    for needle in (
+        "HIPPOBOY320-1 43-25-2",
+        "NEOPOLITAN-1 43-26-1",
+        "LAMBDA LAMBDA LAMBDA-1 48-19-3",
+        "HAWAIIAN HAMMAH-2 45-23-2",
+        "RIGGED NFL-1 44-24-2",
+        "ALL NEVADA TRENDS-1 44-24-2",
+        "5th place Hippoboy320-1 43-25-2 stands alone",
+        "3rd is a two-way tie at 44-24-2",
+        "CHI +3 (3 of 5)",
+        "CIN -3.5, CLE +3, NYG -3, LV +7 and KC -10.5 (2 of 5 each)",
+        "CLE +3 vs NYG -3 is a 2-2 split",
+        "CHI 28-34",
+        "SEA 25-17",
+        "Vector BUF -3, Card star",
+        "Vector CLE +3, Card",
+        "Vector NE +10.5, Card",
+        "Contest-leader rows are not Vector picks",
+        "Entertainment only, not betting advice",
+    ):
+        if needle not in leaders_note_w15:
+            raise SystemExit(f"Week 15 leaders Short note is missing {needle}")
+    for bad in ("draftkings", "fanduel", "betmgm", "pff", "walter", "dr. bob", "dr bob", "unexpected points", "kevin cole", "sharp", "oddstrader", "splash", "bman"):
+        if bad in leaders_note_w15.lower() or bad in leaders_title_w15.lower():
+            raise SystemExit(f"Week 15 leaders Short names a source that stays off the site: {bad}")
+    if "Px97aqAy3ng" not in (listed[1].get("youtube_url") or "") or listed[1].get("date") != "2026-12-19" or int(listed[1].get("week") or 0) != 15:
+        raise SystemExit("shorts.json Week 15 Saturday Short is not second")
+    if listed[1].get("title") != sat_title_w15:
         raise SystemExit("Week 15 Saturday Short title does not match")
-    if "0Xcpz2yzVew" not in (listed[1].get("youtube_url") or "") or listed[1].get("date") != "2026-12-17" or int(listed[1].get("week") or 0) != 15:
-        raise SystemExit("shorts.json Week 15 Thursday Short is not second")
-    if listed[1].get("title") != thu_title_w15:
+    if "0Xcpz2yzVew" not in (listed[2].get("youtube_url") or "") or listed[2].get("date") != "2026-12-17" or int(listed[2].get("week") or 0) != 15:
+        raise SystemExit("shorts.json Week 15 Thursday Short is not third")
+    if listed[2].get("title") != thu_title_w15:
         raise SystemExit("Week 15 Thursday Short title does not match")
     leaders_title_w14 = "Week 14 Westgate SuperContest Top 5 Leaders | Bengals, Rams, Ravens & Falcons on 3 of 5 #Shorts"
-    if "K7FP7elGkwE" not in (listed[2].get("youtube_url") or "") or listed[2].get("date") != "2026-12-13" or int(listed[2].get("week") or 0) != 14:
-        raise SystemExit("shorts.json Week 14 leaders Short is not third")
-    if listed[2].get("title") != leaders_title_w14:
+    if "K7FP7elGkwE" not in (listed[3].get("youtube_url") or "") or listed[3].get("date") != "2026-12-13" or int(listed[3].get("week") or 0) != 14:
+        raise SystemExit("shorts.json Week 14 leaders Short is not fourth")
+    if listed[3].get("title") != leaders_title_w14:
         raise SystemExit("Week 14 leaders Short title does not match")
-    leaders_note = listed[2].get("note") or ""
+    leaders_note = listed[3].get("note") or ""
     for needle in (
         "HIPPOBOY320-1 41-22-2",
         "ALL NEVADA TRENDS-1 41-22-2",
@@ -7297,15 +7367,27 @@ def _validate_ai_shorts_rankings():
     for bad in ("draftkings", "fanduel", "betmgm", "pff", "walter", "dr. bob", "dr bob", "unexpected points", "kevin cole", "sharp", "oddstrader", "splash", "bman"):
         if bad in leaders_note.lower() or bad in leaders_title_w14.lower():
             raise SystemExit(f"Week 14 leaders Short names a source that stays off the site: {bad}")
-    if "b57SmSZGz0M" not in (listed[3].get("youtube_url") or "") or listed[3].get("date") != "2026-12-12" or int(listed[3].get("week") or 0) != 14:
-        raise SystemExit("Week 14 Saturday Short is not fourth in shorts.json")
-    if "ODVM4-DEcr4" not in (listed[4].get("youtube_url") or "") or listed[4].get("date") != "2026-12-10":
-        raise SystemExit("Week 14 Thursday Short is not fifth in shorts.json")
+    if "b57SmSZGz0M" not in (listed[4].get("youtube_url") or "") or listed[4].get("date") != "2026-12-12" or int(listed[4].get("week") or 0) != 14:
+        raise SystemExit("Week 14 Saturday Short is not fifth in shorts.json")
+    if "ODVM4-DEcr4" not in (listed[5].get("youtube_url") or "") or listed[5].get("date") != "2026-12-10":
+        raise SystemExit("Week 14 Thursday Short is not sixth in shorts.json")
     if listed[0].get("date") <= listed[1].get("date"):
-        raise SystemExit("Week 15 Thursday Short is not dated after the Week 14 leaders Short")
+        raise SystemExit("Week 15 leaders Short is not dated after the Saturday Short")
+    week15_card = json.load(open(os.path.join(DATA, "weeks", "2026-w15.json")))
+    saturday15 = week15_card.get("saturday_update") or {}
+    if saturday15.get("leaders_video_url") != listed[0].get("youtube_url") or saturday15.get("leaders_video_title") != leaders_title_w15:
+        raise SystemExit("Week 15 card is missing the leaders Short link")
+    if "HIPPOBOY320-1 43-25-2" not in (saturday15.get("leaders_video_note") or "") or "Contest-leader rows are not Vector picks" not in (saturday15.get("leaders_video_note") or "") or "Entertainment only, not betting advice" not in (saturday15.get("leaders_video_note") or ""):
+        raise SystemExit("Week 15 leaders note is missing the supplied records")
+    if saturday15.get("best_bets") or saturday15.get("leans"):
+        raise SystemExit("Week 15 Saturday Best Bets or Leans changed")
+    if (saturday15.get("week_to_date") or {}).get("full_card") != "1-0":
+        raise SystemExit("Week 15 to date changed")
+    if "Px97aqAy3ng" not in (saturday15.get("video_url") or ""):
+        raise SystemExit("Week 15 card Latest Short is not the Saturday Short")
     week14_card = json.load(open(os.path.join(DATA, "weeks", "2026-w14.json")))
     saturday14 = week14_card.get("saturday_update") or {}
-    if saturday14.get("leaders_video_url") != listed[2].get("youtube_url") or saturday14.get("leaders_video_title") != leaders_title_w14:
+    if saturday14.get("leaders_video_url") != listed[3].get("youtube_url") or saturday14.get("leaders_video_title") != leaders_title_w14:
         raise SystemExit("Week 14 card is missing the leaders Short link")
     if "HIPPOBOY320-1 41-22-2" not in (saturday14.get("leaders_video_note") or "") or "Contest-leader rows are not Vector picks" not in (saturday14.get("leaders_video_note") or "") or "Entertainment only, not betting advice" not in (saturday14.get("leaders_video_note") or ""):
         raise SystemExit("Week 14 leaders note is missing the supplied records")
@@ -7325,7 +7407,7 @@ def _validate_ai_shorts_rankings():
         raise SystemExit("Week 14 rankings are not BUF 6.5 through MIA -10.0")
     if week14.get("byes") != ["ARI", "DAL"] or len(week14.get("games") or []) != 15:
         raise SystemExit("Week 14 schedule or byes changed")
-    print("OK preserved: Week 15 Saturday Short is first, Thursday Short stays, Week 14 Saturday update unchanged, Week 15 AI board unchanged, tracked weeks 14-12 / 22-28 / 25-32-3 / 62-73-3 with 15 Week 15 pending")
+    print("OK preserved: Week 15 leaders Short is first, Saturday Short and Thursday Short stay, Week 14 Saturday update unchanged, Week 15 AI board unchanged, tracked weeks 14-12 / 22-28 / 25-32-3 / 62-73-3 with 15 Week 15 pending")
     print("OK week 15 AI: partial board, Grok not shown, 16 pending games, no Vector Best Bet, PHI model side only, provisional top 5 LAC +10.5, JAX +3.5, NYJ -4.5, NE +10.5, BUF -3")
 
 
