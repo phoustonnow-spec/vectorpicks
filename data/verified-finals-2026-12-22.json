@@ -1,0 +1,26 @@
+{
+  "captured": "2026-12-22",
+  "timezone": "source times are ESPN competition timestamps; card dates stay the US game date",
+  "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?week=15&seasontype=2&dates=2026",
+  "note": "Week 15 finals used for the Tuesday Dec 22, 2026 grade. All 16 games are final, including Monday night NE 23, KC 20. ESPN abbreviates Washington as WSH; this file uses WAS, the abbreviation already on the site. Scores are the supplied ESPN finals. SF @ LAC (SF 31, LAC 21) was already final on the Dec 19 snapshot and is repeated here so this file is the complete Week 15 board.",
+  "weeks": {
+    "15": [
+      {"game": "ATL@WAS", "away_abbr": "ATL", "home_abbr": "WAS", "away_score": 22, "home_score": 21, "state": "post", "detail": "Final", "final": "ATL 22, WAS 21"},
+      {"game": "BAL@PIT", "away_abbr": "BAL", "home_abbr": "PIT", "away_score": 13, "home_score": 13, "state": "post", "detail": "Final", "final": "BAL 13, PIT 13"},
+      {"game": "CHI@BUF", "away_abbr": "CHI", "home_abbr": "BUF", "away_score": 28, "home_score": 34, "state": "post", "detail": "Final", "final": "CHI 28, BUF 34"},
+      {"game": "CIN@CAR", "away_abbr": "CIN", "home_abbr": "CAR", "away_score": 20, "home_score": 45, "state": "post", "detail": "Final", "final": "CIN 20, CAR 45"},
+      {"game": "CLE@NYG", "away_abbr": "CLE", "home_abbr": "NYG", "away_score": 13, "home_score": 21, "state": "post", "detail": "Final", "final": "CLE 13, NYG 21"},
+      {"game": "DAL@LAR", "away_abbr": "DAL", "home_abbr": "LAR", "away_score": 23, "home_score": 30, "state": "post", "detail": "Final", "final": "DAL 23, LAR 30"},
+      {"game": "DEN@LV", "away_abbr": "DEN", "home_abbr": "LV", "away_score": 31, "home_score": 30, "state": "post", "detail": "Final", "final": "DEN 31, LV 30"},
+      {"game": "DET@MIN", "away_abbr": "DET", "home_abbr": "MIN", "away_score": 27, "home_score": 24, "state": "post", "detail": "Final", "final": "DET 27, MIN 24"},
+      {"game": "IND@TEN", "away_abbr": "IND", "home_abbr": "TEN", "away_score": 14, "home_score": 20, "state": "post", "detail": "Final", "final": "IND 14, TEN 20"},
+      {"game": "JAX@HOU", "away_abbr": "JAX", "home_abbr": "HOU", "away_score": 16, "home_score": 10, "state": "post", "detail": "Final", "final": "JAX 16, HOU 10"},
+      {"game": "MIA@GB", "away_abbr": "MIA", "home_abbr": "GB", "away_score": 7, "home_score": 28, "state": "post", "detail": "Final", "final": "MIA 7, GB 28"},
+      {"game": "NE@KC", "away_abbr": "NE", "home_abbr": "KC", "away_score": 23, "home_score": 20, "state": "post", "detail": "Final", "final": "NE 23, KC 20"},
+      {"game": "NO@TB", "away_abbr": "NO", "home_abbr": "TB", "away_score": 32, "home_score": 20, "state": "post", "detail": "Final", "final": "NO 32, TB 20"},
+      {"game": "NYJ@ARI", "away_abbr": "NYJ", "home_abbr": "ARI", "away_score": 35, "home_score": 14, "state": "post", "detail": "Final", "final": "NYJ 35, ARI 14"},
+      {"game": "SEA@PHI", "away_abbr": "SEA", "home_abbr": "PHI", "away_score": 25, "home_score": 17, "state": "post", "detail": "Final", "final": "SEA 25, PHI 17"},
+      {"game": "SF@LAC", "away_abbr": "SF", "home_abbr": "LAC", "away_score": 31, "home_score": 21, "state": "post", "detail": "Final", "final": "SF 31, LAC 21"}
+    ]
+  }
+}

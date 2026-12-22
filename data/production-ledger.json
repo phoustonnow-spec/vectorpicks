@@ -939,6 +939,32 @@
         "Saturday card is not folded into the graded rows",
         "Entertainment only, not betting advice"
       ]
+    },
+    {
+      "week": 16,
+      "season": 2026,
+      "published_at_pt": "2026-12-22",
+      "dedup_key": "2026-w16-tuesday",
+      "source": "Tuesday Dec 22, 2026 package. Week 15 graded from the supplied public finals, including Monday night NE 23, KC 20. Week 16 is rankings and schedule only. The contest sheet was not posted as of Tue Dec 22, 2026 9:05 AM PT.",
+      "included": [
+        "Week 15 final at the Thursday card: full card 10-6-0, Best Bets 0-0-0, Leans 0-0-0, Card 10-6-0",
+        "Tracked weeks through Week 15: Best Bets 14-12-0, Leans 22-28-0, Card tier 34-38-3, full card 71-79-3",
+        "Week 16 power rankings, no byes, schedule with no sides",
+        "Thursday, Saturday, and leaders Shorts kept"
+      ],
+      "public_video_ids": [],
+      "never_embed": [
+        "cXnzFQPN7mE"
+      ],
+      "gaps": [
+        "No Week 16 picks, edges, or lines. The card waits on the contest sheet",
+        "Week 16 injury adjustments are provisional until practice reports. No byes",
+        "Saturday Week 15 side and tier changes stay a note. Graded rows stay the Thursday card",
+        "PHI +11.5 and MIA +13.5 stay model side only, not a recommendation",
+        "Contest-leader rows are not Vector picks and are not on the record",
+        "The Week 15 AI board stays its own board and is not graded from this package",
+        "Entertainment only, not betting advice"
+      ]
     }
   ]
 }
