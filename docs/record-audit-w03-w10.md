@@ -108,3 +108,19 @@ Best Bet: LAR +2.5 loss (KC 17, LAR 10). Leans: NE +9.5 win (BUF 24, NE 26), NO 
 Adding Week 13 to the Weeks 3–12 total is Best Bets 13-11-0 (+2u), Leans 20-28-0 (−8u), Card tier 19-26-3 (−7u), full card 53-66-3 (−13u). That full card includes the Week 5 Hold 1-0 and Provisional 0-1. Week 4's 13 unpublished model sides stay excluded. A pass is not a pick. Weeks 1 and 2 are not in this tracker. This is not a full-season total.
 
 Saturday update changed JAX@CHI to CHI −3.5 (win), CIN@CLE to CLE +6.5 (win), WAS@TEN to WAS −4.5 (loss), and DAL@SEA to DAL +6.5 (loss), and moved CAR +6.5 from Card to Lean (loss). Applied, Saturday tiers would read Best Bets 0-1-0, Leans 1-3-0, Card 4-5-0, full card 5-9-0. Graded rows stay the Thursday card, the same rule as Weeks 8, 10, 11, and 12. Contest-leader rows are not Vector picks and were not added to the tracker.
+
+## Week 15 addendum
+
+The Weeks 3-13 table above is unchanged. On Sat Dec 19, 2026 the only graded Week 15 row was TNF, LAC +10.5 won (SF 31, LAC 21), and the tracked box was Best Bets 14-12-0, Leans 22-28-0, Card tier 25-32-3, full card 62-73-3, with 15 pending. Those 15 are graded here.
+
+Graded Tue Dec 22, 2026 from the Thursday Dec 17 card in `data/weeks/2026-w15.json` and `data/ats-tracker.csv`, against `data/verified-finals-2026-12-22.json`. All 16 games are final, including Monday night NE 23, KC 20. The Thursday card is the card of record. Saturday tier and side notes are not folded in. Every stored grade matched the score arithmetic at that row's posted contest line.
+
+| Week | Best Bets | Leans | Card | Other | Full | Pending |
+|---|---|---|---|---|---|---|
+| 15 | 0-0-0 | 0-0-0 | 10-6-0 | — | 10-6-0 | 0 |
+
+The Thursday card had no Best Bets and no Leans. Card wins: LAC +10.5, PHI +11.5, BUF −3, ATL +5.5, NYG −3, JAX +3.5, BAL +2.5, NYJ −4.5, LV +7, NE +10.5. Card losses: MIA +13.5, CIN −3.5, IND +1.5, TB −6.5, DAL +3.5, MIN −4.5. PHI +11.5 and MIA +13.5 stay model side only, not a recommendation, and they stay on the full card.
+
+Adding Week 15 to the Weeks 3–14 total is Best Bets 14-12-0 (+2u), Leans 22-28-0 (−6u), Card tier 34-38-3 (−4u), full card 71-79-3 (−8u). That full card includes the Week 5 Hold 1-0 and Provisional 0-1. Week 4's 13 unpublished model sides stay excluded. A pass is not a pick. Weeks 1 and 2 are not in this tracker. This is not a full-season total.
+
+Saturday update changed ATL@WAS to WAS −5.5 (loss), CLE@NYG to CLE +3 (loss), JAX@HOU to HOU −3.5 (loss), IND@TEN to TEN −1.5 (win), and NO@TB to NO +6.5 (win). Applied, the Saturday card would be 9-7-0. Graded rows stay the Thursday card, the same rule as earlier weeks. Contest-leader rows are not Vector picks and were not added to the tracker.

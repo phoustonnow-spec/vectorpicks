@@ -9,7 +9,7 @@
   "line_provenance_note": "The Tuesday Dec 15 board was a PROVISIONAL market board (the Westgate sheet was not posted yet). The Wednesday Dec 16 AI comparison used the Westgate Week 15 sheet. This Thursday card is the Vector card of record for Week 15 on the Westgate Week 15 sheet. Westgate lines differ from Tuesday's market numbers in a few games (CHI@BUF BUF -3 vs -2.5, NYJ@ARI NYJ -4.5 vs -3.5, DET@MIN MIN -4.5 vs -3.5, DEN@LV LV +7 vs +6.5).",
   "market_source": "no separate market table on this Thursday card (blank, not invented)",
   "hfa_note": "Home field is about 2 points, and 0 at a neutral site. Thursday injury update uses the official NFL.com Week 15 report (SF/LAC final game statuses for TNF; Saturday and Sunday teams = Wednesday practice). Thursday practice reports for Saturday/Sunday games not out yet; NE/KC (MNF) reports not posted. Not a fully reconciled rerun.",
-  "update_note": "Thursday Dec 17, 2026 card. Every game has a side; no passes. No Best Bets this week. No Leans this week. Tiers are confidence labels, not proven probabilities. Thursday picks, Saturday update. No byes. Entertainment only, not betting advice.",
+  "update_note": "Thursday Dec 17, 2026 card. Every game has a side; no passes. No Best Bets this week. No Leans this week. Tiers are confidence labels, not proven probabilities. Thursday picks, Saturday update. No byes. Week 15 is complete: 16 of 16 graded, including Monday night NE 23, KC 20. Entertainment only, not betting advice.",
   "video_url": "https://www.youtube.com/shorts/0Xcpz2yzVew",
   "video_url_note": "Verified public YouTube Short on @VectorPicks, published Thu Dec 17, 2026.",
   "short": {
@@ -99,7 +99,7 @@
     "best_bets": [],
     "card_label": "Thursday card",
     "best_bets_heading": "Thursday card",
-    "best_bets_note": "Thursday card preserved. No Best Bets this week. LAC +10.5 won, SF 31, LAC 21. Saturday update: no Best Bets, no Leans - top plays NYJ -4.5, BUF -3, HOU -3.5. JAX +3.5, IND +1.5, NYG -3, ATL +5.5 and TB -6.5 are the Thursday picks.",
+    "best_bets_note": "Thursday card preserved. No Best Bets this week. No Leans this week. Week 15 final 10-6-0 at the Thursday Dec 17 card of record. Saturday update: no Best Bets, no Leans - top plays NYJ -4.5, BUF -3, HOU -3.5. JAX +3.5, IND +1.5, NYG -3, ATL +5.5 and TB -6.5 are the Thursday picks.",
     "leans": [],
     "leans_note": "Thursday card: No Leans this week.",
     "card": [
@@ -130,7 +130,8 @@
       "PHI +11.5 and MIA +13.5 are model side only, not a recommendation. They stay on the full card and are not highlights.",
       "DAL +3.5 and LV +7 are bottom-5 defense underdogs: full card only, never a Best Bet.",
       "Tiers are confidence labels, not proven probabilities.",
-      "Thursday picks, Saturday update."
+      "Thursday picks, Saturday update.",
+      "Week 15 is complete: 16 of 16 graded, including Monday night NE 23, KC 20."
     ],
     "passes": []
   },
@@ -363,7 +364,8 @@
     "Vector numbers: Thursday model build with Saturday official injury statuses applied player by player; only the injury layer changed. Monday's NE @ KC uses Friday practice reports only (provisional). Tiers are confidence labels, not proven probabilities.",
     "PHI +11.5 and MIA +13.5 stay model side only, not a recommendation. DAL +3.5 and LV +7 stay off Best Bets and top plays.",
     "The Saturday Short is https://www.youtube.com/shorts/Px97aqAy3ng. The Thursday Short https://www.youtube.com/shorts/0Xcpz2yzVew stays listed. Neither Short is a line change.",
-    "The leaders Short is https://www.youtube.com/shorts/BQ5B6eK55KQ. Contest-leader rows are not Vector picks. It is not a line change and it is not folded into the graded rows."
+    "The leaders Short is https://www.youtube.com/shorts/BQ5B6eK55KQ. Contest-leader rows are not Vector picks. It is not a line change and it is not folded into the graded rows.",
+    "Week 15 is complete: 16 of 16 graded from ESPN finals, including Monday night NE 23, KC 20. Full card 10-6-0. Best Bets 0-0-0. Leans 0-0-0. Card 10-6-0. Graded rows stay the Thursday Dec 17 card. Saturday tier and side changes are a note only. Applied, the Saturday card would be 9-7-0."
   ],
   "saturday_update": {
     "as_of": "Sat Dec 19, 2026 ~9:55 AM PT",
@@ -441,7 +443,9 @@
         "Card star",
         2.1,
         "Model side only, not a recommendation (Philadelphia excluded). Gap 2.1 to 1.0: Eagles TE Dallas Goedert, WR Darius Cooper and CB Riq Woolen ruled out; LB Jalyx Hunt on injured reserve. Down from Card star to Card. Saturday 2:00 PM PT.",
-        "Sat 12/19 2:00 PM PT"
+        "Sat 12/19 2:00 PM PT",
+        "WIN",
+        "SEA 25, PHI 17"
       ],
       [
         "CHI @ BUF",
@@ -454,7 +458,9 @@
         "Card",
         1.1,
         "Up to Card star (gap 1.1 to 1.6). Bears TE Colston Loveland and CB Clark Phillips III out. Bills edge Greg Rousseau questionable. Saturday 5:20 PM PT.",
-        "Sat 12/19 5:20 PM PT"
+        "Sat 12/19 5:20 PM PT",
+        "WIN",
+        "CHI 28, BUF 34"
       ],
       [
         "ATL @ WAS",
@@ -467,7 +473,9 @@
         "Card",
         0.1,
         "Side change, coin flip (gap 0.1): Washington -5.5 replaces Atlanta +5.5. Falcons CB C.J. Henderson and DL Brandon Dorlus have no designation; Commanders DE Charles Omenihu out, G Sam Cosmi questionable.",
-        "Sun 12/20 10:00 AM PT"
+        "Sun 12/20 10:00 AM PT",
+        "LOSS",
+        "ATL 22, WAS 21"
       ],
       [
         "MIA @ GB",
@@ -480,7 +488,9 @@
         "Card",
         0.5,
         "Model side only, not a recommendation (Miami excluded). Dolphins QB Malik Willis questionable (groin) and still on injured reserve.",
-        "Sun 12/20 10:00 AM PT"
+        "Sun 12/20 10:00 AM PT",
+        "LOSS",
+        "MIA 7, GB 28"
       ],
       [
         "CIN @ CAR",
@@ -493,7 +503,9 @@
         "Card",
         0.6,
         "Cincinnati -3.5 stays (gap 0.6 to 0.9). Joe Burrow good to go.",
-        "Sun 12/20 10:00 AM PT"
+        "Sun 12/20 10:00 AM PT",
+        "LOSS",
+        "CIN 20, CAR 45"
       ],
       [
         "CLE @ NYG",
@@ -506,7 +518,9 @@
         "Card",
         0.1,
         "Side change, coin flip (gap 0.5): Cleveland +3 replaces Giants -3. Browns OT Tytus Howard, C Elgton Jenkins and two defenders have no designation; Giants OT Francis Mauigoa and WR Darnell Mooney out.",
-        "Sun 12/20 10:00 AM PT"
+        "Sun 12/20 10:00 AM PT",
+        "LOSS",
+        "CLE 13, NYG 21"
       ],
       [
         "JAX @ HOU",
@@ -519,7 +533,9 @@
         "Card",
         0.3,
         "Side change: Houston -3.5 replaces Jacksonville +3.5, up to Card star (gap 0.3 to 1.5). Jaguars QB Trevor Lawrence ruled out (concussion); Quinn Ewers starts. Texans G Ed Ingram out.",
-        "Sun 12/20 10:00 AM PT"
+        "Sun 12/20 10:00 AM PT",
+        "LOSS",
+        "JAX 16, HOU 10"
       ],
       [
         "IND @ TEN",
@@ -532,7 +548,9 @@
         "Card",
         0.9,
         "Side change: Tennessee -1.5 replaces Indianapolis +1.5 (gap 0.9 to 1.3). Titans G Peter Skoronski and G Jackson Slater questionable; RB Tony Pollard and several Titans have no designation. Colts edge Arden Key out.",
-        "Sun 12/20 10:00 AM PT"
+        "Sun 12/20 10:00 AM PT",
+        "WIN",
+        "IND 14, TEN 20"
       ],
       [
         "NO @ TB",
@@ -545,7 +563,9 @@
         "Card",
         0.5,
         "Side change, coin flip (gap 0.1): New Orleans +6.5 replaces Tampa Bay -6.5. Saints OL Kelvin Banks Jr., CB Quincy Riley and OL Asim Richards have no designation; Buccaneers S Antoine Winfield Jr. and RB Bucky Irving out. Saints start Spencer Rattler (Tyler Shough out): backup QB, never a Best Bet.",
-        "Sun 12/20 10:00 AM PT"
+        "Sun 12/20 10:00 AM PT",
+        "WIN",
+        "NO 32, TB 20"
       ],
       [
         "BAL @ PIT",
@@ -558,7 +578,9 @@
         "Card",
         1.2,
         "Baltimore +2.5 stays (gap 1.2 to 1.0). Ravens LB Trey Hendrickson on injured reserve; CBs Nate Wiggins and Keyon Martin out. Baltimore starts a backup QB (Lamar Jackson on injured reserve): never a Best Bet.",
-        "Sun 12/20 10:00 AM PT"
+        "Sun 12/20 10:00 AM PT",
+        "WIN",
+        "BAL 13, PIT 13"
       ],
       [
         "NYJ @ ARI",
@@ -571,7 +593,9 @@
         "Card",
         0.5,
         "Up to Card star (gap 0.5 to 2.1). Arizona sticks with Kedon Slovis at QB; Carson Beck (back) is questionable as the backup. Jets WR Adonai Mitchell, CB Jarvis Brownlee Jr. and DL Harrison Phillips have no designation.",
-        "Sun 12/20 1:05 PM PT"
+        "Sun 12/20 1:05 PM PT",
+        "WIN",
+        "NYJ 35, ARI 14"
       ],
       [
         "DAL @ LAR",
@@ -584,7 +608,9 @@
         "Card",
         1.2,
         "Dallas +3.5 stays (gap 1.2 to 1.5). Dallas is an underdog with a bottom-5 defense: never a Best Bet or top-5 pick. Cowboys WR CeeDee Lamb has no designation; Rams CB Josh Wallace out.",
-        "Sun 12/20 1:25 PM PT"
+        "Sun 12/20 1:25 PM PT",
+        "LOSS",
+        "DAL 23, LAR 30"
       ],
       [
         "DEN @ LV",
@@ -597,7 +623,9 @@
         "Card",
         0.8,
         "Las Vegas +7 stays (gap 0.8 to 1.0). Las Vegas is an underdog with a bottom-5 defense: never a Best Bet or top-5 pick.",
-        "Sun 12/20 1:25 PM PT"
+        "Sun 12/20 1:25 PM PT",
+        "WIN",
+        "DEN 31, LV 30"
       ],
       [
         "DET @ MIN",
@@ -610,7 +638,9 @@
         "Card",
         0.5,
         "Minnesota -4.5 stays (gap 0.5 to 1.3). Lions T Devin Cochran and RB Isiah Pacheco out; Vikings WR Justin Jefferson has no designation. Sunday night.",
-        "SNF Sun 12/20 5:20 PM PT"
+        "SNF Sun 12/20 5:20 PM PT",
+        "LOSS",
+        "DET 27, MIN 24"
       ],
       [
         "NE @ KC",
@@ -623,7 +653,9 @@
         "Card",
         1.1,
         "New England +10.5 stays (gap 1.1 to 0.8), provisional: Monday game, only Friday practice reports so far. New England starts a backup QB (Drake Maye out): never a Best Bet.",
-        "MNF Mon 12/21 5:15 PM PT"
+        "MNF Mon 12/21 5:15 PM PT",
+        "WIN",
+        "NE 23, KC 20"
       ]
     ],
     "changes": {
@@ -633,35 +665,40 @@
           "from": "JAX +3.5",
           "to": "HOU -3.5",
           "tier": "Card star",
-          "reason": "Jaguars QB Trevor Lawrence ruled out (concussion); Quinn Ewers starts. Our number Houston by 3.2 to Houston by 5.0."
+          "reason": "Jaguars QB Trevor Lawrence ruled out (concussion); Quinn Ewers starts. Our number Houston by 3.2 to Houston by 5.0.",
+          "saturday_result": "LOSS"
         },
         {
           "game": "IND @ TEN",
           "from": "IND +1.5",
           "to": "TEN -1.5",
           "tier": "Card",
-          "reason": "Titans G Peter Skoronski and G Jackson Slater questionable instead of out; several Titans cleared. Our number Tennessee by 0.6 to Tennessee by 2.8."
+          "reason": "Titans G Peter Skoronski and G Jackson Slater questionable instead of out; several Titans cleared. Our number Tennessee by 0.6 to Tennessee by 2.8.",
+          "saturday_result": "WIN"
         },
         {
           "game": "CLE @ NYG",
           "from": "NYG -3",
           "to": "CLE +3",
           "tier": "Card",
-          "reason": "Coin flip. Browns linemen Tytus Howard and Elgton Jenkins have no designation; Giants OT Francis Mauigoa and WR Darnell Mooney out."
+          "reason": "Coin flip. Browns linemen Tytus Howard and Elgton Jenkins have no designation; Giants OT Francis Mauigoa and WR Darnell Mooney out.",
+          "saturday_result": "LOSS"
         },
         {
           "game": "ATL @ WAS",
           "from": "ATL +5.5",
           "to": "WAS -5.5",
           "tier": "Card",
-          "reason": "Coin flip. Falcons CB C.J. Henderson and DL Brandon Dorlus have no designation."
+          "reason": "Coin flip. Falcons CB C.J. Henderson and DL Brandon Dorlus have no designation.",
+          "saturday_result": "LOSS"
         },
         {
           "game": "NO @ TB",
           "from": "TB -6.5",
           "to": "NO +6.5",
           "tier": "Card",
-          "reason": "Coin flip. Saints linemen cleared; Buccaneers S Antoine Winfield Jr. and RB Bucky Irving out."
+          "reason": "Coin flip. Saints linemen cleared; Buccaneers S Antoine Winfield Jr. and RB Bucky Irving out.",
+          "saturday_result": "WIN"
         }
       ],
       "tier_changes": [
@@ -684,7 +721,7 @@
           "reason": "Eagles TE Dallas Goedert and two corners out. Gap 2.1 to 1.0. Model side only, not a recommendation."
         }
       ],
-      "note": "Thursday card preserved unchanged; graded results use the Thursday picks. Side changes are compared with the original Thursday selections."
+      "note": "Thursday card preserved unchanged; graded results use the Thursday picks. Side changes are compared with the original Thursday selections. Saturday update changed sides on five games (2-3 on those games). Applied, the Saturday card would be 9-7-0 vs the Thursday card of record 10-6-0. Not applied to the record."
     },
     "flags": [
       "Best Bets: none on Saturday. Leans: none on Saturday.",
@@ -729,16 +766,9 @@
     "season_tracker": {
       "best_bets": "14-12",
       "leans": "22-28",
-      "card_tier": "25-32-3",
-      "full_card": "62-73-3",
-      "note": "Weeks 3-15 through Thursday's game; passes excluded; includes Week 5 Hold 1-0 and Provisional 0-1. Graded at the Westgate line. Week 15 rows pending: 15."
-    },
-    "week_to_date": {
-      "graded": "1 of 16",
-      "full_card": "1-0",
-      "best_bets": "0-0",
-      "leans": "0-0",
-      "card": "1-0"
+      "card_tier": "34-38-3",
+      "full_card": "71-79-3",
+      "note": "Weeks 3-15 complete; passes excluded; includes Week 5 Hold 1-0 and Provisional 0-1. Graded at each row's posted contest line."
     },
     "video_url": "https://www.youtube.com/shorts/Px97aqAy3ng",
     "video_title": "Week 15 Saturday Update: TNF LAC +10.5 Covered, No Best Bets | Vector Picks #Shorts",
@@ -747,5 +777,6 @@
     "leaders_video_url": "https://www.youtube.com/shorts/BQ5B6eK55KQ",
     "leaders_video_title": "Week 15 Westgate SuperContest Top 5 Leaders | Bears on 3 of 5, Browns vs Giants split #Shorts",
     "leaders_video_note": "Separate public Short, not a line change and not folded into the graded rows. Posted Sun Dec 20, 2026. Standings through Week 14. No tie at the cut: 5th place Hippoboy320-1 43-25-2 stands alone, half a point ahead of 6th NEOPOLITAN-1 43-26-1. 3rd is a two-way tie at 44-24-2. Top 5 SuperContest entries and their Week 15 picks at the Westgate SuperContest Week 15 contest lines. These contest-leader rows are not Vector picks. #1 LAMBDA LAMBDA LAMBDA-1 48-19-3: WAS -5.5, CIN -3.5, CLE +3, PIT -2.5, LAR -3.5. #2 HAWAIIAN HAMMAH-2 45-23-2: CHI +3 (lost Saturday, CHI 28-34), CIN -3.5, CLE +3, JAX +3.5, DET +4.5. #3T RIGGED NFL-1 44-24-2: CHI +3 (lost Saturday, CHI 28-34), NYG -3, LV +7, MIN -4.5, KC -10.5. #3T ALL NEVADA TRENDS-1 44-24-2: CHI +3 (lost Saturday, CHI 28-34), GB -13.5, NYG -3, LV +7, KC -10.5. #5 HIPPOBOY320-1 43-25-2: LAC +10.5 (won Thursday, SF 31-21; LAC covered by 0.5), SEA -11.5 (lost Saturday, SEA 25-17), TB -6.5, NYJ -4.5, DEN -7. Shared sides: CHI +3 (3 of 5); CIN -3.5, CLE +3, NYG -3, LV +7 and KC -10.5 (2 of 5 each). CLE +3 vs NYG -3 is a 2-2 split. Vs Vector's Saturday card (Westgate lines): Vector agrees on three of the six - CIN -3.5 (Card), CLE +3 (Card), LV +7 (Card) - and goes the other way on CHI +3 (Vector BUF -3, Card star), NYG -3 (Vector CLE +3, Card) and KC -10.5 (Vector NE +10.5, Card). Contest-leader rows are not Vector picks. Entertainment only, not betting advice."
-  }
+  },
+  "final_note": "Week 15 final 10-6-0 (Best Bets 0-0-0, Leans 0-0-0, Card 10-6-0). No Best Bets and no Leans on the Week 15 card. Saturday update changed sides on five games (2-3 on those games). Applied, the Saturday card would be 9-7-0 vs the Thursday card of record 10-6-0. Graded rows stay the Thursday card. Monday night is NE 23, KC 20 (NE +10.5 won)."
 }
