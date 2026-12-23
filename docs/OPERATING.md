@@ -51,7 +51,17 @@ Keep the week's source files in the repo. A copy in Google Drive is a backup, no
 
 ## What failed this week
 
-Report it in the pull request. For Dec 22, 2026 the Tuesday package grades Week 15 complete and posts Week 16 power rankings. Week 15 is 16 of 16 at the Thursday Dec 17 contest lines: full card 10-6-0, Best Bets 0-0-0, Leans 0-0-0, Card 10-6-0. Monday night is NE 23, KC 20 (NE +10.5 won). Tracked weeks are Best Bets 14-12-0 (+2u), Leans 22-28-0 (−6u), Card tier 34-38-3 (−4u), full card 71-79-3 (−8u), including the Week 5 Hold 1-0 and Provisional 0-1. The Week 16 contest sheet was not posted as of Tue Dec 22, 2026 9:05 AM PT, so there is no Week 16 card and no Week 16 line. Saturday side and tier changes stay a note. Applied, the Saturday card would be 9-7-0 vs the Thursday card of record 10-6-0. Graded rows stay the Thursday card. PHI +11.5 and MIA +13.5 stay model side only, not a recommendation. The Thursday, Saturday, and leaders Shorts stay listed. Open gaps:
+Report it in the pull request. For Dec 23, 2026 the Wednesday AI board is the Westgate SuperContest Week 16 selection sheet (PDF created Wed Dec 23, 9:42 AM PT). 16 games, all pending. Games run Thursday, Friday (Christmas Day, three games), Saturday, Sunday, and Monday. Claude and ChatGPT each answered all 16 games, three Best Bets, and a ranked top 5. Gemini is not shown: the browser session hit a regional availability block and no prompt was submitted. Grok is not shown: it timed out twice and returned no picks. Nothing was filled in for either missing AI. Vector has one provisional Best Bet, KC +3. Vector's provisional top 5 is KC +3, PIT +3, NO -6.5, HOU -7, CIN -7. DAL +3.5 and MIA +4 are model sides only and stay out of Best Bets and the top 5. The weekly card, the record, the rankings, and the home card stay the Tuesday Dec 22 package: Week 16 rankings posted, Week 16 card pending, Week 15 final 10-6-0. Entertainment only, not betting advice. Open gaps:
+
+- No Week 16 card, edges, or lines. The card still waits on Thursday. The AI board is its own board and is not graded from the card.
+- Gemini and Grok have no Week 16 picks on the board. Nothing was filled in.
+- Vector's DAL and MIA sides are model sides only and stay out of its top 5.
+- Injury adjustments on the Week 16 rankings are provisional until Week 16 practice reports. No byes in Week 16. Not a fresh full rerun.
+- Week 4's 13 unpublished model sides stay off the record.
+- The Wednesday Week 15 AI board stays archived and is not graded from this package.
+- Entertainment only, not betting advice.
+
+For Dec 22, 2026 the Tuesday package grades Week 15 complete and posts Week 16 power rankings. Week 15 is 16 of 16 at the Thursday Dec 17 contest lines: full card 10-6-0, Best Bets 0-0-0, Leans 0-0-0, Card 10-6-0. Monday night is NE 23, KC 20 (NE +10.5 won). Tracked weeks are Best Bets 14-12-0 (+2u), Leans 22-28-0 (−6u), Card tier 34-38-3 (−4u), full card 71-79-3 (−8u), including the Week 5 Hold 1-0 and Provisional 0-1. The Week 16 contest sheet was not posted as of Tue Dec 22, 2026 9:05 AM PT, so there is no Week 16 card and no Week 16 line. Saturday side and tier changes stay a note. Applied, the Saturday card would be 9-7-0 vs the Thursday card of record 10-6-0. Graded rows stay the Thursday card. PHI +11.5 and MIA +13.5 stay model side only, not a recommendation. The Thursday, Saturday, and leaders Shorts stay listed. Open gaps:
 
 - No Week 16 picks, edges, or lines. The card waits on that sheet.
 - Injury adjustments on the Week 16 rankings are provisional until Week 16 practice reports. No byes in Week 16. Not a fresh full rerun.

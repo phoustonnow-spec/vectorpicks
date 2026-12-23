@@ -302,13 +302,26 @@ def test_built_pages():
     assert "LAMBDA LAMBDA LAMBDA-1" in w13_card and "41-16-3" in w13_card
     w11 = open(os.path.join(root, "ai-picks-2026-w11.html"), encoding="utf-8").read()
     assert "cXnzFQPN7mE" not in home + ai + card + shorts + archive + w11
-    assert "<title>AI Picks Week 16 pending |" in ai
-    assert "No sides were invented." in ai and "Week 16 card pending:" in ai
-    assert "ai-picks-2026-w15.html" in ai and "ai-picks-2026-w14.html" in ai
-    assert "All 16 games are pending." not in ai
+    assert "<title>AI Picks Week 16 2026 |" in ai
+    assert "AI Picks Week 16 pending" not in ai and "No sides were invented." not in ai
+    assert "Wed Dec 23, 2026" in ai and "Westgate SuperContest Week 16" in ai
+    assert "Partial board." in ai and "Gemini: No answer this week." in ai and "Grok: No answer this week." in ai
+    assert "currently supported in your country" in ai
+    assert "finish responding" in ai
+    assert "two of four AIs with usable picks" in ai and "2 chatbots who answered" in ai
+    assert "four chatbots" not in ai and "three of four AIs" not in ai
+    assert 'id="missing-gemini"' in ai and 'id="missing-grok"' in ai
+    assert "All 16 games are pending." in ai
+    assert "KC +3" in ai and "PIT +3" in ai and "HOU @ PHI" in ai and "GB @ CHI" in ai
+    assert "Fri 12/25" in ai
+    assert "ai-picks-2026-w16.html" in ai and "ai-picks-2026-w15.html" in ai and "ai-picks-2026-w14.html" in ai
+    w16_ai = open(os.path.join(root, "ai-picks-2026-w16.html"), encoding="utf-8").read()
+    assert "<title>AI Picks Week 16 2026 archive |" in w16_ai
+    assert "Gemini: No answer this week." in w16_ai and "Grok: No answer this week." in w16_ai
     w15_ai = open(os.path.join(root, "ai-picks-2026-w15.html"), encoding="utf-8").read()
     assert "<title>AI Picks Week 15 2026 archive |" in w15_ai
     assert "All 16 games are pending." in w15_ai and "Grok: No answer this week." in w15_ai and "No Best Bets" in w15_ai
+    assert "Wed Dec 23, 2026" not in w15_ai and "HOU @ PHI" not in w15_ai
     w14_ai = open(os.path.join(root, "ai-picks-2026-w14.html"), encoding="utf-8").read()
     assert "<title>AI Picks Week 14 2026 archive |" in w14_ai
     assert "All 15 games are pending." in w14_ai and "Grok: No answer this week." in w14_ai and "CIN +2.5" in w14_ai
