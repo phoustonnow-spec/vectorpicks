@@ -4,7 +4,7 @@
 Exit 0 only when https://www.vectorpicks.com serves the Tuesday Dec 22 package:
 Week 16 power rankings, Week 16 card pending, Week 15 final 10-6-0 at the Thursday Dec 17 card,
 including Monday night NE 23, KC 20, tracked weeks 14-12 / 22-28 / 34-38-3 / 71-79-3,
-the Week 15 leaders Short first, the Saturday Short and the Thursday Short kept, and the Week 15 AI board unchanged.
+the Week 15 leaders Short first, the Saturday Short and the Thursday Short kept, the Week 16 AI board current, and the Week 15 AI board archived unchanged.
 The home date line is Tuesday, Dec 22, 2026 PT.
 Exit 1 when production is still an older card or is missing a marker.
 
@@ -263,11 +263,43 @@ CARD_MARKERS = (
     "LOSS",
 )
 AI_MARKERS = (
-    "AI Picks Week 16 pending",
-    "No AI board is in the repo for this week.",
-    "No sides were invented.",
+    "AI Picks Week 16 2026 |",
+    "Wed Dec 23, 2026",
+    "Westgate line",
+    "Westgate SuperContest Week 16",
+    "Partial board.",
+    "Gemini, Grok did not answer. Nothing was filled in.",
+    "Gemini: No answer this week.",
+    "Grok: No answer this week.",
+    "currently supported in your country",
+    "finish responding",
+    "two of four AIs with usable picks",
+    "2 chatbots who answered",
+    "All 16 games are pending.",
+    "Claude vs ChatGPT (Gemini, Grok: no answer), plus Vector",
+    "Every-game sides (provisional)",
+    "Provisional top 5 (KC +3 provisional Best Bet; DAL +3.5 and MIA +4 model sides only, excluded)",
+    "KC +3",
+    "PIT +3",
+    "NO \u22126.5",
+    "HOU \u22127",
+    "CIN \u22127",
+    "HOU @ PHI",
+    "GB @ CHI",
+    "Fri 12/25",
+    "Entertainment only.",
+    "ai-picks-2026-w16.html",
     "ai-picks-2026-w15.html",
-    "Week 16 card pending",
+)
+AI_W16_ARCHIVE_MARKERS = (
+    "AI Picks Week 16 2026 archive",
+    "Wed Dec 23, 2026",
+    "Westgate SuperContest Week 16",
+    "Partial board.",
+    "Gemini: No answer this week.",
+    "Grok: No answer this week.",
+    "All 16 games are pending.",
+    "KC +3",
 )
 AI_W15_ARCHIVE_MARKERS = (
     "AI Picks Week 15 2026 archive",
@@ -637,16 +669,23 @@ def check(name, status, body, markers):
     if name == "ai-picks":
         for edge in (
             "Week 10 early look",
-            "All 16 games are pending.",
             "All 15 games are pending.",
             "DraftKings line",
             "AI Picks Week 15 2026 |",
-            "Grok: No answer this week.",
+            "AI Picks Week 16 pending",
+            "No sides were invented.",
+            "four chatbots",
+            "three of four AIs",
         ):
             if edge in body:
                 present.append(edge)
-        if "No sides were invented." not in body or "ai-picks-2026-w15.html" not in body:
-            present.append("Week 16 AI pending page dropped the archive notice")
+        if "Gemini: No answer this week." not in body or "Grok: No answer this week." not in body:
+            present.append("Week 16 AI page hid a missing AI")
+        if "ai-picks-2026-w15.html" not in body:
+            present.append("Week 16 AI page dropped the Week 15 archive")
+    if name == "ai-picks-w16":
+        if "Gemini: No answer this week." not in body or "Grok: No answer this week." not in body or "All 16 games are pending." not in body or "Final:" in body:
+            present.append("Week 16 AI archive was rewritten or graded")
     if name == "ai-picks-w15":
         if "Grok: No answer this week." not in body or "All 16 games are pending." not in body or "Final:" in body:
             present.append("Week 15 AI archive was rewritten or graded")
@@ -716,6 +755,7 @@ def main():
         ("card", CARD_URL, CARD_MARKERS),
         ("record", RECORD_URL, RECORD_MARKERS),
         ("ai-picks", AI_URL, AI_MARKERS),
+        ("ai-picks-w16", "https://www.vectorpicks.com/ai-picks-2026-w16.html", AI_W16_ARCHIVE_MARKERS),
         ("ai-picks-w15", "https://www.vectorpicks.com/ai-picks-2026-w15.html", AI_W15_ARCHIVE_MARKERS),
         ("ai-picks-w14", "https://www.vectorpicks.com/ai-picks-2026-w14.html", AI_W14_ARCHIVE_MARKERS),
         ("ai-picks-w13", "https://www.vectorpicks.com/ai-picks-2026-w13.html", AI_ARCHIVE_MARKERS),
