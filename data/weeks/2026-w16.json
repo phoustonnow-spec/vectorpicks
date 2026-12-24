@@ -1,0 +1,392 @@
+{
+  "season": 2026,
+  "week": 16,
+  "as_of": "Wed Dec 23, 2026 ~9:00 PM PT",
+  "pass_policy": "full",
+  "flags_confirmed": false,
+  "line_column": "Westgate",
+  "line_source": "Westgate SuperContest Week 16 selection sheet (official PDF created Wed Dec 23, 2026 9:42 AM PT; re-read from the PDF Wed Dec 23 ~8:40 PM PT; all 16 games and lines verified).",
+  "line_provenance_note": "The Tuesday Dec 22 board was provisional against Tuesday market numbers because the Westgate Week 16 sheet was not posted yet. The official Westgate Week 16 sheet posted Wednesday morning. This Wednesday-night card is the Vector card of record for Week 16 on that sheet. Westgate differs from the Tuesday market numbers in a few games (CLE@BAL BAL -2.5, LAC@MIA LAC -4, TEN@LV LV -3, NYG@DET DET -5.5).",
+  "market_source": "no separate market table on this Wednesday-night card (blank, not invented)",
+  "hfa_note": "Home field is about 2 points, and 0 at a neutral site. Wednesday-night injury update uses the official NFL.com Week 16 injury report (HOU/PHI final Thursday statuses; Wednesday practice for Friday, Saturday and Sunday teams) plus public news. NYG/DET (MNF) reports not posted yet; TB/ATL Wednesday reports not posted on NFL.com.",
+  "update_note": "Wednesday Dec 23, 2026 night card of record. Every game has a side; no passes. One Best Bet: KC +3. Tiers are confidence labels, not proven probabilities. Thursday night HOU @ PHI; three Christmas games Friday (GB @ CHI 10:00 AM PT, BUF @ DEN 1:30 PM PT, LAR @ SEA 5:15 PM PT). No byes. Entertainment only, not betting advice.",
+  "video_url": "https://www.youtube.com/shorts/0jJNacTcdY0",
+  "video_url_note": "Verified public YouTube Short on @VectorPicks, published Wed Dec 23, 2026. TikTok is not publicly viewable yet, so no TikTok link is shown.",
+  "short": {
+    "title": "Week 16 NFL AI Picks: HOU -7 Thursday (HOU @ PHI) | Week 15 Recap 10-6 #Shorts",
+    "youtube_url": "https://www.youtube.com/shorts/0jJNacTcdY0"
+  },
+  "tnf": {
+    "game": "HOU @ PHI",
+    "kickoff_pt": "Thu Dec 24, 5:15 PM PT",
+    "westgate": "HOU -7 (PHI +7)",
+    "pick": "HOU -7",
+    "our_spread": "HOU -8.5",
+    "gap": 1.46,
+    "tier": "Card",
+    "note": "Thursday night. Texans ruled out G Ingram, LB To'oTo'o, DT Togiai and TE Klein on the final report; Eagles placed RB Barkley on IR and DT Jalen Carter is questionable. Edge 1.46 is just under the 1.5 pick line, but the two model signals do not agree, so this is a Card lean, not a Pick."
+  },
+  "prior_recap": {
+    "week": 15,
+    "text": "Week 15 final 10-6-0 (no Best Bets). Monday night is NE 23, KC 20 (NE +10.5 won). Thursday Dec 17 card of record, Westgate Week 15 lines, 16 of 16 graded. Graded rows stay the Thursday card."
+  },
+  "westgate_leaders": {
+    "status": "Unofficial: Week 15 result derived from the change between the official Westgate Week 14 standings (Tue Dec 15) and Week 15 standings (Tue Dec 22).",
+    "supercontest": [
+      [
+        "LAMBDA LAMBDA LAMBDA-1",
+        "49-23-3",
+        "still 1st, 50.5 pts; Week 15 1-4"
+      ],
+      [
+        "ALL NEVADA TRENDS-1",
+        "47-26-2",
+        "2nd-T; Week 15 3-2"
+      ],
+      [
+        "HAWAIIAN HAMMAH-2",
+        "47-26-2",
+        "2nd-T; Week 15 2-3"
+      ],
+      [
+        "WAGS45-4",
+        "46-27-2",
+        "4th-T; Week 15 5-0"
+      ]
+    ],
+    "gold": [
+      [
+        "JJ & JF-1",
+        "45-29-1",
+        "still 1st, 45.5 pts; Week 15 3-2"
+      ],
+      [
+        "JERRYDABEST-1",
+        "44-29-2",
+        "2nd; Week 15 3-2"
+      ],
+      [
+        "JOHN-1",
+        "44-31-0",
+        "3rd-T; Week 15 4-1"
+      ]
+    ],
+    "gold_note": "JJ & JF-1 is still the Gold leader."
+  },
+  "changes_since_tuesday": [
+    "Board: Tuesday was provisional against Tuesday market numbers; this card uses the official Westgate Week 16 sheet.",
+    "HOU@PHI: HOU -7 stays; edge 2.9 -> 1.46 after the Texans' final outs (Ingram, To'oTo'o, Togiai) and a Houston front-seven cluster charge. Card, not a Pick.",
+    "CIN@IND: CIN -7 stays; edge 2.7 -> 1.25 after QB Burrow was limited Wednesday (ribs). Pick -> Card.",
+    "TB@ATL: ATL +3 stays; edge 0.3 -> 1.2 after TB placed OT Wirfs and NT Vea on IR.",
+    "CLE@BAL: BAL stays, now at the Westgate -2.5 (Tuesday market -3); edge 1.45 -> 2.2. Card -> Pick.",
+    "LAR@SEA: SEA -3.5 stays; edge 1.6 -> 2.0 after LAR ruled out WR Davante Adams. Pick.",
+    "SF@KC: KC +3 stays the Best Bet; edge 5.4 -> 6.0.",
+    "JAX@DAL: DAL +3.5 stays the model side only; edge 4.9 -> 3.0 after JAX QB Lawrence practiced fully Wednesday.",
+    "NE@NYJ: NE +1.5 (Tuesday and the Wednesday AI board) -> NYJ -1.5, coin flip (edge 0.1). Only side change.",
+    "Top 5: Tuesday provisional top 5 was KC +3, PIT +3, NO -6.5, HOU -7, CIN -7. Now KC +3, NO -6.5, PIT +3, BAL -2.5, SEA -3.5."
+  ],
+  "top5": [
+    "1. KC +3 (SF @ KC; edge 6.0; Best Bet)",
+    "2. NO -6.5 (ARI @ NO; edge 3.4; Pick)",
+    "3. PIT +3 (CAR @ PIT; edge 3.2; Pick)",
+    "4. BAL -2.5 (CLE @ BAL; edge 2.2; Pick)",
+    "5. SEA -3.5 (LAR @ SEA; edge 1.9; Pick)"
+  ],
+  "top5_note": "Ranked by edge among eligible sides. DAL +3.5 (edge 3.0) is held out as a model side only.",
+  "summary": {
+    "best_bets": [
+      "KC +3 vs SF (edge 6.0)"
+    ],
+    "card_label": "Wednesday-night card",
+    "best_bets_heading": "Wednesday-night card",
+    "best_bets_note": "One Best Bet: KC +3 (edge 6.0). Both model signals agree on KC.",
+    "leans": [],
+    "leans_note": "No Leans this week.",
+    "picks": [
+      "NO -6.5 vs ARI (edge 3.4; NO starts backup QB Spencer Rattler, never a Best Bet)",
+      "PIT +3 vs CAR (edge 3.2; PIT starts rookie QB Will Howard, never a Best Bet)",
+      "BAL -2.5 vs CLE (edge 2.2)",
+      "SEA -3.5 vs LAR (edge 2.0)"
+    ],
+    "card": [
+      "HOU -7 at PHI (TNF; Card)",
+      "GB +3.5 at CHI (Fri)",
+      "DEN +3 vs BUF (Fri)",
+      "CIN -7 at IND (Sat)",
+      "WAS +7 at MIN (Sat)",
+      "ATL +3 vs TB",
+      "NYJ -1.5 vs NE",
+      "LV -3 vs TEN",
+      "NYG +5.5 at DET (MNF)"
+    ],
+    "model_only": [
+      "MIA +4 vs LAC (model side only, never recommended)",
+      "DAL +3.5 vs JAX (model side only, never recommended)"
+    ],
+    "flags": [
+      "Wednesday-night card of record. Every game has a side; no passes.",
+      "One Best Bet: KC +3.",
+      "Picks: NO -6.5, PIT +3, BAL -2.5, SEA -3.5.",
+      "MIA +4 and DAL +3.5 are model side only, never recommended. They stay on the full card and are not Best Bets or top 5.",
+      "Tiers are confidence labels, not proven probabilities.",
+      "Entertainment only, not betting advice."
+    ],
+    "passes": []
+  },
+  "games": [
+    {
+      "game": "HOU@PHI",
+      "label": "HOU @ PHI (TNF, Thu 5:15 PM PT)",
+      "day": "Thu",
+      "date": "2026-12-24",
+      "westgate": "HOU -7",
+      "market": "",
+      "our": "HOU -8.5",
+      "gap": 1.46,
+      "edge": 1.46,
+      "tier": "Card",
+      "pick": "HOU -7",
+      "predicted_score": "HOU 22, PHI 14",
+      "note": "Thursday night. Texans ruled out G Ingram, LB To'oTo'o, DT Togiai and TE Klein on the final report; Eagles placed RB Barkley on IR and DT Jalen Carter is questionable. Edge 1.46 is just under the 1.5 pick line, but the two model signals do not agree, so this is a Card lean, not a Pick."
+    },
+    {
+      "game": "GB@CHI",
+      "label": "GB @ CHI (Fri 10:00 AM PT)",
+      "day": "Fri",
+      "date": "2026-12-25",
+      "westgate": "CHI -3.5",
+      "market": "",
+      "our": "CHI -2.9",
+      "gap": 0.6,
+      "edge": 0.6,
+      "tier": "Card",
+      "pick": "GB +3.5",
+      "predicted_score": "GB 23, CHI 26",
+      "note": "Coin flip (edge 0.6). GB CB Cisse did not practice Wednesday."
+    },
+    {
+      "game": "BUF@DEN",
+      "label": "BUF @ DEN (Fri 1:30 PM PT)",
+      "day": "Fri",
+      "date": "2026-12-25",
+      "westgate": "BUF -3",
+      "market": "",
+      "our": "BUF -2.1",
+      "gap": 0.9,
+      "edge": 0.9,
+      "tier": "Card",
+      "pick": "DEN +3",
+      "predicted_score": "BUF 27, DEN 25",
+      "note": "Small lean (edge 0.9). DEN DTs D.J. Jones and Malcolm Roach did not practice Wednesday (illness)."
+    },
+    {
+      "game": "LAR@SEA",
+      "label": "LAR @ SEA (Fri 5:15 PM PT)",
+      "day": "Fri",
+      "date": "2026-12-25",
+      "westgate": "SEA -3.5",
+      "market": "",
+      "our": "SEA -5.5",
+      "gap": 1.9,
+      "edge": 1.9,
+      "tier": "Pick",
+      "pick": "SEA -3.5",
+      "predicted_score": "LAR 18, SEA 23",
+      "note": "Pick (edge 2.0). LAR ruled out WR Davante Adams; SEA RB Charbonnet still in concussion protocol."
+    },
+    {
+      "game": "CIN@IND",
+      "label": "CIN @ IND (Sat 1:30 PM PT)",
+      "day": "Sat",
+      "date": "2026-12-26",
+      "westgate": "CIN -7",
+      "market": "",
+      "our": "CIN -8.3",
+      "gap": 1.2,
+      "edge": 1.2,
+      "tier": "Card",
+      "pick": "CIN -7",
+      "predicted_score": "CIN 31, IND 23",
+      "note": "Edge 1.3, down from 2.7 Tuesday after QB Burrow was limited Wednesday (ribs). Burrow is expected to play Saturday; if the Burrow charge is removed the edge is about 2.3."
+    },
+    {
+      "game": "WAS@MIN",
+      "label": "WAS @ MIN (Sat 5:00 PM PT)",
+      "day": "Sat",
+      "date": "2026-12-26",
+      "westgate": "MIN -7",
+      "market": "",
+      "our": "MIN -7.0",
+      "gap": 0.0,
+      "edge": 0.0,
+      "tier": "Card",
+      "pick": "WAS +7",
+      "predicted_score": "WAS 18, MIN 24",
+      "note": "Coin flip (edge 0.0). Several WAS players limited Wednesday."
+    },
+    {
+      "game": "TB@ATL",
+      "label": "TB @ ATL (Sun 10:00 AM PT)",
+      "day": "Sun",
+      "date": "2026-12-27",
+      "westgate": "TB -3",
+      "market": "",
+      "our": "TB -1.8",
+      "gap": 1.2,
+      "edge": 1.2,
+      "tier": "Card",
+      "pick": "ATL +3",
+      "predicted_score": "TB 22, ATL 20",
+      "note": "Edge 1.2 after TB placed OT Wirfs and NT Vea on IR. Just under the 1.5 pick line."
+    },
+    {
+      "game": "CAR@PIT",
+      "label": "CAR @ PIT (Sun 10:00 AM PT)",
+      "day": "Sun",
+      "date": "2026-12-27",
+      "westgate": "CAR -3",
+      "market": "",
+      "our": "PIT -0.2",
+      "gap": 3.2,
+      "edge": 3.2,
+      "tier": "Pick",
+      "pick": "PIT +3",
+      "predicted_score": "CAR 21, PIT 22",
+      "note": "Pick (edge 3.2). PIT starts rookie QB Will Howard in his first career start: backup/rookie QB side, never a Best Bet. PIT placed DT Benton on IR."
+    },
+    {
+      "game": "ARI@NO",
+      "label": "ARI @ NO (Sun 10:00 AM PT)",
+      "day": "Sun",
+      "date": "2026-12-27",
+      "westgate": "NO -6.5",
+      "market": "",
+      "our": "NO -9.9",
+      "gap": 3.4,
+      "edge": 3.4,
+      "tier": "Pick",
+      "pick": "NO -6.5",
+      "predicted_score": "ARI 17, NO 27",
+      "note": "Pick (edge 3.4). NO starts backup QB Spencer Rattler (Shough out): backup QB side, never a Best Bet."
+    },
+    {
+      "game": "CLE@BAL",
+      "label": "CLE @ BAL (Sun 10:00 AM PT)",
+      "day": "Sun",
+      "date": "2026-12-27",
+      "westgate": "BAL -2.5",
+      "market": "",
+      "our": "BAL -4.7",
+      "gap": 2.2,
+      "edge": 2.2,
+      "tier": "Pick",
+      "pick": "BAL -2.5",
+      "predicted_score": "CLE 18, BAL 23",
+      "note": "Pick (edge 2.2). Westgate BAL -2.5 (Tuesday market -3). BAL S Hamilton, CB Humphrey and DL Campbell did not practice Wednesday."
+    },
+    {
+      "game": "LAC@MIA",
+      "label": "LAC @ MIA (Sun 10:00 AM PT)",
+      "day": "Sun",
+      "date": "2026-12-27",
+      "westgate": "LAC -4",
+      "market": "",
+      "our": "LAC -3.0",
+      "gap": 1.0,
+      "edge": 1.0,
+      "tier": "Card (model side only, never recommended)",
+      "pick": "MIA +4",
+      "predicted_score": "LAC 22, MIA 19",
+      "note": "Model side only, never recommended (standing rule: MIA never recommended). On the full card so every game has a side; not a Best Bet and not in the top 5. Edge 1.0.",
+      "model_only": true
+    },
+    {
+      "game": "NE@NYJ",
+      "label": "NE @ NYJ (Sun 10:00 AM PT)",
+      "day": "Sun",
+      "date": "2026-12-27",
+      "westgate": "NYJ -1.5",
+      "market": "",
+      "our": "NYJ -1.6",
+      "gap": 0.1,
+      "edge": 0.1,
+      "tier": "Card",
+      "pick": "NYJ -1.5",
+      "predicted_score": "NE 20, NYJ 22",
+      "note": "Coin flip (edge 0.1). Side changed from NE +1.5 (Wednesday AI board) to NYJ -1.5 after Wednesday's practice report (NE QB DeVito and OT Moses limited)."
+    },
+    {
+      "game": "TEN@LV",
+      "label": "TEN @ LV (Sun 1:05 PM PT)",
+      "day": "Sun",
+      "date": "2026-12-27",
+      "westgate": "LV -3",
+      "market": "",
+      "our": "LV -3.4",
+      "gap": 0.4,
+      "edge": 0.4,
+      "tier": "Card",
+      "pick": "LV -3",
+      "predicted_score": "TEN 24, LV 28",
+      "note": "Coin flip (edge 0.4). LV DE Crosby did not practice Wednesday."
+    },
+    {
+      "game": "SF@KC",
+      "label": "SF @ KC (Sun 1:25 PM PT)",
+      "day": "Sun",
+      "date": "2026-12-27",
+      "westgate": "SF -3",
+      "market": "",
+      "our": "KC -3.0",
+      "gap": 6.0,
+      "edge": 6.0,
+      "tier": "Best Bet",
+      "pick": "KC +3",
+      "predicted_score": "SF 22, KC 26",
+      "note": "Best Bet (edge 6.0). Market rating and efficiency signals agree. SF had a heavy Wednesday did-not-practice list (WR Evans, WR Samuel, G Puni, CB Lenoir) and KC C Creed Humphrey did not practice."
+    },
+    {
+      "game": "JAX@DAL",
+      "label": "JAX @ DAL (SNF, Sun 5:20 PM PT)",
+      "day": "Sun",
+      "date": "2026-12-27",
+      "westgate": "JAX -3.5",
+      "market": "",
+      "our": "JAX -0.6",
+      "gap": 3.0,
+      "edge": 3.0,
+      "tier": "Card (model side only, never recommended)",
+      "pick": "DAL +3.5",
+      "predicted_score": "JAX 28, DAL 27",
+      "note": "Model side only, never recommended; kept on the full card so every game has a side, excluded from Best Bets and the top 5. Edge 3.0, down from 4.9 Tuesday after JAX QB Lawrence practiced fully Wednesday.",
+      "model_only": true
+    },
+    {
+      "game": "NYG@DET",
+      "label": "NYG @ DET (MNF, Mon 5:15 PM PT)",
+      "day": "Mon",
+      "date": "2026-12-28",
+      "westgate": "DET -5.5",
+      "market": "",
+      "our": "DET -5.5",
+      "gap": 0.1,
+      "edge": 0.1,
+      "tier": "Card",
+      "pick": "NYG +5.5",
+      "predicted_score": "NYG 23, DET 28",
+      "note": "Coin flip (edge 0.1). MNF. NYG/DET injury reports not posted yet."
+    }
+  ],
+  "missing": [
+    "Wednesday-night injury update uses the official NFL.com Week 16 injury report (HOU/PHI final Thursday statuses; Wednesday practice for Friday, Saturday and Sunday teams) plus public news. NYG/DET (MNF) reports not posted yet; TB/ATL Wednesday reports not posted on NFL.com. Not a fully reconciled rerun.",
+    "The Tuesday Dec 22 board was provisional against Tuesday market numbers. This Wednesday-night card is the card of record on the Westgate Week 16 sheet.",
+    "One Best Bet: KC +3. Picks: NO -6.5, PIT +3, BAL -2.5, SEA -3.5.",
+    "MIA +4 and DAL +3.5 are model side only, never recommended. They stay on the full card and are not Best Bets or top 5.",
+    "Tiers are confidence labels, not proven probabilities. Entertainment only, not betting advice.",
+    "Week 15 stays the Thursday Dec 17 card of record, final 10-6-0. Saturday Week 15 side and tier notes stay off the graded rows.",
+    "Week 16 power rankings stay the Tuesday board already posted.",
+    "The Week 16 AI board stays its own board and is not graded from this card.",
+    "Week 4's 13 unpublished model sides stay off the record.",
+    "The Week 16 Short is https://www.youtube.com/shorts/0jJNacTcdY0. It is the published Wednesday-night card. It is not a line change. TikTok is not publicly viewable yet, so no TikTok link is shown."
+  ]
+}

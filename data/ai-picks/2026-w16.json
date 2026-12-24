@@ -17,7 +17,7 @@
     }
   ],
   "intro": "Same prompt, two of four AIs with usable picks (Gemini was region-blocked and Grok timed out twice), and us. Entertainment only. Graded at the Westgate line each side was asked.",
-  "prompt_note": "Asked Wednesday Dec 23, 2026 (sent 2:18 to 2:19 PM PT; ChatGPT finished 2:27 PM PT, Claude finished 2:50 PM PT) on the official Westgate SuperContest Week 16 selection sheet (PDF created Wed Dec 23, 9:42 AM PT). 16 games across Thu, Fri (Christmas Day), Sat, Sun and Mon; no byes, no neutral-site games. Partial board: only Claude and ChatGPT returned usable picks; Gemini was blocked by a regional availability notice and Grok timed out twice without returning text. Nothing was filled in for either missing AI. Vector's sides come from the Tuesday model update, checked against Wednesday afternoon injury news (not a fresh fully reconciled numerical run; notable Wednesday injury shifts on TB @ ATL and JAX @ DAL are noted without rewriting the Tuesday model run). Vector has KC +3 as its provisional Best Bet; PIT +3 and NO -6.5 are backup/rookie-QB sides (not eligible for Best Bet); DAL +3.5 and MIA +4 are model sides only, kept so every game has a side, and excluded from Best Bets and top 5. All 16 games are pending.",
+  "prompt_note": "Asked Wednesday Dec 23, 2026 (sent 2:18 to 2:19 PM PT; ChatGPT finished 2:27 PM PT, Claude finished 2:50 PM PT) on the official Westgate SuperContest Week 16 selection sheet (PDF created Wed Dec 23, 9:42 AM PT). 16 games across Thu, Fri (Christmas Day), Sat, Sun and Mon; no byes, no neutral-site games. Partial board: only Claude and ChatGPT returned usable picks; Gemini was blocked by a regional availability notice and Grok timed out twice without returning text. Nothing was filled in for either missing AI. Vector's sides are the Wednesday-night card of record on this sheet. Vector has KC +3 as its Best Bet; PIT +3 and NO -6.5 are backup/rookie-QB sides (not eligible for Best Bet); DAL +3.5 and MIA +4 are model sides only, kept so every game has a side, and excluded from Best Bets and top 5. All 16 games are pending.",
   "line_source": "Westgate SuperContest Week 16 selection sheet, Wednesday Dec 23, 2026 (PDF created 9:42 AM PT)",
   "line_label": "Westgate line",
   "score_source": "ESPN NFL scoreboard (https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?week=16&seasontype=2&dates=2026). Only games with status final are stored. No Week 16 finals stored yet.",
@@ -373,7 +373,7 @@
   ],
   "vector": {
     "name": "Super Agent Vector",
-    "received": "Wed Dec 23, 2026 (Tuesday model update, checked against Wednesday afternoon injury news, graded at the Westgate Week 16 sheet)",
+    "received": "Wed Dec 23, 2026 ~9:00 PM PT (Wednesday-night card of record, graded at the Westgate Week 16 sheet)",
     "sides": {
       "HOU@PHI": "HOU -7",
       "GB@CHI": "GB +3.5",
@@ -386,7 +386,7 @@
       "ARI@NO": "NO -6.5",
       "CLE@BAL": "BAL -2.5",
       "LAC@MIA": "MIA +4",
-      "NE@NYJ": "NE +1.5",
+      "NE@NYJ": "NYJ -1.5",
       "TEN@LV": "LV -3",
       "SF@KC": "KC +3",
       "JAX@DAL": "DAL +3.5",
@@ -444,7 +444,7 @@
         "game": "LAC@MIA"
       },
       {
-        "pick": "NE +1.5",
+        "pick": "NYJ -1.5",
         "game": "NE@NYJ"
       },
       {
@@ -464,15 +464,15 @@
         "game": "NYG@DET"
       }
     ],
-    "lean_label": "Every-game sides (provisional)",
+    "lean_label": "Every-game sides (Wednesday-night card)",
     "pick5": [
       "KC +3",
-      "PIT +3",
       "NO -6.5",
-      "HOU -7",
-      "CIN -7"
+      "PIT +3",
+      "BAL -2.5",
+      "SEA -3.5"
     ],
-    "pick5_label": "Provisional top 5 (KC +3 provisional Best Bet; DAL +3.5 and MIA +4 model sides only, excluded)"
+    "pick5_label": "Wednesday-night card top 5 (KC +3 Best Bet; DAL +3.5 and MIA +4 model sides only, excluded)"
   },
   "consensus": [
     "Split: HOU -7 (Claude) against PHI +7 (ChatGPT). Vector has HOU -7.",
@@ -486,7 +486,7 @@
     "Split: NO -6.5 (Claude) against ARI +6.5 (ChatGPT). Vector has NO -6.5.",
     "CLE +2.5: both AIs with usable picks. Vector has BAL -2.5.",
     "MIA +4: both AIs with usable picks. Vector has MIA +4.",
-    "NE +1.5: both AIs with usable picks. Vector has NE +1.5.",
+    "NE +1.5: both AIs with usable picks. Vector has NYJ -1.5.",
     "LV -3: both AIs with usable picks. Vector has LV -3.",
     "KC +3: both AIs with usable picks. Vector has KC +3.",
     "JAX -3.5: both AIs with usable picks. Vector has DAL +3.5.",
