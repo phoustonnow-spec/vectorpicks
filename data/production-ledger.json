@@ -965,6 +965,37 @@
         "The Week 15 AI board stays its own board and is not graded from this package",
         "Entertainment only, not betting advice"
       ]
+    },
+    {
+      "week": 16,
+      "season": 2026,
+      "published_at_pt": "2026-12-23",
+      "dedup_key": "2026-w16-wednesday-night-card",
+      "source": "Wednesday Dec 23, 2026 night Vector card at the Westgate SuperContest Week 16 selection sheet (official PDF created Wed Dec 23, 2026 9:42 AM PT; re-read Wed Dec 23 ~8:40 PM PT). Stamp Wed Dec 23, 2026 ~9:00 PM PT. Public YouTube Short https://www.youtube.com/shorts/0jJNacTcdY0. TikTok is not publicly viewable yet.",
+      "included": [
+        "Week 16 Wednesday-night Vector card, contest lines, a side on all 16 games",
+        "Best Bet KC +3; Thursday Card HOU -7; ranked top 5 KC +3, NO -6.5, PIT +3, BAL -2.5, SEA -3.5",
+        "MIA +4 and DAL +3.5 on the full card as model side only, never recommended",
+        "Week 16 tracker rows pending, not graded",
+        "Week 15 recap final 10-6-0, no Best Bets, Monday night NE 23, KC 20",
+        "Unofficial contest-leader recap from the Week 14 to Week 15 standings change",
+        "Week 16 YouTube Short",
+        "Week 16 power rankings kept from Tuesday"
+      ],
+      "public_video_ids": [
+        "0jJNacTcdY0"
+      ],
+      "never_embed": [
+        "cXnzFQPN7mE"
+      ],
+      "gaps": [
+        "TikTok is not publicly viewable yet, so no TikTok link is shown",
+        "Wednesday-night injury layer is not a fully reconciled rerun",
+        "MIA +4 and DAL +3.5 are model side only, never recommended",
+        "The Week 16 AI board stays its own board",
+        "Tracked-weeks W-L stays the Week 15 totals; Week 16 is pending",
+        "Entertainment only, not betting advice"
+      ]
     }
   ]
 }
