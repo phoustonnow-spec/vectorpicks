@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Check the live site after a merge. A local build is not a publish.
 
-Exit 0 only when https://www.vectorpicks.com serves the Wednesday Dec 23 night Week 16 card:
-all 16 games, Best Bet KC +3, Thursday Card HOU -7, Week 15 final 10-6-0,
-tracked weeks 14-12 / 22-28 / 34-38-3 / 71-79-3 with 16 Week 16 rows pending,
-the Week 16 Short first, earlier Shorts kept, the Week 16 AI board current, and the Week 15 AI board archived unchanged.
-The home date line is Thursday, Dec 24, 2026 PT.
+Exit 0 only when https://www.vectorpicks.com serves the Saturday Dec 26 Week 16 update:
+Saturday section separate from the Wednesday-night card, four Thursday/Friday grades,
+Week 16 2-2 to date, Week 15 final 10-6-0,
+tracked weeks 14-12 / 22-28 / 36-40-3 / 73-81-3 with 12 Week 16 rows pending,
+the Week 16 Saturday Short first, the Wednesday-night Short kept, the Week 16 AI board current, and the Week 15 AI board archived unchanged.
+The home date line is Saturday, Dec 26, 2026 PT.
 Exit 1 when production is still an older card or is missing a marker.
 
   python3 scripts/verify_live.py
@@ -31,7 +32,7 @@ LIVE_MARKERS = (
 )
 HOME_MARKERS = (
     "Week 16",
-    "Thursday, Dec 24, 2026 PT",
+    "Saturday, Dec 26, 2026 PT",
     "Wed Dec 23, 2026 ~9:00 PM PT",
     "HOU -7",
     "KC +3",
@@ -52,21 +53,28 @@ HOME_MARKERS = (
     "Unofficial",
     "14-12-0",
     "22-28-0",
-    "34-38-3",
-    "71-79-3",
+    "36-40-3",
+    "73-81-3",
     "+2u",
     "-6u",
     "-4u",
     "-8u",
-    "Week 16 pending: 16 (1 Best Bet, 15 Card)",
+    "Week 16 pending: 12 (1 Best Bet, 11 Card)",
+    "Saturday update (Dec 26, 2026)",
+    "Saturday update: Best Bet KC +3; Picks NO -6.5, PIT +3, LV -3, BAL -2.5, CIN -7",
+    "HOU 17, PHI 13",
+    "Wednesday-night card",
     "Tracked weeks",
-    "0jJNacTcdY0",
-    'data-yt="0jJNacTcdY0"',
-    "Week 16 NFL AI Picks: HOU -7 Thursday (HOU @ PHI) | Week 15 Recap 10-6 #Shorts",
+    "yyVF0iTj6NE",
+    'data-yt="yyVF0iTj6NE"',
+    "Week 16 Saturday Update: 2-2 Start, Best Bet KC +3 | Vector Picks #Shorts",
     "Entertainment only, not betting advice",
     "Entertainment and opinion only. Not betting advice.",
 )
 SHORTS_MARKERS = (
+    "yyVF0iTj6NE",
+    "youtube-nocookie.com/embed/yyVF0iTj6NE",
+    "Week 16 Saturday Update: 2-2 Start, Best Bet KC +3 | Vector Picks #Shorts",
     "0jJNacTcdY0",
     "youtube-nocookie.com/embed/0jJNacTcdY0",
     "Week 16 NFL AI Picks: HOU -7 Thursday (HOU @ PHI) | Week 15 Recap 10-6 #Shorts",
@@ -194,8 +202,12 @@ SHORTS_MARKERS = (
 CARD_MARKERS = (
     "Wed Dec 23, 2026 ~9:00 PM PT",
     "Wednesday Dec 23, 2026 night card of record",
+    "yyVF0iTj6NE",
+    "https://www.youtube.com/shorts/yyVF0iTj6NE",
     "0jJNacTcdY0",
     "https://www.youtube.com/shorts/0jJNacTcdY0",
+    "Saturday update (Dec 26, 2026)",
+    "Wednesday-night card",
     'id="card-as-of"',
     'id="tnf"',
     "HOU -7",
@@ -430,13 +442,17 @@ RECORD_MARKERS = (
     "NE +4.5",
     "Thu Dec 10, 2026 8:30 AM PT",
     "BIG LIB-1",
-    "&middot; 16 pending",
+    "&middot; 12 pending",
     "14-12-0",
     "22-28-0",
-    "34-38-3",
-    "71-79-3",
+    "36-40-3",
+    "73-81-3",
     "Week 15 final 10-6-0",
-    "Week 16 pending: 16 (1 Best Bet, 15 Card)",
+    "Week 16 pending: 12 (1 Best Bet, 11 Card)",
+    "HOU 17, PHI 13",
+    "GB 19, CHI 21",
+    "BUF 24, DEN 20",
+    "LAR 13, SEA 20",
     "NE 23, KC 20",
     "NE@KC",
     "SF@LAC",
@@ -590,12 +606,12 @@ def check(name, status, body, markers):
         or "Predicted score" not in card_table
     ):
         present.append("Week 16 Wednesday-night card table is incomplete")
-    if name == "homepage" and ('data-yt="0jJNacTcdY0"' not in body or 'data-yt="BQ5B6eK55KQ"' in body or 'data-yt="Px97aqAy3ng"' in body or 'data-yt="0Xcpz2yzVew"' in body):
-        present.append("home latest Short is not the Week 16 Short")
+    if name == "homepage" and ('data-yt="yyVF0iTj6NE"' not in body or 'data-yt="0jJNacTcdY0"' in body or 'data-yt="BQ5B6eK55KQ"' in body or 'data-yt="Px97aqAy3ng"' in body or 'data-yt="0Xcpz2yzVew"' in body):
+        present.append("home latest Short is not the Week 16 Saturday Short")
     if name == "card":
         hero = body.split('id="tnf"', 1)[0]
-        if "0jJNacTcdY0" not in hero or "Wed Dec 23, 2026 ~9:00 PM PT" not in hero:
-            present.append("Week 16 card is missing the Wednesday-night stamp or the Week 16 Short")
+        if "yyVF0iTj6NE" not in hero or "0jJNacTcdY0" not in hero or "Wed Dec 23, 2026 ~9:00 PM PT" not in hero:
+            present.append("Week 16 card is missing the Wednesday-night stamp or the Saturday Short")
     if name == "live" and ("Our Spread is the Week 16" not in body or "assets/live.js" not in body or "Week 16 has no card in the repo" in body):
         present.append("live board is not the Week 16 card")
     if name in ("homepage", "card", "live", "record") and (
