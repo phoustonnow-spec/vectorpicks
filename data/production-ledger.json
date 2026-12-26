@@ -996,6 +996,33 @@
         "Tracked-weeks W-L stays the Week 15 totals; Week 16 is pending",
         "Entertainment only, not betting advice"
       ]
+    },
+    {
+      "week": 16,
+      "season": 2026,
+      "published_at_pt": "2026-12-26",
+      "dedup_key": "2026-w16-saturday-site",
+      "source": "Saturday Dec 26, 2026 update. ESPN finals checked Sat Dec 26, 2026 9:26 AM PT. Contest lines stay the Week 16 selection sheet. Saturday sides are a separate note and are not folded into the graded rows. Public YouTube Short https://www.youtube.com/shorts/yyVF0iTj6NE.",
+      "included": [
+        "Week 16 Thursday/Friday grades at the Wednesday-night picks: HOU -7 loss, GB +3.5 win, DEN +3 loss, SEA -3.5 win",
+        "Saturday update section, separate from the Wednesday-night card",
+        "Week 16 Saturday YouTube Short",
+        "Wednesday-night YouTube Short kept"
+      ],
+      "public_video_ids": [
+        "yyVF0iTj6NE"
+      ],
+      "never_embed": [
+        "cXnzFQPN7mE"
+      ],
+      "gaps": [
+        "12 Week 16 games are still pending",
+        "Saturday card is not folded into the graded rows",
+        "JAX @ DAL and NYG @ DET Saturday Our Spreads were not in the recovered public JSON",
+        "MIA +4 and DAL +3.5 are model side only, never recommended",
+        "The AI board stays its own board and is not graded here",
+        "Entertainment only, not betting advice"
+      ]
     }
   ]
 }

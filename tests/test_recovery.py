@@ -98,19 +98,24 @@ def test_built_pages():
     assert "Wed Dec 23, 2026 ~9:00 PM PT" in home
     assert "{{YOUTUBE_SHORT_URL}}" not in home and "{{TIKTOK_URL}}" not in home
     box = home.split('class="panel record-box"', 1)[1].split("</section>", 1)[0]
-    assert "14-12-0" in box and "22-28-0" in box and "34-38-3" in box and "71-79-3" in box
+    assert "14-12-0" in box and "22-28-0" in box and "36-40-3" in box and "73-81-3" in box
+    assert "34-38-3" not in box and "71-79-3" not in box
     assert "25-32-3" not in box and "62-73-3" not in box
     assert "24-32-3" not in box and "61-73-3" not in box
     assert "+2u" in box and "-6u" in box and "-4u" in box and "-8u" in box
     assert "-7u" not in box and "-11u" not in box
-    assert "&middot; 1 pending" in box and "&middot; 15 pending" in box and "&middot; 16 pending" in box
-    assert "Week 16 pending: 16 (1 Best Bet, 15 Card)" in home
+    assert "&middot; 1 pending" in box and "&middot; 11 pending" in box and "&middot; 12 pending" in box
+    assert "Week 16 pending: 12 (1 Best Bet, 11 Card)" in home
+    assert "Saturday update (Dec 26, 2026)" in home
+    assert "Saturday update: Best Bet KC +3; Picks NO -6.5, PIT +3, LV -3, BAL -2.5, CIN -7" in home
+    assert "HOU 17, PHI 13" in home
     assert "Vector power rankings entering Week 15" not in home
     assert "Vector power rankings entering Week 14" not in home
     assert "Vector power rankings entering Week 13" not in home
     shorts = open(os.path.join(root, "shorts.html"), encoding="utf-8").read()
-    assert "0jJNacTcdY0" in home and 'data-yt="0jJNacTcdY0"' in home
-    assert "Week 16 NFL AI Picks: HOU -7 Thursday (HOU @ PHI) | Week 15 Recap 10-6 #Shorts" in home
+    assert "yyVF0iTj6NE" in home and 'data-yt="yyVF0iTj6NE"' in home
+    assert "Week 16 Saturday Update: 2-2 Start, Best Bet KC +3 | Vector Picks #Shorts" in home
+    assert 'data-yt="0jJNacTcdY0"' not in home
     assert 'data-yt="BQ5B6eK55KQ"' not in home and 'data-yt="Px97aqAy3ng"' not in home and 'data-yt="0Xcpz2yzVew"' not in home
     assert "tiktok.com" not in home.lower()
     assert 'data-yt="5N802Ns-7fI"' not in home and 'data-yt="YyUakGWw4LM"' not in home and 'data-yt="Mpd8tQDqli0"' not in home and 'data-yt="LsvJ61LLLmY"' not in home
@@ -122,6 +127,9 @@ def test_built_pages():
     assert "Entertainment only, not betting advice" in home
     assert "MATTLEGEND27-1 34-16" in shorts and "RJ551155-3 33-17" in shorts and "TB +7 (4 of 5)" in shorts
     assert "Contest-leader rows are not Vector picks" in shorts
+    assert "yyVF0iTj6NE" in shorts and shorts.find("yyVF0iTj6NE") < shorts.find("0jJNacTcdY0")
+    assert "youtube-nocookie.com/embed/yyVF0iTj6NE" in shorts
+    assert "Week 16 Saturday Update: 2-2 Start, Best Bet KC +3 | Vector Picks #Shorts" in shorts
     assert "0jJNacTcdY0" in shorts and shorts.find("0jJNacTcdY0") < shorts.find("BQ5B6eK55KQ")
     assert "youtube-nocookie.com/embed/0jJNacTcdY0" in shorts
     assert "Week 16 NFL AI Picks: HOU -7 Thursday (HOU @ PHI) | Week 15 Recap 10-6 #Shorts" in shorts
@@ -155,7 +163,10 @@ def test_built_pages():
     for bad in ("spread", "odds", "vegas", "westgate", "best bet", "21+"):
         assert bad not in pred_card.lower()
     assert "Mpd8tQDqli0" not in card
+    assert "https://www.youtube.com/shorts/yyVF0iTj6NE" in card
     assert "https://www.youtube.com/shorts/0jJNacTcdY0" in card
+    assert "Saturday update (Dec 26, 2026)" in card
+    assert "Wednesday-night card" in card
     assert "Saturday update (Dec 19, 2026)" not in card
     w13_card = open(os.path.join(root, "card-2026-w13.html"), encoding="utf-8").read()
     assert "5N802Ns-7fI" in w13_card and "YyUakGWw4LM" in w13_card and "LsvJ61LLLmY" in w13_card
@@ -293,7 +304,7 @@ def test_built_pages():
     assert "Qd7DWqq_jy8" in hero and "aXnadwU-Z7U" not in hero
     assert "model side only, never recommended" in card
     hero = card.split('id="tnf"', 1)[0]
-    assert "Wed Dec 23, 2026 ~9:00 PM PT" in hero and "0jJNacTcdY0" in hero
+    assert "Wed Dec 23, 2026 ~9:00 PM PT" in hero and "yyVF0iTj6NE" in hero and "0jJNacTcdY0" in hero
     assert "BQ5B6eK55KQ" not in hero and "Px97aqAy3ng" not in hero
     assert "Unofficial" in card and "LAMBDA LAMBDA LAMBDA-1" in card
     assert "K7FP7elGkwE" in w14_card and "HIPPOBOY320-1 41-22-2" in w14_card and "45-17-3" in w14_card

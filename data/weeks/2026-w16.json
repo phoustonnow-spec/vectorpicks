@@ -388,5 +388,396 @@
     "The Week 16 AI board stays its own board and is not graded from this card.",
     "Week 4's 13 unpublished model sides stay off the record.",
     "The Week 16 Short is https://www.youtube.com/shorts/0jJNacTcdY0. It is the published Wednesday-night card. It is not a line change. TikTok is not publicly viewable yet, so no TikTok link is shown."
-  ]
+  ],
+  "saturday_update": {
+    "as_of": "Sat Dec 26, 2026 ~9:55 AM PT",
+    "title": "Saturday update (Dec 26, 2026)",
+    "folded_into_grades": false,
+    "latest_on_card": true,
+    "embed_on_card": true,
+    "preserve_label": true,
+    "prior_card": "Wednesday-night",
+    "prior_short_label": "Wednesday-night Short",
+    "line_of_record": "Westgate SuperContest Week 16 selection sheet (fixed contest lines; official PDF created Wed Dec 23, 2026 9:42 AM PT)",
+    "model_note": "Vector numbers: Wednesday-night model build with Friday final injury statuses applied player by player; only the injury layer changed. Monday's NYG @ DET uses Friday practice reports only (provisional). Every game has a side; no passes. Tiers are confidence labels, not proven probabilities.",
+    "disclaimer": "Entertainment only. Not betting advice. AI-generated voice and opinions.",
+    "early_results_source": "ESPN final scores, checked Sat Dec 26, 2026 ~9:26 AM PT",
+    "early_results": [
+      {
+        "game": "HOU @ PHI",
+        "final": "HOU 17, PHI 13",
+        "wednesday_pick": "HOU -7",
+        "tier": "Card",
+        "result": "LOSS"
+      },
+      {
+        "game": "GB @ CHI",
+        "final": "GB 19, CHI 21",
+        "wednesday_pick": "GB +3.5",
+        "tier": "Card",
+        "result": "WIN"
+      },
+      {
+        "game": "BUF @ DEN",
+        "final": "BUF 24, DEN 20",
+        "wednesday_pick": "DEN +3",
+        "tier": "Card",
+        "result": "LOSS"
+      },
+      {
+        "game": "LAR @ SEA",
+        "final": "LAR 13, SEA 20",
+        "wednesday_pick": "SEA -3.5",
+        "tier": "Pick",
+        "result": "WIN"
+      }
+    ],
+    "tnf_result": {
+      "game": "HOU @ PHI",
+      "final": "HOU 17, PHI 13",
+      "thursday_pick": "HOU -7",
+      "westgate": "HOU -7",
+      "tier": "Card",
+      "result": "LOSS",
+      "note": "HOU -7 won by 4.",
+      "source": "ESPN final score, checked Sat Dec 26, 2026 9:26 AM PT"
+    },
+    "best_bets": [
+      "KC +3 vs SF (edge 8.3)"
+    ],
+    "best_bets_heading": "Saturday update: Best Bet KC +3; Picks NO -6.5, PIT +3, LV -3, BAL -2.5, CIN -7",
+    "best_bets_note": "Best Bet: KC +3 vs SF (edge 8.3). NO -6.5 and PIT +3 are backup/rookie QB sides, never Best Bets.",
+    "picks": [
+      "NO -6.5 vs ARI (edge 3.1; NO starts backup QB Spencer Rattler, never a Best Bet)",
+      "PIT +3 vs CAR (edge 3.1; PIT starts rookie QB Will Howard, never a Best Bet)",
+      "LV -3 vs TEN (edge 2.4; new Pick)",
+      "BAL -2.5 vs CLE (edge 2.3)",
+      "CIN -7 at IND (edge 2.2; new Pick; Sat 1:30 PM PT)"
+    ],
+    "leans": [],
+    "leans_note": "No Leans this week.",
+    "top_plays": [
+      "KC +3",
+      "NO -6.5",
+      "PIT +3",
+      "LV -3",
+      "BAL -2.5"
+    ],
+    "model_only_not_recommended": [
+      "MIA +4 vs LAC (model side only, never recommended)",
+      "DAL +3.5 vs JAX (model side only, never recommended)"
+    ],
+    "card_columns": [
+      "game",
+      "kickoff",
+      "westgate_line",
+      "our_spread",
+      "pick",
+      "gap",
+      "tier",
+      "wednesday_pick",
+      "wednesday_tier",
+      "wednesday_gap",
+      "note"
+    ],
+    "card": [
+      [
+        "HOU @ PHI",
+        "HOU -7",
+        "HOU -8.5",
+        "HOU -7",
+        1.46,
+        "Card",
+        "HOU -7",
+        "Card",
+        1.46,
+        "FINAL HOU 17, PHI 13: LOSS",
+        "Thu 12/24 5:15 PM PT",
+        "LOSS",
+        "HOU 17, PHI 13"
+      ],
+      [
+        "GB @ CHI",
+        "CHI -3.5",
+        "CHI -2.9",
+        "GB +3.5",
+        0.56,
+        "Card",
+        "GB +3.5",
+        "Card",
+        0.56,
+        "FINAL GB 19, CHI 21: WIN",
+        "Fri 12/25 10:00 AM PT",
+        "WIN",
+        "GB 19, CHI 21"
+      ],
+      [
+        "BUF @ DEN",
+        "BUF -3",
+        "BUF -2.1",
+        "DEN +3",
+        0.86,
+        "Card",
+        "DEN +3",
+        "Card",
+        0.86,
+        "FINAL BUF 24, DEN 20: LOSS",
+        "Fri 12/25 1:30 PM PT",
+        "LOSS",
+        "BUF 24, DEN 20"
+      ],
+      [
+        "LAR @ SEA",
+        "SEA -3.5",
+        "SEA -5.5",
+        "SEA -3.5",
+        1.95,
+        "Pick",
+        "SEA -3.5",
+        "Pick",
+        1.95,
+        "FINAL LAR 13, SEA 20: WIN",
+        "Fri 12/25 5:15 PM PT",
+        "WIN",
+        "LAR 13, SEA 20"
+      ],
+      [
+        "CIN @ IND",
+        "CIN -7",
+        "CIN -9.2",
+        "CIN -7",
+        2.23,
+        "Pick",
+        "CIN -7",
+        "Card",
+        1.25,
+        "Tier Card -> Pick. Burrow cleared.",
+        "Sat 12/26 1:30 PM PT"
+      ],
+      [
+        "WAS @ MIN",
+        "MIN -7",
+        "MIN -6.9",
+        "WAS +7",
+        0.09,
+        "Card",
+        "WAS +7",
+        "Card",
+        0.01,
+        "Same side as Wednesday night.",
+        "Sat 12/26 5:00 PM PT"
+      ],
+      [
+        "TB @ ATL",
+        "TB -3",
+        "TB -2.0",
+        "ATL +3",
+        0.98,
+        "Card",
+        "ATL +3",
+        "Card",
+        1.2,
+        "Same side as Wednesday night.",
+        "Sun 12/27 10:00 AM PT"
+      ],
+      [
+        "CAR @ PIT",
+        "CAR -3",
+        "PIT -0.1",
+        "PIT +3",
+        3.06,
+        "Pick",
+        "PIT +3",
+        "Pick",
+        3.22,
+        "PIT starts rookie QB Will Howard: never a Best Bet.",
+        "Sun 12/27 10:00 AM PT"
+      ],
+      [
+        "ARI @ NO",
+        "NO -6.5",
+        "NO -9.6",
+        "NO -6.5",
+        3.1,
+        "Pick",
+        "NO -6.5",
+        "Pick",
+        3.37,
+        "NO starts backup QB Spencer Rattler: never a Best Bet.",
+        "Sun 12/27 10:00 AM PT"
+      ],
+      [
+        "CLE @ BAL",
+        "BAL -2.5",
+        "BAL -4.8",
+        "BAL -2.5",
+        2.33,
+        "Pick",
+        "BAL -2.5",
+        "Pick",
+        2.19,
+        "Same side as Wednesday night.",
+        "Sun 12/27 10:00 AM PT"
+      ],
+      [
+        "LAC @ MIA",
+        "LAC -4",
+        "LAC -3.8",
+        "MIA +4",
+        0.24,
+        "Card (model side only, never recommended)",
+        "MIA +4",
+        "Card (model side only, never recommended)",
+        0.98,
+        "Model side only, never recommended.",
+        "Sun 12/27 10:00 AM PT"
+      ],
+      [
+        "NE @ NYJ",
+        "NYJ -1.5",
+        "NYJ -1.6",
+        "NYJ -1.5",
+        0.05,
+        "Card",
+        "NYJ -1.5",
+        "Card",
+        0.05,
+        "Same side as Wednesday night.",
+        "Sun 12/27 10:00 AM PT"
+      ],
+      [
+        "TEN @ LV",
+        "LV -3",
+        "LV -5.4",
+        "LV -3",
+        2.35,
+        "Pick",
+        "LV -3",
+        "Card",
+        0.44,
+        "Tier Card -> Pick.",
+        "Sun 12/27 1:05 PM PT"
+      ],
+      [
+        "SF @ KC",
+        "SF -3",
+        "KC -5.3",
+        "KC +3",
+        8.3,
+        "Best Bet",
+        "KC +3",
+        "Best Bet",
+        5.99,
+        "Best Bet (edge 8.3). SF outs Evans, Samuel, Puni, Lenoir.",
+        "Sun 12/27 1:25 PM PT"
+      ],
+      [
+        "JAX @ DAL",
+        "JAX -3.5",
+        "JAX -0.6",
+        "DAL +3.5",
+        3.0,
+        "Card (model side only, never recommended)",
+        "DAL +3.5",
+        "Card (model side only, never recommended)",
+        2.95,
+        "Model side only, never recommended. Saturday Our Spread was not in the recovered public JSON after SF @ KC; this Saturday row keeps the Wednesday-night Our Spread and edge until that remainder is supplied. Lawrence cleared and starts.",
+        "SNF Sun 12/27 5:20 PM PT"
+      ],
+      [
+        "NYG @ DET",
+        "DET -5.5",
+        "DET -5.5",
+        "DET -5.5",
+        0.0,
+        "Card",
+        "NYG +5.5",
+        "Card",
+        0.05,
+        "DET -5.5 replaces NYG +5.5 (Monday night, provisional). Saturday Our Spread was not in the recovered public JSON after SF @ KC; this Saturday row keeps the Wednesday-night Our Spread. Edge 0.0 is the contest line against that Wednesday-night number, not a new Saturday model run.",
+        "MNF Mon 12/28 5:15 PM PT"
+      ]
+    ],
+    "changes": {
+      "side_changes": [
+        {
+          "game": "NYG @ DET",
+          "from": "NYG +5.5",
+          "to": "DET -5.5",
+          "tier": "Card",
+          "reason": "Monday night, provisional. Friday practice reports only. Wednesday-night pick stays NYG +5.5."
+        }
+      ],
+      "tier_changes": [
+        {
+          "game": "CIN @ IND",
+          "from": "Card",
+          "to": "Pick",
+          "reason": "Burrow cleared. Edge 2.2. Sat 1:30 PM PT."
+        },
+        {
+          "game": "TEN @ LV",
+          "from": "Card",
+          "to": "Pick",
+          "reason": "LV -3 moves up from Card to Pick. Edge 2.4."
+        }
+      ],
+      "note": "Wednesday-night card preserved unchanged. Graded results use the Wednesday-night picks. NYG +5.5 is the Wednesday-night pick; the Saturday section shows DET -5.5. Saturday side and tier changes are not folded into the graded rows."
+    },
+    "flags": [
+      "Best Bet: KC +3 vs SF (edge 8.3).",
+      "Picks: NO -6.5, PIT +3, LV -3 (new Pick), BAL -2.5, CIN -7 (new Pick).",
+      "DET -5.5 replaces NYG +5.5 (Monday night, provisional). NYG +5.5 stays the Wednesday-night pick.",
+      "CIN -7 Card -> Pick. LV -3 Card -> Pick.",
+      "MIA +4 and DAL +3.5 are model side only, never recommended. They are not Best Bets, Picks, top 5, or highlights.",
+      "NO -6.5 and PIT +3 are backup/rookie QB sides: never Best Bets.",
+      "Saturday kickoffs: CIN @ IND 1:30 PM PT, WAS @ MIN 5:00 PM PT.",
+      "Wednesday-night model build with Friday final injury statuses applied player by player; only the injury layer changed.",
+      "Tiers are confidence labels, not proven probabilities."
+    ],
+    "key_injuries_official": [
+      "SF outs: WR Evans, WR Samuel, G Puni, CB Lenoir",
+      "CIN QB Joe Burrow cleared",
+      "PIT TE Freiermuth downgraded to out",
+      "PIT QB Rudolph out; Will Howard starts",
+      "NO QB Shough out; Spencer Rattler starts",
+      "NE QB Maye out; DeVito expected to start",
+      "JAX QB Lawrence cleared and starts"
+    ],
+    "schedule_kickoffs_pt": {
+      "saturday": [
+        "CIN @ IND 1:30 PM PT",
+        "WAS @ MIN 5:00 PM PT"
+      ],
+      "sunday": [
+        "8 early games 10:00 AM PT",
+        "TEN @ LV 1:05 PM PT",
+        "SF @ KC 1:25 PM PT",
+        "JAX @ DAL 5:20 PM PT"
+      ],
+      "monday": [
+        "NYG @ DET 5:15 PM PT"
+      ]
+    },
+    "week_to_date": {
+      "graded": "4 of 16",
+      "full_card": "2-2-0",
+      "best_bets": "0-0",
+      "card": "1-2",
+      "picks": "1-0",
+      "leans": "0-0"
+    },
+    "season_tracker": {
+      "best_bets": "14-12-0",
+      "leans": "22-28-0",
+      "card_tier": "36-40-3",
+      "full_card": "73-81-3",
+      "note": "Weeks 3-16 through Friday; passes excluded; includes Week 5 Hold 1-0 and Provisional 0-1. 12 Week 16 rows pending. Graded at each row's posted contest line."
+    },
+    "video_url": "https://www.youtube.com/shorts/yyVF0iTj6NE",
+    "video_title": "Week 16 Saturday Update: 2-2 Start, Best Bet KC +3 | Vector Picks #Shorts",
+    "video_note": "Verified public YouTube Short on @VectorPicks, published Sat Dec 26, 2026.",
+    "prior_video_url": "https://www.youtube.com/shorts/0jJNacTcdY0",
+    "thursday_video_url": "https://www.youtube.com/shorts/0jJNacTcdY0"
+  }
 }

@@ -1,0 +1,50 @@
+{
+  "captured": "2026-12-26",
+  "timezone": "source times are ESPN competition timestamps; card dates stay the US game date",
+  "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?week=16&seasontype=2&dates=2026",
+  "note": "Fetched Sat Dec 26, 2026 9:26 AM PT. Four Week 16 games are final: HOU 17, PHI 13; GB 19, CHI 21; BUF 24, DEN 20; LAR 13, SEA 20. The other Week 16 games were still pregame and are not given scores here.",
+  "weeks": {
+    "16": [
+      {
+        "game": "HOU@PHI",
+        "away_abbr": "HOU",
+        "home_abbr": "PHI",
+        "away_score": 17,
+        "home_score": 13,
+        "state": "post",
+        "detail": "Final",
+        "final": "HOU 17, PHI 13"
+      },
+      {
+        "game": "GB@CHI",
+        "away_abbr": "GB",
+        "home_abbr": "CHI",
+        "away_score": 19,
+        "home_score": 21,
+        "state": "post",
+        "detail": "Final",
+        "final": "GB 19, CHI 21"
+      },
+      {
+        "game": "BUF@DEN",
+        "away_abbr": "BUF",
+        "home_abbr": "DEN",
+        "away_score": 24,
+        "home_score": 20,
+        "state": "post",
+        "detail": "Final",
+        "final": "BUF 24, DEN 20"
+      },
+      {
+        "game": "LAR@SEA",
+        "away_abbr": "LAR",
+        "home_abbr": "SEA",
+        "away_score": 13,
+        "home_score": 20,
+        "state": "post",
+        "detail": "Final",
+        "final": "LAR 13, SEA 20"
+      }
+    ]
+  }
+}
