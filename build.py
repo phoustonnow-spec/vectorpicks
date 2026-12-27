@@ -6991,7 +6991,16 @@ def validate_week16():
         "Wednesday-night card",
         "NYG +5.5",
         "DET -5.5",
+        "04Y_tiJnsbM",
+        "Week 16 Westgate SuperContest Top 5 Leaders",
+        "Steelers and Raiders on 3 of 5",
+        "NEOPOLITAN-1 (46-28-1)",
+        "PIT +3 and LV -3 (3 of 5 each)",
+        "Contest-leader rows are not Vector picks",
         "yyVF0iTj6NE",
+        "Also this week",
+        "https://www.youtube.com/shorts/yyVF0iTj6NE",
+        "https://www.youtube.com/shorts/0jJNacTcdY0",
         "Entertainment only, not betting advice.",
         "Westgate line",
         "Predicted score",
@@ -7056,6 +7065,25 @@ def validate_week16():
         raise SystemExit("weekly card is missing the Week 16 Saturday Short")
     if "0jJNacTcdY0" not in card:
         raise SystemExit("weekly card dropped the Wednesday-night Short")
+    hero = card.split('id="tnf"', 1)[0]
+    if "04Y_tiJnsbM" in hero or "BQ5B6eK55KQ" in hero:
+        raise SystemExit("Week 16 card hero is showing a Short other than the Saturday Short")
+    if "04Y_tiJnsbM" not in card or "NEOPOLITAN-1 (46-28-1)" not in card or "Contest-leader rows are not Vector picks" not in card:
+        raise SystemExit("Week 16 card is missing the leaders Short")
+    if 'data-yt="04Y_tiJnsbM"' not in home or 'data-yt="yyVF0iTj6NE"' in home or 'data-yt="0jJNacTcdY0"' in home or 'data-yt="BQ5B6eK55KQ"' in home:
+        raise SystemExit("home latest Short is not the Week 16 leaders Short")
+    short_panel = home.split('class="panel home-short"', 1)[1].split("</section>", 1)[0]
+    caption = short_panel.split('<p class="muted">', 1)[1].split("</p>", 1)[0]
+    if caption != "Week 16 Westgate SuperContest Top 5 Leaders | Steelers and Raiders on 3 of 5 #Shorts":
+        raise SystemExit("home Latest Short title is not the Week 16 leaders Short")
+    for bad in ("spread", "odds", "vegas", "best bet", "21+"):
+        if bad in caption.lower():
+            raise SystemExit(f"leaders Short title includes {bad}")
+    if "Also this week" not in short_panel or "https://www.youtube.com/shorts/yyVF0iTj6NE" not in short_panel or "https://www.youtube.com/shorts/0jJNacTcdY0" not in short_panel:
+        raise SystemExit("home dropped the Saturday Short or the Wednesday-night Short")
+    also = short_panel.split("Also this week", 1)[1]
+    if also.find("yyVF0iTj6NE") > also.find("0jJNacTcdY0"):
+        raise SystemExit("Also this week is not the Saturday Short, then the Wednesday-night Short")
     if "Saturday update (Dec 26, 2026)" not in card or "Wednesday-night card" not in card:
         raise SystemExit("weekly card is missing the Saturday update or the Wednesday-night card label")
     if "NYG +5.5" not in card.split('id="week-16-card-table"', 1)[-1]:
@@ -7182,23 +7210,76 @@ def validate_week16():
     sitemap = open(os.path.join(OUT, "sitemap.xml"), encoding="utf-8").read()
     if "https://www.vectorpicks.com/ai-picks-2026-w16.html" not in sitemap or "https://www.vectorpicks.com/card-2026-w16.html" not in sitemap:
         raise SystemExit("sitemap is missing a Week 16 archive")
-    for vid in ("yyVF0iTj6NE", "0jJNacTcdY0", "BQ5B6eK55KQ", "Px97aqAy3ng", "0Xcpz2yzVew", "K7FP7elGkwE", "b57SmSZGz0M", "ODVM4-DEcr4"):
+    for vid in ("04Y_tiJnsbM", "yyVF0iTj6NE", "0jJNacTcdY0", "BQ5B6eK55KQ", "Px97aqAy3ng", "0Xcpz2yzVew", "K7FP7elGkwE", "b57SmSZGz0M", "ODVM4-DEcr4"):
         if vid not in shorts:
             raise SystemExit(f"shorts page dropped {vid}")
+    if shorts.find("04Y_tiJnsbM") > shorts.find("yyVF0iTj6NE"):
+        raise SystemExit("Week 16 leaders Short is not ahead of the Saturday Short")
     if shorts.find("yyVF0iTj6NE") > shorts.find("0jJNacTcdY0"):
         raise SystemExit("Week 16 Saturday Short is not ahead of the Wednesday-night Short")
     if shorts.find("0jJNacTcdY0") > shorts.find("BQ5B6eK55KQ"):
         raise SystemExit("Week 16 Wednesday-night Short is not ahead of the Week 15 leaders Short")
     if "tiktok.com" in shorts.split("0jJNacTcdY0", 1)[-1].split("BQ5B6eK55KQ", 1)[0].lower():
         raise SystemExit("Week 16 Short block linked TikTok before the video is public")
+    for needle in (
+        "Week 16 Westgate SuperContest Top 5 Leaders",
+        "Steelers and Raiders on 3 of 5",
+        "NEOPOLITAN-1 (46-28-1)",
+        "LAMBDA LAMBDA LAMBDA-1 49-23-3",
+        "WAGS45-4 46-27-2",
+        "RIGGED NFL-1 46-27-2",
+        "PIT +3 and LV -3 (3 of 5 each)",
+        "BUF -3 (2 of 5, won Friday)",
+        "WAS 17-10",
+        "CHI 21-19",
+        "Sunday Nov 8, 2026 unofficial snapshot",
+    ):
+        if needle not in shorts:
+            raise SystemExit(f"shorts page is missing {needle}")
+    listed = json.load(open(os.path.join(DATA, "shorts.json")))["shorts"]
+    leaders_title_w16 = "Week 16 Westgate SuperContest Top 5 Leaders | Steelers and Raiders on 3 of 5 #Shorts"
+    if "04Y_tiJnsbM" not in (listed[0].get("youtube_url") or "") or listed[0].get("date") != "2026-12-27" or int(listed[0].get("week") or 0) != 16:
+        raise SystemExit("shorts.json does not lead with the Week 16 leaders Short")
+    if listed[0].get("title") != leaders_title_w16:
+        raise SystemExit("Week 16 leaders Short title does not match")
+    leaders_note_w16 = listed[0].get("note") or ""
+    for needle in (
+        "NEOPOLITAN-1 (46-28-1)",
+        "LAMBDA LAMBDA LAMBDA-1 49-23-3",
+        "HAWAIIAN HAMMAH-2 47-26-2",
+        "ALL NEVADA TRENDS-1 47-26-2",
+        "WAGS45-4 46-27-2",
+        "RIGGED NFL-1 46-27-2",
+        "PIT +3 and LV -3 (3 of 5 each)",
+        "CLE +2.5 and NYJ -1.5 (2 of 5 each)",
+        "Vector DEN +3, Card",
+        "Vector BAL -2.5, Pick",
+        "Contest-leader rows are not Vector picks",
+        "Entertainment only, not betting advice",
+    ):
+        if needle not in leaders_note_w16:
+            raise SystemExit(f"Week 16 leaders Short note is missing {needle}")
+    for bad in ("draftkings", "fanduel", "betmgm", "pff", "walter", "dr. bob", "dr bob", "unexpected points", "kevin cole", "sharp", "oddstrader", "splash", "bman"):
+        if bad in leaders_note_w16.lower() or bad in leaders_title_w16.lower():
+            raise SystemExit(f"Week 16 leaders Short names a source that stays off the site: {bad}")
+    if "yyVF0iTj6NE" not in (listed[1].get("youtube_url") or "") or listed[1].get("date") != "2026-12-26" or int(listed[1].get("week") or 0) != 16:
+        raise SystemExit("shorts.json Week 16 Saturday Short is not second")
+    if "0jJNacTcdY0" not in (listed[2].get("youtube_url") or "") or listed[2].get("date") != "2026-12-23" or int(listed[2].get("week") or 0) != 16:
+        raise SystemExit("shorts.json Week 16 Wednesday-night Short is not third")
+    if listed[0].get("date") <= listed[1].get("date"):
+        raise SystemExit("Week 16 leaders Short is not dated after the Saturday Short")
     sat = card16.get("saturday_update") or {}
     if sat.get("title") != "Saturday update (Dec 26, 2026)" or len(sat.get("card") or []) != 16:
         raise SystemExit("Week 16 Saturday update is missing or is not 16 rows")
     if "yyVF0iTj6NE" not in (sat.get("video_url") or ""):
         raise SystemExit("Week 16 Saturday Short is not yyVF0iTj6NE")
+    if sat.get("leaders_video_url") != listed[0].get("youtube_url") or sat.get("leaders_video_title") != leaders_title_w16:
+        raise SystemExit("Week 16 card is missing the leaders Short link")
+    if "NEOPOLITAN-1 (46-28-1)" not in (sat.get("leaders_video_note") or "") or "Contest-leader rows are not Vector picks" not in (sat.get("leaders_video_note") or "") or "Entertainment only, not betting advice" not in (sat.get("leaders_video_note") or ""):
+        raise SystemExit("Week 16 leaders note is missing the supplied records")
     if card16["games"][15]["pick"] != "NYG +5.5" or card16["games"][4]["tier"] != "Card":
         raise SystemExit("Wednesday-night card picks or tiers were rewritten")
-    print("OK week 16: Saturday update separate, 2-2 through Friday, Wednesday-night card unchanged, 12 pending, tracked 14-12 / 22-28 / 36-40-3 / 73-81-3")
+    print("OK week 16: leaders Short is first, Saturday update separate, 2-2 through Friday, Wednesday-night card unchanged, 12 pending, tracked 14-12 / 22-28 / 36-40-3 / 73-81-3")
 
 
 def validate_week14():

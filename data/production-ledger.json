@@ -1023,6 +1023,33 @@
         "The AI board stays its own board and is not graded here",
         "Entertainment only, not betting advice"
       ]
+    },
+    {
+      "week": 16,
+      "season": 2026,
+      "published_at_pt": "2026-12-27",
+      "dedup_key": "2026-w16-leaders-short",
+      "source": "Public YouTube Short https://www.youtube.com/shorts/04Y_tiJnsbM on Vector Picks. Leader records and Week 16 picks are the supplied Westgate contest-line figures through Week 15. No tie at the cut: the two entries tied for 4th (46-27-2) are both in the top five, and 6th place NEOPOLITAN-1 (46-28-1) is half a point back. Second place is a two-way tie at 47-26-2, and fourth place is a two-way tie at 46-27-2. No Sunday games were graded. Saturday games CIN at IND and WAS at MIN stay ungraded. The Saturday and Wednesday-night Shorts stay listed.",
+      "included": [
+        "Week 16 Westgate SuperContest Top 5 Leaders Short",
+        "Saturday YouTube Short kept",
+        "Wednesday-night YouTube Short kept"
+      ],
+      "public_video_ids": [
+        "04Y_tiJnsbM"
+      ],
+      "never_embed": [
+        "cXnzFQPN7mE"
+      ],
+      "gaps": [
+        "Contest-leader rows are not Vector picks and are not on the record",
+        "No Sunday games were graded from this Short",
+        "Saturday games CIN at IND and WAS at MIN stay ungraded",
+        "Week 16 to date stays 2-2-0 with 12 games pending",
+        "Shorts contest-leader block stays the Sunday Nov 8 unofficial snapshot",
+        "Saturday card is not folded into the graded rows",
+        "Entertainment only, not betting advice"
+      ]
     }
   ]
 }
