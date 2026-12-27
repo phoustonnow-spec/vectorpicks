@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Check the live site after a merge. A local build is not a publish.
 
-Exit 0 only when https://www.vectorpicks.com serves the Saturday Dec 26 Week 16 update:
+Exit 0 only when https://www.vectorpicks.com serves the Sunday Dec 27 Week 16 leaders Short:
 Saturday section separate from the Wednesday-night card, four Thursday/Friday grades,
 Week 16 2-2 to date, Week 15 final 10-6-0,
 tracked weeks 14-12 / 22-28 / 36-40-3 / 73-81-3 with 12 Week 16 rows pending,
-the Week 16 Saturday Short first, the Wednesday-night Short kept, the Week 16 AI board current, and the Week 15 AI board archived unchanged.
-The home date line is Saturday, Dec 26, 2026 PT.
+the Week 16 leaders Short first, the Saturday Short and the Wednesday-night Short kept, the Week 16 AI board current, and the Week 15 AI board archived unchanged.
+The home date line is Sunday, Dec 27, 2026 PT.
 Exit 1 when production is still an older card or is missing a marker.
 
   python3 scripts/verify_live.py
@@ -32,7 +32,7 @@ LIVE_MARKERS = (
 )
 HOME_MARKERS = (
     "Week 16",
-    "Saturday, Dec 26, 2026 PT",
+    "Sunday, Dec 27, 2026 PT",
     "Wed Dec 23, 2026 ~9:00 PM PT",
     "HOU -7",
     "KC +3",
@@ -65,13 +65,30 @@ HOME_MARKERS = (
     "HOU 17, PHI 13",
     "Wednesday-night card",
     "Tracked weeks",
+    "04Y_tiJnsbM",
+    'data-yt="04Y_tiJnsbM"',
+    "Week 16 Westgate SuperContest Top 5 Leaders",
+    "Steelers and Raiders on 3 of 5",
+    "NEOPOLITAN-1 (46-28-1)",
+    "PIT +3 and LV -3 (3 of 5 each)",
     "yyVF0iTj6NE",
-    'data-yt="yyVF0iTj6NE"',
     "Week 16 Saturday Update: 2-2 Start, Best Bet KC +3 | Vector Picks #Shorts",
     "Entertainment only, not betting advice",
     "Entertainment and opinion only. Not betting advice.",
 )
 SHORTS_MARKERS = (
+    "04Y_tiJnsbM",
+    "youtube-nocookie.com/embed/04Y_tiJnsbM",
+    "Week 16 Westgate SuperContest Top 5 Leaders",
+    "Steelers and Raiders on 3 of 5",
+    "NEOPOLITAN-1 (46-28-1)",
+    "LAMBDA LAMBDA LAMBDA-1 49-23-3",
+    "WAGS45-4 46-27-2",
+    "RIGGED NFL-1 46-27-2",
+    "PIT +3 and LV -3 (3 of 5 each)",
+    "BUF -3 (2 of 5, won Friday)",
+    "WAS 17-10",
+    "CHI 21-19",
     "yyVF0iTj6NE",
     "youtube-nocookie.com/embed/yyVF0iTj6NE",
     "Week 16 Saturday Update: 2-2 Start, Best Bet KC +3 | Vector Picks #Shorts",
@@ -206,6 +223,10 @@ CARD_MARKERS = (
     "https://www.youtube.com/shorts/yyVF0iTj6NE",
     "0jJNacTcdY0",
     "https://www.youtube.com/shorts/0jJNacTcdY0",
+    "04Y_tiJnsbM",
+    "https://www.youtube.com/shorts/04Y_tiJnsbM",
+    "NEOPOLITAN-1 (46-28-1)",
+    "Contest-leader rows are not Vector picks",
     "Saturday update (Dec 26, 2026)",
     "Wednesday-night card",
     'id="card-as-of"',
@@ -606,12 +627,12 @@ def check(name, status, body, markers):
         or "Predicted score" not in card_table
     ):
         present.append("Week 16 Wednesday-night card table is incomplete")
-    if name == "homepage" and ('data-yt="yyVF0iTj6NE"' not in body or 'data-yt="0jJNacTcdY0"' in body or 'data-yt="BQ5B6eK55KQ"' in body or 'data-yt="Px97aqAy3ng"' in body or 'data-yt="0Xcpz2yzVew"' in body):
-        present.append("home latest Short is not the Week 16 Saturday Short")
+    if name == "homepage" and ('data-yt="04Y_tiJnsbM"' not in body or 'data-yt="yyVF0iTj6NE"' in body or 'data-yt="0jJNacTcdY0"' in body or 'data-yt="BQ5B6eK55KQ"' in body or 'data-yt="Px97aqAy3ng"' in body or 'data-yt="0Xcpz2yzVew"' in body):
+        present.append("home latest Short is not the Week 16 leaders Short")
     if name == "card":
         hero = body.split('id="tnf"', 1)[0]
-        if "yyVF0iTj6NE" not in hero or "0jJNacTcdY0" not in hero or "Wed Dec 23, 2026 ~9:00 PM PT" not in hero:
-            present.append("Week 16 card is missing the Wednesday-night stamp or the Saturday Short")
+        if "yyVF0iTj6NE" not in hero or "0jJNacTcdY0" not in hero or "04Y_tiJnsbM" in hero or "Wed Dec 23, 2026 ~9:00 PM PT" not in hero or "04Y_tiJnsbM" not in body:
+            present.append("Week 16 card Shorts are not the Saturday Short in the hero plus the leaders Short")
     if name == "live" and ("Our Spread is the Week 16" not in body or "assets/live.js" not in body or "Week 16 has no card in the repo" in body):
         present.append("live board is not the Week 16 card")
     if name in ("homepage", "card", "live", "record") and (
@@ -686,7 +707,9 @@ def check(name, status, body, markers):
     if name == "week10-card" and ("Week 11" in body or "IND +12.5" in body or "WAS +6.5" in body or "LqjTjbZOWb4" in body or "aXnadwU-Z7U" in body):
         present.append("week 11 card leaked into the week 10 archive")
     order_bad = name == "shorts" and (
-        body.find("0jJNacTcdY0") > body.find("BQ5B6eK55KQ")
+        body.find("04Y_tiJnsbM") > body.find("yyVF0iTj6NE")
+        or body.find("yyVF0iTj6NE") > body.find("0jJNacTcdY0")
+        or body.find("0jJNacTcdY0") > body.find("BQ5B6eK55KQ")
         or body.find("BQ5B6eK55KQ") > body.find("Px97aqAy3ng")
         or body.find("Px97aqAy3ng") > body.find("0Xcpz2yzVew")
         or body.find("0Xcpz2yzVew") > body.find("K7FP7elGkwE")
