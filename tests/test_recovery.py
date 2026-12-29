@@ -39,6 +39,9 @@ def test_calendar():
     assert build.nfl_week(date(2026, 12, 21)) == 15
     assert build.nfl_week(date(2026, 12, 22)) == 16
     assert build.nfl_week(date(2026, 12, 24)) == 16
+    assert build.nfl_week(date(2026, 12, 28)) == 16
+    assert build.nfl_week(date(2026, 12, 29)) == 17
+    assert build.nfl_week(date(2026, 12, 31)) == 17
     assert build.nfl_week(date(2026, 11, 4)) == 9  # gap day belongs to the next week
     assert build.nfl_week(date(2026, 11, 2)) == 8
     assert build.nfl_week(date(2026, 10, 8)) == 5
@@ -77,41 +80,39 @@ def test_built_pages():
     ai = open(os.path.join(root, "ai-picks.html"), encoding="utf-8").read()
     card = open(os.path.join(root, "card.html"), encoding="utf-8").read()
     archive_card = open(os.path.join(root, "card-2026-w09.html"), encoding="utf-8").read()
-    assert build.nfl_week(build.today_pt()) == 16
-    assert "Week 16" in home and build.stamp_pt(build.today_pt()) in home
-    assert "Week 16 power rankings are posted. The Week 16 card is not." not in home
-    assert 'id="week-16-status"' not in home and 'id="rankings"' in home
-    assert "Week 16 card pending: the Westgate SuperContest Week 16 selection sheet was not posted as of Tue Dec 22, 2026 9:05 AM PT." not in home
-    assert "No Week 16 picks, edges, or line comparisons are published here." not in home
-    assert "The Week 16 card is not." not in home
-    assert "Vector power rankings entering Week 16 (2026)" in home
-    assert "movement vs. Week 15 Tuesday" in home
-    assert "HOU @ PHI" in home and "NYG @ DET" in home
-    assert "No byes in Week 16." in home
+    assert build.nfl_week(build.today_pt()) == 17
+    assert "Week 17" in home and build.stamp_pt(build.today_pt()) in home
+    assert "Week 17 power rankings are posted. The Week 17 card is not." in home
+    assert 'id="week-17-status"' in home and 'id="rankings"' in home
+    assert "Week 17 card pending: the Week 17 contest selection sheet was not posted as of Tue Dec 29, 2026 morning PT." in home
+    assert "No Week 17 picks, edges, or line comparisons" in home
+    assert "Vector power rankings entering Week 17 (2026)" in home
+    assert "movement vs. Week 16 Tuesday" in home
+    assert "BAL @ CIN (Thu Dec 31, 5:15 PM PT)" in home and "HOU @ GB (Mon Jan 4, 5:15 PM PT)" in home
+    assert "No byes in Week 17." in home
+    assert 'id="week-16-final"' in home
     assert "HOU -7" in home and "KC +3" in home and "Best Bet" in home
-    assert "NO \u22126.5" in home and "PIT +3" in home and "BAL \u22122.5" in home and "SEA \u22123.5" in home
     assert "model side only, never recommended" in home
     assert "MIA +4" in home and "DAL +3.5" in home
-    assert "Week 15 final 10-6-0 (no Best Bets)" in home
-    assert "NE 23, KC 20" in home and "NE +10.5 won" in home
-    assert "Unofficial" in home
-    assert "Wed Dec 23, 2026 ~9:00 PM PT" in home
+    assert "Week 16 final 10-6-0 (Best Bets 1-0-0, Leans 0-0-0, Card 9-6-0)." in home
+    assert "NYG 10, DET 17" in home and "NYG +5.5 lost" in home
+    assert "11-5-0" in home
+    assert "Wednesday Dec 23, 2026 night card of record" in home
     assert "{{YOUTUBE_SHORT_URL}}" not in home and "{{TIKTOK_URL}}" not in home
     box = home.split('class="panel record-box"', 1)[1].split("</section>", 1)[0]
-    assert "14-12-0" in box and "22-28-0" in box and "36-40-3" in box and "73-81-3" in box
+    assert "15-12-0" in box and "22-28-0" in box and "43-44-3" in box and "81-85-3" in box
+    assert "14-12-0" not in box and "36-40-3" not in box and "73-81-3" not in box
     assert "34-38-3" not in box and "71-79-3" not in box
-    assert "25-32-3" not in box and "62-73-3" not in box
-    assert "24-32-3" not in box and "61-73-3" not in box
-    assert "+2u" in box and "-6u" in box and "-4u" in box and "-8u" in box
-    assert "-7u" not in box and "-11u" not in box
-    assert "&middot; 1 pending" in box and "&middot; 11 pending" in box and "&middot; 12 pending" in box
-    assert "Week 16 pending: 12 (1 Best Bet, 11 Card)" in home
+    assert "+3u" in box and "-6u" in box and "-1u" in box and "-4u" in box
+    assert "-8u" not in box and "+2u" not in box
+    assert "&middot; 0 pending" in box
+    assert "Week 16 pending:" not in home
     assert "Saturday update (Dec 26, 2026)" in home
     assert "Saturday update: Best Bet KC +3; Picks NO -6.5, PIT +3, LV -3, BAL -2.5, CIN -7" in home
-    assert "HOU 17, PHI 13" in home
+    assert "HOU 17, PHI 13" in home and "SF 9, KC 20" in home
+    assert "Vector power rankings entering Week 16" not in home
     assert "Vector power rankings entering Week 15" not in home
     assert "Vector power rankings entering Week 14" not in home
-    assert "Vector power rankings entering Week 13" not in home
     shorts = open(os.path.join(root, "shorts.html"), encoding="utf-8").read()
     assert "04Y_tiJnsbM" in home and 'data-yt="04Y_tiJnsbM"' in home
     assert "Week 16 Westgate SuperContest Top 5 Leaders | Steelers and Raiders on 3 of 5 #Shorts" in home
@@ -239,12 +240,13 @@ def test_built_pages():
     assert "Week 10 Saturday update (Nov 14, 2026)" in w10_card
     assert "WAS 24, NYG 21" in w10_card and "WAS +0.3" in w10_card
     assert "Week 11" not in w10_card and "IND +12.5" not in w10_card and "WAS +6.5" not in w10_card and "LqjTjbZOWb4" not in w10_card and "aXnadwU-Z7U" not in w10_card
-    assert "Week 16 card pending: the Westgate SuperContest Week 16 selection sheet was not posted as of Tue Dec 22, 2026 9:05 AM PT." not in card
-    assert "The Week 16 card is not." not in card
+    assert "Week 17 card pending: the Week 17 contest selection sheet was not posted as of Tue Dec 29, 2026 morning PT." in card
+    assert "The Week 17 card is not." not in card
     assert "Wed Dec 23, 2026 ~9:00 PM PT" in card
     assert 'id="tnf"' in card and "HOU -7" in card and "HOU @ PHI" in card
     assert "KC +3" in card and "Best Bet" in card
     assert "model side only, never recommended" in card
+    assert "Week 16 final 10-6-0" in card
     assert "Week 13 card pending" not in card and "No Week 13 picks, edges, or line comparisons" not in card
     assert "Week 13 to date" not in card and "13 games pending" not in card
     assert "Week 12 card pending" not in card and "No Week 12 picks, edges, or line comparisons" not in card
@@ -256,10 +258,16 @@ def test_built_pages():
     assert "KC +3" in kc_row and "Best Bet" in kc_row and "6.0" in kc_row
     nyj_row = card_table.split("NE @ NYJ", 1)[-1].split("</tr>", 1)[0]
     assert "NYJ \u22121.5" in nyj_row
+    nyg_row = card_table.split("NYG @ DET", 1)[-1].split("</tr>", 1)[0]
+    assert "NYG +5.5" in nyg_row
     mia_row = card_table.split("LAC @ MIA", 1)[-1].split("</tr>", 1)[0]
     dal_row = card_table.split("JAX @ DAL", 1)[-1].split("</tr>", 1)[0]
     assert "model side only, never recommended" in mia_row and "model side only, never recommended" in dal_row
     assert "Week 15 final 10-6-0 (no Best Bets)" in card
+    w16_card = open(os.path.join(root, "card-2026-w16.html"), encoding="utf-8").read()
+    assert "Wed Dec 23, 2026 ~9:00 PM PT" in w16_card and "Saturday update (Dec 26, 2026)" in w16_card
+    assert "NYG +5.5" in w16_card and "10-6-0" in w16_card and "NYG 10, DET 17" in w16_card
+    assert "Week 17" not in w16_card.split('id="tnf"', 1)[0]
     w15_card = open(os.path.join(root, "card-2026-w15.html"), encoding="utf-8").read()
     assert "Thu Dec 17, 2026 8:50 AM PT" in w15_card and "Saturday update (Dec 19, 2026)" in w15_card
     w15_table = w15_card.split("Full card: Market vs Our Spread", 1)[-1].split("</section>", 1)[0]
@@ -326,22 +334,10 @@ def test_built_pages():
     assert "LAMBDA LAMBDA LAMBDA-1" in w13_card and "41-16-3" in w13_card
     w11 = open(os.path.join(root, "ai-picks-2026-w11.html"), encoding="utf-8").read()
     assert "cXnzFQPN7mE" not in home + ai + card + shorts + archive + w11
-    assert "<title>AI Picks Week 16 2026 |" in ai
-    assert "AI Picks Week 16 pending" not in ai and "No sides were invented." not in ai
-    assert "Wed Dec 23, 2026" in ai and "Westgate SuperContest Week 16" in ai
-    assert "Partial board." in ai and "Gemini: No answer this week." in ai and "Grok: No answer this week." in ai
-    assert "currently supported in your country" in ai
-    assert "finish responding" in ai
-    assert "two of four AIs with usable picks" in ai and "2 chatbots who answered" in ai
-    assert "four chatbots" not in ai and "three of four AIs" not in ai
-    assert 'id="missing-gemini"' in ai and 'id="missing-grok"' in ai
-    assert "All 16 games are pending." in ai
-    assert "KC +3" in ai and "NYJ" in ai and "HOU @ PHI" in ai and "GB @ CHI" in ai
-    assert "Every-game sides (Wednesday-night card)" in ai
-    assert "Wednesday-night card top 5" in ai
-    assert "Every-game sides (provisional)" not in ai
-    assert "Fri 12/25" in ai
+    assert "AI Picks Week 17 pending" in ai
+    assert "No sides were invented." in ai
     assert "ai-picks-2026-w16.html" in ai and "ai-picks-2026-w15.html" in ai and "ai-picks-2026-w14.html" in ai
+    assert "Week 17 card pending: the Week 17 contest selection sheet was not posted as of Tue Dec 29, 2026 morning PT." in ai
     w16_ai = open(os.path.join(root, "ai-picks-2026-w16.html"), encoding="utf-8").read()
     assert "<title>AI Picks Week 16 2026 archive |" in w16_ai
     assert "Gemini: No answer this week." in w16_ai and "Grok: No answer this week." in w16_ai
