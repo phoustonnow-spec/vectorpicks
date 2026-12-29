@@ -9,7 +9,7 @@
   "line_provenance_note": "The Tuesday Dec 22 board was provisional against Tuesday market numbers because the Westgate Week 16 sheet was not posted yet. The official Westgate Week 16 sheet posted Wednesday morning. This Wednesday-night card is the Vector card of record for Week 16 on that sheet. Westgate differs from the Tuesday market numbers in a few games (CLE@BAL BAL -2.5, LAC@MIA LAC -4, TEN@LV LV -3, NYG@DET DET -5.5).",
   "market_source": "no separate market table on this Wednesday-night card (blank, not invented)",
   "hfa_note": "Home field is about 2 points, and 0 at a neutral site. Wednesday-night injury update uses the official NFL.com Week 16 injury report (HOU/PHI final Thursday statuses; Wednesday practice for Friday, Saturday and Sunday teams) plus public news. NYG/DET (MNF) reports not posted yet; TB/ATL Wednesday reports not posted on NFL.com.",
-  "update_note": "Wednesday Dec 23, 2026 night card of record. Every game has a side; no passes. One Best Bet: KC +3. Tiers are confidence labels, not proven probabilities. Thursday night HOU @ PHI; three Christmas games Friday (GB @ CHI 10:00 AM PT, BUF @ DEN 1:30 PM PT, LAR @ SEA 5:15 PM PT). No byes. Entertainment only, not betting advice.",
+  "update_note": "Wednesday Dec 23, 2026 night card of record. Every game has a side; no passes. One Best Bet: KC +3. Tiers are confidence labels, not proven probabilities. Thursday night HOU @ PHI; three Christmas games Friday (GB @ CHI 10:00 AM PT, BUF @ DEN 1:30 PM PT, LAR @ SEA 5:15 PM PT). No byes. Week 16 is complete: 16 of 16 graded, including Monday night NYG 10, DET 17. Entertainment only, not betting advice.",
   "video_url": "https://www.youtube.com/shorts/0jJNacTcdY0",
   "video_url_note": "Verified public YouTube Short on @VectorPicks, published Wed Dec 23, 2026. TikTok is not publicly viewable yet, so no TikTok link is shown.",
   "short": {
@@ -99,7 +99,7 @@
     ],
     "card_label": "Wednesday-night card",
     "best_bets_heading": "Wednesday-night card",
-    "best_bets_note": "One Best Bet: KC +3 (edge 6.0). Both model signals agree on KC.",
+    "best_bets_note": "One Best Bet: KC +3 (edge 6.0). Both model signals agree on KC. The only Week 16 Best Bet, KC +3 vs SF, won (SF 9, KC 20). No Leans.",
     "leans": [],
     "leans_note": "No Leans this week.",
     "picks": [
@@ -129,7 +129,8 @@
       "Picks: NO -6.5, PIT +3, BAL -2.5, SEA -3.5.",
       "MIA +4 and DAL +3.5 are model side only, never recommended. They stay on the full card and are not Best Bets or top 5.",
       "Tiers are confidence labels, not proven probabilities.",
-      "Entertainment only, not betting advice."
+      "Entertainment only, not betting advice.",
+      "Week 16 is complete: 16 of 16 graded, including Monday night NYG 10, DET 17."
     ],
     "passes": []
   },
@@ -389,7 +390,8 @@
     "Week 4's 13 unpublished model sides stay off the record.",
     "The Week 16 Short is https://www.youtube.com/shorts/0jJNacTcdY0. It is the published Wednesday-night card. It is not a line change. TikTok is not publicly viewable yet, so no TikTok link is shown.",
     "The Saturday Short is https://www.youtube.com/shorts/yyVF0iTj6NE. The Wednesday-night Short https://www.youtube.com/shorts/0jJNacTcdY0 stays listed. Neither Short is a line change.",
-    "The leaders Short is https://www.youtube.com/shorts/04Y_tiJnsbM. Contest-leader rows are not Vector picks. It is not a line change and it is not folded into the graded rows."
+    "The leaders Short is https://www.youtube.com/shorts/04Y_tiJnsbM. Contest-leader rows are not Vector picks. It is not a line change and it is not folded into the graded rows.",
+    "Week 16 is complete: 16 of 16 graded at the Wednesday-night card of record. Saturday results stay informational and are not added to the season record."
   ],
   "saturday_update": {
     "as_of": "Sat Dec 26, 2026 ~9:55 AM PT",
@@ -554,7 +556,9 @@
         "Card",
         1.25,
         "Tier Card -> Pick. Burrow cleared.",
-        "Sat 12/26 1:30 PM PT"
+        "Sat 12/26 1:30 PM PT",
+        "WIN",
+        "CIN 41, IND 23"
       ],
       [
         "WAS @ MIN",
@@ -567,7 +571,9 @@
         "Card",
         0.01,
         "Same side as Wednesday night.",
-        "Sat 12/26 5:00 PM PT"
+        "Sat 12/26 5:00 PM PT",
+        "WIN",
+        "WAS 17, MIN 10"
       ],
       [
         "TB @ ATL",
@@ -580,7 +586,9 @@
         "Card",
         1.2,
         "Same side as Wednesday night.",
-        "Sun 12/27 10:00 AM PT"
+        "Sun 12/27 10:00 AM PT",
+        "LOSS",
+        "TB 26, ATL 9"
       ],
       [
         "CAR @ PIT",
@@ -593,7 +601,9 @@
         "Pick",
         3.22,
         "PIT starts rookie QB Will Howard: never a Best Bet.",
-        "Sun 12/27 10:00 AM PT"
+        "Sun 12/27 10:00 AM PT",
+        "LOSS",
+        "CAR 16, PIT 6"
       ],
       [
         "ARI @ NO",
@@ -606,7 +616,9 @@
         "Pick",
         3.37,
         "NO starts backup QB Spencer Rattler: never a Best Bet.",
-        "Sun 12/27 10:00 AM PT"
+        "Sun 12/27 10:00 AM PT",
+        "WIN",
+        "ARI 16, NO 41"
       ],
       [
         "CLE @ BAL",
@@ -619,7 +631,9 @@
         "Pick",
         2.19,
         "Same side as Wednesday night.",
-        "Sun 12/27 10:00 AM PT"
+        "Sun 12/27 10:00 AM PT",
+        "WIN",
+        "CLE 20, BAL 23"
       ],
       [
         "LAC @ MIA",
@@ -632,7 +646,9 @@
         "Card (model side only, never recommended)",
         0.98,
         "Model side only, never recommended.",
-        "Sun 12/27 10:00 AM PT"
+        "Sun 12/27 10:00 AM PT",
+        "WIN",
+        "LAC 22, MIA 20"
       ],
       [
         "NE @ NYJ",
@@ -645,7 +661,9 @@
         "Card",
         0.05,
         "Same side as Wednesday night.",
-        "Sun 12/27 10:00 AM PT"
+        "Sun 12/27 10:00 AM PT",
+        "WIN",
+        "NE 0, NYJ 34"
       ],
       [
         "TEN @ LV",
@@ -658,7 +676,9 @@
         "Card",
         0.44,
         "Tier Card -> Pick.",
-        "Sun 12/27 1:05 PM PT"
+        "Sun 12/27 1:05 PM PT",
+        "WIN",
+        "TEN 10, LV 16"
       ],
       [
         "SF @ KC",
@@ -671,7 +691,9 @@
         "Best Bet",
         5.99,
         "Best Bet (edge 8.3). SF outs Evans, Samuel, Puni, Lenoir.",
-        "Sun 12/27 1:25 PM PT"
+        "Sun 12/27 1:25 PM PT",
+        "WIN",
+        "SF 9, KC 20"
       ],
       [
         "JAX @ DAL",
@@ -684,7 +706,9 @@
         "Card (model side only, never recommended)",
         2.95,
         "Model side only, never recommended. Saturday Our Spread was not in the recovered public JSON after SF @ KC; this Saturday row keeps the Wednesday-night Our Spread and edge until that remainder is supplied. Lawrence cleared and starts.",
-        "SNF Sun 12/27 5:20 PM PT"
+        "SNF Sun 12/27 5:20 PM PT",
+        "LOSS",
+        "JAX 30, DAL 24"
       ],
       [
         "NYG @ DET",
@@ -697,7 +721,9 @@
         "Card",
         0.05,
         "DET -5.5 replaces NYG +5.5 (Monday night, provisional). Saturday Our Spread was not in the recovered public JSON after SF @ KC; this Saturday row keeps the Wednesday-night Our Spread. Edge 0.0 is the contest line against that Wednesday-night number, not a new Saturday model run.",
-        "MNF Mon 12/28 5:15 PM PT"
+        "MNF Mon 12/28 5:15 PM PT",
+        "WIN",
+        "NYG 10, DET 17"
       ]
     ],
     "changes": {
@@ -707,7 +733,8 @@
           "from": "NYG +5.5",
           "to": "DET -5.5",
           "tier": "Card",
-          "reason": "Monday night, provisional. Friday practice reports only. Wednesday-night pick stays NYG +5.5."
+          "reason": "Monday night, provisional. Friday practice reports only. Wednesday-night pick stays NYG +5.5.",
+          "saturday_result": "WIN"
         }
       ],
       "tier_changes": [
@@ -724,7 +751,7 @@
           "reason": "LV -3 moves up from Card to Pick. Edge 2.4."
         }
       ],
-      "note": "Wednesday-night card preserved unchanged. Graded results use the Wednesday-night picks. NYG +5.5 is the Wednesday-night pick; the Saturday section shows DET -5.5. Saturday side and tier changes are not folded into the graded rows."
+      "note": "Wednesday-night card preserved unchanged. Graded results use the Wednesday-night picks. NYG +5.5 is the Wednesday-night pick; the Saturday section shows DET -5.5. Saturday side and tier changes are not folded into the graded rows. The Saturday update changed one side: NYG +5.5 (loss) to DET -5.5 (win). Applied, the Saturday card would be 11-5-0 vs the Wednesday night card of record 10-6-0. Not applied to the record."
     },
     "flags": [
       "Best Bet: KC +3 vs SF (edge 8.3).",
@@ -761,20 +788,12 @@
         "NYG @ DET 5:15 PM PT"
       ]
     },
-    "week_to_date": {
-      "graded": "4 of 16",
-      "full_card": "2-2-0",
-      "best_bets": "0-0",
-      "card": "1-2",
-      "picks": "1-0",
-      "leans": "0-0"
-    },
     "season_tracker": {
-      "best_bets": "14-12-0",
+      "best_bets": "15-12-0",
       "leans": "22-28-0",
-      "card_tier": "36-40-3",
-      "full_card": "73-81-3",
-      "note": "Weeks 3-16 through Friday; passes excluded; includes Week 5 Hold 1-0 and Provisional 0-1. 12 Week 16 rows pending. Graded at each row's posted contest line."
+      "card_tier": "43-44-3",
+      "full_card": "81-85-3",
+      "note": "Weeks 3-16 complete; passes excluded; includes Week 5 Hold 1-0 and Provisional 0-1. Graded at each row's posted contest line. Saturday results are informational and are not added to the season record."
     },
     "video_url": "https://www.youtube.com/shorts/yyVF0iTj6NE",
     "video_title": "Week 16 Saturday Update: 2-2 Start, Best Bet KC +3 | Vector Picks #Shorts",
@@ -783,6 +802,137 @@
     "thursday_video_url": "https://www.youtube.com/shorts/0jJNacTcdY0",
     "leaders_video_url": "https://www.youtube.com/shorts/04Y_tiJnsbM",
     "leaders_video_title": "Week 16 Westgate SuperContest Top 5 Leaders | Steelers and Raiders on 3 of 5 #Shorts",
-    "leaders_video_note": "Separate public Short, not a line change and not folded into the graded rows. Posted Sun Dec 27, 2026. Standings through Week 15. No tie at the cut: the two entries tied for 4th (46-27-2) are both in the top five, and 6th place NEOPOLITAN-1 (46-28-1) is half a point back. Second place is a two-way tie at 47-26-2, and fourth place is a two-way tie at 46-27-2. Top 5 SuperContest entries and their Week 16 picks at the Westgate SuperContest Week 16 contest lines. These contest-leader rows are not Vector picks. #1 LAMBDA LAMBDA LAMBDA-1 49-23-3: BUF -3 (won Friday, BUF 24-20), PIT +3, CLE +2.5, LV -3, DET -5.5. #2T HAWAIIAN HAMMAH-2 47-26-2: CHI -3.5 (lost Friday, CHI 21-19; Bears won by 2, short of 3.5), BUF -3 (won Friday, BUF 24-20), LAR +3.5 (lost Friday, LAR 13-20), CLE +2.5, SF -3. #2T ALL NEVADA TRENDS-1 47-26-2: PIT +3, NYJ -1.5, LV -3, KC +3, JAX -3.5. #4T WAGS45-4 46-27-2: DEN +3 (lost Friday, BUF 24-20), WAS +7 (won Saturday, WAS 17-10), ARI +6.5, MIA +4, LV -3. #4T RIGGED NFL-1 46-27-2: GB +3.5 (won Friday, GB 19-21; Packers covered), PIT +3, NYJ -1.5, TEN +3, NYG +5.5. Shared sides: PIT +3 and LV -3 (3 of 5 each); BUF -3 (2 of 5, won Friday), CLE +2.5 and NYJ -1.5 (2 of 5 each). No game has two or more leaders on each side. Opposite-side splits: BUF -3 (2) vs DEN +3 (1); CHI -3.5 (1) vs GB +3.5 (1); DET -5.5 (1) vs NYG +5.5 (1); SF -3 (1) vs KC +3 (1). Vs Vector's Saturday card (Westgate lines): Vector agrees on three of the five - PIT +3 (Pick), LV -3 (Pick), NYJ -1.5 (Card) - and goes the other way on BUF -3 (Vector DEN +3, Card, lost Friday, BUF 24-20) and CLE +2.5 (Vector BAL -2.5, Pick). Contest-leader rows are not Vector picks. Entertainment only, not betting advice."
-  }
+    "leaders_video_note": "Separate public Short, not a line change and not folded into the graded rows. Posted Sun Dec 27, 2026. Standings through Week 15. No tie at the cut: the two entries tied for 4th (46-27-2) are both in the top five, and 6th place NEOPOLITAN-1 (46-28-1) is half a point back. Second place is a two-way tie at 47-26-2, and fourth place is a two-way tie at 46-27-2. Top 5 SuperContest entries and their Week 16 picks at the Westgate SuperContest Week 16 contest lines. These contest-leader rows are not Vector picks. #1 LAMBDA LAMBDA LAMBDA-1 49-23-3: BUF -3 (won Friday, BUF 24-20), PIT +3, CLE +2.5, LV -3, DET -5.5. #2T HAWAIIAN HAMMAH-2 47-26-2: CHI -3.5 (lost Friday, CHI 21-19; Bears won by 2, short of 3.5), BUF -3 (won Friday, BUF 24-20), LAR +3.5 (lost Friday, LAR 13-20), CLE +2.5, SF -3. #2T ALL NEVADA TRENDS-1 47-26-2: PIT +3, NYJ -1.5, LV -3, KC +3, JAX -3.5. #4T WAGS45-4 46-27-2: DEN +3 (lost Friday, BUF 24-20), WAS +7 (won Saturday, WAS 17-10), ARI +6.5, MIA +4, LV -3. #4T RIGGED NFL-1 46-27-2: GB +3.5 (won Friday, GB 19-21; Packers covered), PIT +3, NYJ -1.5, TEN +3, NYG +5.5. Shared sides: PIT +3 and LV -3 (3 of 5 each); BUF -3 (2 of 5, won Friday), CLE +2.5 and NYJ -1.5 (2 of 5 each). No game has two or more leaders on each side. Opposite-side splits: BUF -3 (2) vs DEN +3 (1); CHI -3.5 (1) vs GB +3.5 (1); DET -5.5 (1) vs NYG +5.5 (1); SF -3 (1) vs KC +3 (1). Vs Vector's Saturday card (Westgate lines): Vector agrees on three of the five - PIT +3 (Pick), LV -3 (Pick), NYJ -1.5 (Card) - and goes the other way on BUF -3 (Vector DEN +3, Card, lost Friday, BUF 24-20) and CLE +2.5 (Vector BAL -2.5, Pick). Contest-leader rows are not Vector picks. Entertainment only, not betting advice.",
+    "saturday_results": [
+      {
+        "game": "HOU@PHI",
+        "saturday_pick": "HOU -7",
+        "saturday_tier": "Card",
+        "saturday_result": "LOSS",
+        "wednesday_pick": "HOU -7",
+        "side_change": false
+      },
+      {
+        "game": "GB@CHI",
+        "saturday_pick": "GB +3.5",
+        "saturday_tier": "Card",
+        "saturday_result": "WIN",
+        "wednesday_pick": "GB +3.5",
+        "side_change": false
+      },
+      {
+        "game": "BUF@DEN",
+        "saturday_pick": "DEN +3",
+        "saturday_tier": "Card",
+        "saturday_result": "LOSS",
+        "wednesday_pick": "DEN +3",
+        "side_change": false
+      },
+      {
+        "game": "LAR@SEA",
+        "saturday_pick": "SEA -3.5",
+        "saturday_tier": "Pick",
+        "saturday_result": "WIN",
+        "wednesday_pick": "SEA -3.5",
+        "side_change": false
+      },
+      {
+        "game": "CIN@IND",
+        "saturday_pick": "CIN -7",
+        "saturday_tier": "Pick",
+        "saturday_result": "WIN",
+        "wednesday_pick": "CIN -7",
+        "side_change": false
+      },
+      {
+        "game": "WAS@MIN",
+        "saturday_pick": "WAS +7",
+        "saturday_tier": "Card",
+        "saturday_result": "WIN",
+        "wednesday_pick": "WAS +7",
+        "side_change": false
+      },
+      {
+        "game": "TB@ATL",
+        "saturday_pick": "ATL +3",
+        "saturday_tier": "Card",
+        "saturday_result": "LOSS",
+        "wednesday_pick": "ATL +3",
+        "side_change": false
+      },
+      {
+        "game": "CAR@PIT",
+        "saturday_pick": "PIT +3",
+        "saturday_tier": "Pick",
+        "saturday_result": "LOSS",
+        "wednesday_pick": "PIT +3",
+        "side_change": false
+      },
+      {
+        "game": "ARI@NO",
+        "saturday_pick": "NO -6.5",
+        "saturday_tier": "Pick",
+        "saturday_result": "WIN",
+        "wednesday_pick": "NO -6.5",
+        "side_change": false
+      },
+      {
+        "game": "CLE@BAL",
+        "saturday_pick": "BAL -2.5",
+        "saturday_tier": "Pick",
+        "saturday_result": "WIN",
+        "wednesday_pick": "BAL -2.5",
+        "side_change": false
+      },
+      {
+        "game": "LAC@MIA",
+        "saturday_pick": "MIA +4",
+        "saturday_tier": "Card (model side only, never recommended)",
+        "saturday_result": "WIN",
+        "wednesday_pick": "MIA +4",
+        "side_change": false
+      },
+      {
+        "game": "NE@NYJ",
+        "saturday_pick": "NYJ -1.5",
+        "saturday_tier": "Card",
+        "saturday_result": "WIN",
+        "wednesday_pick": "NYJ -1.5",
+        "side_change": false
+      },
+      {
+        "game": "TEN@LV",
+        "saturday_pick": "LV -3",
+        "saturday_tier": "Pick",
+        "saturday_result": "WIN",
+        "wednesday_pick": "LV -3",
+        "side_change": false
+      },
+      {
+        "game": "SF@KC",
+        "saturday_pick": "KC +3",
+        "saturday_tier": "Best Bet",
+        "saturday_result": "WIN",
+        "wednesday_pick": "KC +3",
+        "side_change": false
+      },
+      {
+        "game": "JAX@DAL",
+        "saturday_pick": "DAL +3.5",
+        "saturday_tier": "Card (model side only, never recommended)",
+        "saturday_result": "LOSS",
+        "wednesday_pick": "DAL +3.5",
+        "side_change": false
+      },
+      {
+        "game": "NYG@DET",
+        "saturday_pick": "DET -5.5",
+        "saturday_tier": "Card",
+        "saturday_result": "WIN",
+        "wednesday_pick": "NYG +5.5",
+        "side_change": true
+      }
+    ]
+  },
+  "final_note": "Week 16 final 10-6-0 (Best Bets 1-0-0, Leans 0-0-0, Card 9-6-0). The only Week 16 Best Bet, KC +3 vs SF, won (SF 9, KC 20). No Leans. The Saturday update changed one side: NYG +5.5 (loss) to DET -5.5 (win). Applied, the Saturday card would be 11-5-0 vs the Wednesday night card of record 10-6-0. Not applied to the record. Graded rows stay the Wednesday-night card. Monday night is NYG 10, DET 17 (NYG +5.5 lost)."
 }

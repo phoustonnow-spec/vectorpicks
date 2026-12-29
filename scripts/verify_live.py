@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Check the live site after a merge. A local build is not a publish.
 
-Exit 0 only when https://www.vectorpicks.com serves the Sunday Dec 27 Week 16 leaders Short:
-Saturday section separate from the Wednesday-night card, four Thursday/Friday grades,
-Week 16 2-2 to date, Week 15 final 10-6-0,
-tracked weeks 14-12 / 22-28 / 36-40-3 / 73-81-3 with 12 Week 16 rows pending,
-the Week 16 leaders Short first, the Saturday Short and the Wednesday-night Short kept, the Week 16 AI board current, and the Week 15 AI board archived unchanged.
-The home date line is Sunday, Dec 27, 2026 PT.
+Exit 0 only when https://www.vectorpicks.com serves the Tuesday Dec 29 Week 17 package:
+Week 17 rankings posted, Week 17 card pending, Week 16 final 10-6-0,
+tracked weeks 15-12 / 22-28 / 43-44-3 / 81-85-3 with no Week 16 rows pending,
+the Week 16 leaders Short first, the Saturday Short and the Wednesday-night Short kept,
+the Week 16 AI board archived unchanged, and the Week 15 AI board archived unchanged.
+The home date line is Tuesday, Dec 29, 2026 PT.
 Exit 1 when production is still an older card or is missing a marker.
 
   python3 scripts/verify_live.py
@@ -26,40 +26,39 @@ W9_CARD_URL = "https://www.vectorpicks.com/card-2026-w09.html"
 W10_CARD_URL = "https://www.vectorpicks.com/card-2026-w10.html"
 LIVE_MARKERS = (
     "Live Board",
-    "Our Spread is the Week 16",
-    "assets/live.js",
+    "Week 17 has no card in the repo",
+    "Week 16 final",
     "Entertainment and opinion only",
 )
 HOME_MARKERS = (
-    "Week 16",
-    "Sunday, Dec 27, 2026 PT",
-    "Wed Dec 23, 2026 ~9:00 PM PT",
+    "Week 17",
+    "Tuesday, Dec 29, 2026 PT",
+    "Week 17 power rankings are posted. The Week 17 card is not.",
+    "Week 17 card pending: the Week 17 contest selection sheet was not posted as of Tue Dec 29, 2026 morning PT.",
     "HOU -7",
     "KC +3",
-    "NO \u22126.5",
-    "PIT +3",
-    "BAL \u22122.5",
-    "SEA \u22123.5",
     "model side only, never recommended",
-    "Vector power rankings entering Week 16 (2026)",
-    "movement vs. Week 15 Tuesday",
+    "Vector power rankings entering Week 17 (2026)",
+    "movement vs. Week 16 Tuesday",
     'id="rankings"',
-    "HOU @ PHI",
-    "NYG @ DET",
-    "No byes in Week 16.",
-    "Week 15 final 10-6-0 (no Best Bets)",
-    "NE 23, KC 20",
-    "NE +10.5 won",
-    "Unofficial",
-    "14-12-0",
+    'id="week-17-status"',
+    'id="week-16-final"',
+    "BAL @ CIN (Thu Dec 31, 5:15 PM PT)",
+    "HOU @ GB (Mon Jan 4, 5:15 PM PT)",
+    "No byes in Week 17.",
+    "Week 16 final 10-6-0 (Best Bets 1-0-0, Leans 0-0-0, Card 9-6-0).",
+    "NYG 10, DET 17",
+    "NYG +5.5 lost",
+    "SF 9, KC 20",
+    "11-5-0",
+    "15-12-0",
     "22-28-0",
-    "36-40-3",
-    "73-81-3",
-    "+2u",
+    "43-44-3",
+    "81-85-3",
+    "+3u",
     "-6u",
+    "-1u",
     "-4u",
-    "-8u",
-    "Week 16 pending: 12 (1 Best Bet, 11 Card)",
     "Saturday update (Dec 26, 2026)",
     "Saturday update: Best Bet KC +3; Picks NO -6.5, PIT +3, LV -3, BAL -2.5, CIN -7",
     "HOU 17, PHI 13",
@@ -217,8 +216,10 @@ SHORTS_MARKERS = (
     "BUF@MIN (Monday night) is Pending",
 )
 CARD_MARKERS = (
+    "Week 17 card pending: the Week 17 contest selection sheet was not posted as of Tue Dec 29, 2026 morning PT.",
     "Wed Dec 23, 2026 ~9:00 PM PT",
     "Wednesday Dec 23, 2026 night card of record",
+    "Week 16 final 10-6-0",
     "yyVF0iTj6NE",
     "https://www.youtube.com/shorts/yyVF0iTj6NE",
     "0jJNacTcdY0",
@@ -233,57 +234,25 @@ CARD_MARKERS = (
     'id="tnf"',
     "HOU -7",
     "HOU @ PHI",
-    "Thu Dec 24, 5:15 PM PT",
-    "HOU \u22127",
-    "Our Spread HOU \u22128.5",
-    "Edge 1.46",
     "KC +3",
     "Best Bet",
-    "NO \u22126.5",
-    "PIT +3",
-    "BAL \u22122.5",
-    "SEA \u22123.5",
     "NYJ \u22121.5",
+    "NYG +5.5",
     "MIA +4",
     "DAL +3.5",
     "model side only, never recommended",
     "Predicted score",
     "HOU 22, PHI 14",
     "SF 22, KC 26",
+    "NYG 10, DET 17",
     "Week 15 final 10-6-0 (no Best Bets)",
-    "NE 23, KC 20",
-    "Unofficial",
-    "Westgate SuperContest Week 16 selection sheet",
     "Entertainment only, not betting advice.",
     "LAMBDA LAMBDA LAMBDA-1",
 )
 AI_MARKERS = (
-    "AI Picks Week 16 2026 |",
-    "Wed Dec 23, 2026",
-    "Westgate line",
-    "Westgate SuperContest Week 16",
-    "Partial board.",
-    "Gemini, Grok did not answer. Nothing was filled in.",
-    "Gemini: No answer this week.",
-    "Grok: No answer this week.",
-    "currently supported in your country",
-    "finish responding",
-    "two of four AIs with usable picks",
-    "2 chatbots who answered",
-    "All 16 games are pending.",
-    "Claude vs ChatGPT (Gemini, Grok: no answer), plus Vector",
-    "Every-game sides (Wednesday-night card)",
-    "Wednesday-night card top 5 (KC +3 Best Bet; DAL +3.5 and MIA +4 model sides only, excluded)",
-    "KC +3",
-    "NO \u22126.5",
-    "PIT +3",
-    "BAL \u22122.5",
-    "SEA \u22123.5",
-    "NYJ \u22121.5",
-    "HOU @ PHI",
-    "GB @ CHI",
-    "Fri 12/25",
-    "Entertainment only.",
+    "AI Picks Week 17 pending",
+    "No sides were invented.",
+    "Week 17 card pending: the Week 17 contest selection sheet was not posted as of Tue Dec 29, 2026 morning PT.",
     "ai-picks-2026-w16.html",
     "ai-picks-2026-w15.html",
 )
@@ -325,8 +294,6 @@ AI_W15_ARCHIVE_MARKERS = (
     "SF @ LAC",
     "Entertainment only.",
     "ai-picks-2026-w15.html",
-    "ai-picks-2026-w14.html",
-    "game.html",
 )
 AI_W14_ARCHIVE_MARKERS = (
     "AI Picks Week 14 2026 archive",
@@ -462,27 +429,28 @@ RECORD_MARKERS = (
     "MIN@NE",
     "NE +4.5",
     "Thu Dec 10, 2026 8:30 AM PT",
-    "BIG LIB-1",
-    "&middot; 12 pending",
-    "14-12-0",
+    "&middot; 0 pending",
+    "15-12-0",
     "22-28-0",
-    "36-40-3",
-    "73-81-3",
-    "Week 15 final 10-6-0",
-    "Week 16 pending: 12 (1 Best Bet, 11 Card)",
+    "43-44-3",
+    "81-85-3",
+    "Week 15 final 10-6",
+    "Week 16 final 10-6",
     "HOU 17, PHI 13",
     "GB 19, CHI 21",
     "BUF 24, DEN 20",
     "LAR 13, SEA 20",
+    "SF 9, KC 20",
+    "NYG 10, DET 17",
     "NE 23, KC 20",
     "NE@KC",
     "SF@LAC",
     "SF 31, LAC 21",
     "HOU@PHI",
     "SF@KC",
+    "NYG@DET",
     "Week 14 final 8-7-0",
     "PIT 9, JAX 27",
-    "Wed Dec 23, 2026 ~9:00 PM PT",
     "Unofficial",
     "LAMBDA LAMBDA LAMBDA-1",
 )
@@ -572,7 +540,7 @@ STALE = (
 
 
 def fetch(url):
-    bust = url + ("&" if "?" in url else "?") + "cb=20261219sat"
+    bust = url + ("&" if "?" in url else "?") + "cb=20261229tue"
     request = urllib.request.Request(bust, headers={
         "Cache-Control": "no-cache",
         "Pragma": "no-cache",
@@ -605,8 +573,12 @@ def check(name, status, body, markers):
         if "16 games pending. Not graded." in body or "5 of 16 graded" in body or "Week 12 so far" in body or "Week 12 to date" in body or "through Friday" in body or "18-25-0" in body or "45-51-1" in body:
             present.append("home still shows an in-progress Week 12 record")
         tnf = body.split('id="tnf"', 1)[-1].split("</div>", 1)[0]
-        if "HOU -7" not in tnf or "tier-card" not in tnf or "HOU @ PHI" not in tnf or "PENDING" not in tnf:
-            present.append("home TNF is not pending HOU -7 Card")
+        if ("HOU -7" not in tnf and "HOU \u22127" not in tnf) or "tier-card" not in tnf or "HOU @ PHI" not in tnf or "LOSS" not in tnf:
+            present.append("home TNF is not the graded HOU -7 Card loss")
+        if "Vector power rankings entering Week 16" in body:
+            present.append("home is still on the Week 16 rankings")
+        if "73-81-3" in body or "36-40-3" in body or "Week 16 pending: 12" in body:
+            present.append("home still shows the Friday Week 16 record")
         if "Week 15 card pending" in body or "No Week 15 picks, edges, or line comparisons" in body:
             present.append("home still says the Week 15 card is pending")
         if "TB +7 at DET (QB status pending)" in body or "Vector numbers are provisional: injury layer still being reconciled" in body:
@@ -633,8 +605,8 @@ def check(name, status, body, markers):
         hero = body.split('id="tnf"', 1)[0]
         if "yyVF0iTj6NE" not in hero or "0jJNacTcdY0" not in hero or "04Y_tiJnsbM" in hero or "Wed Dec 23, 2026 ~9:00 PM PT" not in hero or "04Y_tiJnsbM" not in body:
             present.append("Week 16 card Shorts are not the Saturday Short in the hero plus the leaders Short")
-    if name == "live" and ("Our Spread is the Week 16" not in body or "assets/live.js" not in body or "Week 16 has no card in the repo" in body):
-        present.append("live board is not the Week 16 card")
+    if name == "live" and ("Week 17 has no card in the repo" not in body or "Week 16 final" not in body or "assets/live.js" in body or "Our Spread is the Week 16" in body):
+        present.append("live board is not the Week 17 gap page")
     if name in ("homepage", "card", "live", "record") and (
         "Week 16 card pending" in body
         or "The Week 16 card is not." in body
@@ -643,6 +615,8 @@ def check(name, status, body, markers):
         or "{{TIKTOK_URL}}" in body
     ):
         present.append("Week 16 pending or placeholder text is still on the page")
+    if name in ("homepage", "card") and "Week 17 card pending" not in body:
+        present.append("Week 17 pending notice is missing")
     if name in ("card", "record"):
         for edge in (
             "the Week 10 Vector card publishes after the official contest lines are out",
@@ -669,17 +643,16 @@ def check(name, status, body, markers):
             "All 15 games are pending.",
             "DraftKings line",
             "AI Picks Week 15 2026 |",
-            "AI Picks Week 16 pending",
-            "No sides were invented.",
+            "AI Picks Week 16 2026 |",
             "four chatbots",
             "three of four AIs",
         ):
             if edge in body:
                 present.append(edge)
-        if "Gemini: No answer this week." not in body or "Grok: No answer this week." not in body:
-            present.append("Week 16 AI page hid a missing AI")
-        if "ai-picks-2026-w15.html" not in body:
-            present.append("Week 16 AI page dropped the Week 15 archive")
+        if "AI Picks Week 17 pending" not in body or "No sides were invented." not in body:
+            present.append("AI page is not the Week 17 pending board")
+        if "ai-picks-2026-w16.html" not in body:
+            present.append("Week 17 AI page dropped the Week 16 archive")
     if name == "ai-picks-w16":
         if "Gemini: No answer this week." not in body or "Grok: No answer this week." not in body or "All 16 games are pending." not in body or "Final:" in body:
             present.append("Week 16 AI archive was rewritten or graded")

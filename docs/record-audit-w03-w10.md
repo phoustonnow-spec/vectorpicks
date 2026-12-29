@@ -124,3 +124,19 @@ The Thursday card had no Best Bets and no Leans. Card wins: LAC +10.5, PHI +11.5
 Adding Week 15 to the Weeks 3–14 total is Best Bets 14-12-0 (+2u), Leans 22-28-0 (−6u), Card tier 34-38-3 (−4u), full card 71-79-3 (−8u). That full card includes the Week 5 Hold 1-0 and Provisional 0-1. Week 4's 13 unpublished model sides stay excluded. A pass is not a pick. Weeks 1 and 2 are not in this tracker. This is not a full-season total.
 
 Saturday update changed ATL@WAS to WAS −5.5 (loss), CLE@NYG to CLE +3 (loss), JAX@HOU to HOU −3.5 (loss), IND@TEN to TEN −1.5 (win), and NO@TB to NO +6.5 (win). Applied, the Saturday card would be 9-7-0. Graded rows stay the Thursday card, the same rule as earlier weeks. Contest-leader rows are not Vector picks and were not added to the tracker.
+
+## Week 16 addendum
+
+The Weeks 3-15 table above is unchanged. On Sat Dec 26, 2026 the graded Week 16 rows were the four Thursday/Friday games, and the tracked box was Best Bets 14-12-0, Leans 22-28-0, Card tier 36-40-3, full card 73-81-3, with 12 pending. Those 12 are graded here.
+
+Graded Tue Dec 29, 2026 from the Wednesday Dec 23 night card in `data/weeks/2026-w16.json` and `data/ats-tracker.csv`, against `data/verified-finals-2026-12-29.json`. All 16 games are final, including Monday night NYG 10, DET 17. The Wednesday-night card is the card of record. Saturday tier and side notes are not folded in. Every stored grade matched the score arithmetic at that row's posted contest line.
+
+| Week | Best Bets | Leans | Card | Other | Full | Pending |
+|---|---|---|---|---|---|---|
+| 16 | 1-0-0 | 0-0-0 | 9-6-0 | — | 10-6-0 | 0 |
+
+Best Bet: KC +3 win (SF 9, KC 20). No Leans. Card wins: GB +3.5, SEA −3.5, CIN −7, WAS +7, NO −6.5, BAL −2.5, MIA +4, NYJ −1.5, LV −3. Card losses: HOU −7, DEN +3, ATL +3, PIT +3, DAL +3.5, NYG +5.5. MIA +4 and DAL +3.5 stay model side only, never recommended, and they stay on the full card. SEA −3.5, PIT +3, NO −6.5, and BAL −2.5 were Pick on the Wednesday-night card and Card on the tracker.
+
+Adding Week 16 to the Weeks 3–15 total is Best Bets 15-12-0 (+3u), Leans 22-28-0 (−6u), Card tier 43-44-3 (−1u), full card 81-85-3 (−4u). That full card includes the Week 5 Hold 1-0 and Provisional 0-1. Week 4's 13 unpublished model sides stay excluded. A pass is not a pick. Weeks 1 and 2 are not in this tracker. This is not a full-season total.
+
+Saturday update changed NYG@DET to DET −5.5 (win). Applied, the Saturday card would be 11-5-0. Graded rows stay the Wednesday-night card, the same rule as earlier weeks. Contest-leader rows are not Vector picks and were not added to the tracker.
