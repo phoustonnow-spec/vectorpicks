@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Check the live site after a merge. A local build is not a publish.
 
-Exit 0 only when https://www.vectorpicks.com serves the Tuesday Dec 29 Week 17 package:
+Exit 0 only when https://www.vectorpicks.com serves the Tuesday Dec 29 Week 17 package
+plus the Wednesday Dec 30 Week 17 AI board:
 Week 17 rankings posted, Week 17 card pending, Week 16 final 10-6-0,
 tracked weeks 15-12 / 22-28 / 43-44-3 / 81-85-3 with no Week 16 rows pending,
 the Week 16 leaders Short first, the Saturday Short and the Wednesday-night Short kept,
-the Week 16 AI board archived unchanged, and the Week 15 AI board archived unchanged.
+the Week 17 AI board current with Grok missing, the Week 16 AI board archived unchanged,
+and the Week 15 AI board archived unchanged.
 The home date line is Tuesday, Dec 29, 2026 PT.
 Exit 1 when production is still an older card or is missing a marker.
 
@@ -250,11 +252,46 @@ CARD_MARKERS = (
     "LAMBDA LAMBDA LAMBDA-1",
 )
 AI_MARKERS = (
-    "AI Picks Week 17 pending",
-    "No sides were invented.",
-    "Week 17 card pending: the Week 17 contest selection sheet was not posted as of Tue Dec 29, 2026 morning PT.",
+    "AI Picks Week 17 2026",
+    "Wed Dec 30, 2026",
+    "Westgate line",
+    "Westgate SuperContest Week 17",
+    "Partial board.",
+    "Grok did not answer. Nothing was filled in.",
+    "Grok: No answer this week.",
+    "declined to pick any game",
+    "No Grok picks are shown or graded for Week 17.",
+    "three of four AIs with usable picks",
+    "three chatbots who answered",
+    "All 16 games are pending.",
+    "Every-game sides (provisional)",
+    "Provisional top 5 (DAL -3 provisional Best Bet; TEN +2.5 and ARI +5.5 model sides only, excluded",
+    "model side only, never recommended",
+    "DAL \u22123",
+    "HOU +3.5",
+    "ATL +2.5",
+    "MIN \u22124.5",
+    "DEN \u22122.5",
+    "Sat 01/02",
+    "Sun 01/03",
+    "Mon 01/04",
+    "Claude",
+    "ChatGPT",
+    "Gemini",
+    "Entertainment only.",
+    "ai-picks-2026-w17.html",
     "ai-picks-2026-w16.html",
     "ai-picks-2026-w15.html",
+)
+AI_W17_ARCHIVE_MARKERS = (
+    "AI Picks Week 17 2026 archive",
+    "Wed Dec 30, 2026",
+    "Westgate SuperContest Week 17",
+    "Partial board.",
+    "Grok: No answer this week.",
+    "declined to pick any game",
+    "All 16 games are pending.",
+    "DAL \u22123",
 )
 AI_W16_ARCHIVE_MARKERS = (
     "AI Picks Week 16 2026 archive",
@@ -644,15 +681,28 @@ def check(name, status, body, markers):
             "DraftKings line",
             "AI Picks Week 15 2026 |",
             "AI Picks Week 16 2026 |",
+            "AI Picks Week 17 pending",
+            "No sides were invented.",
             "four chatbots",
-            "three of four AIs",
+            "Gemini: No answer this week.",
         ):
             if edge in body:
                 present.append(edge)
-        if "AI Picks Week 17 pending" not in body or "No sides were invented." not in body:
-            present.append("AI page is not the Week 17 pending board")
-        if "ai-picks-2026-w16.html" not in body:
-            present.append("Week 17 AI page dropped the Week 16 archive")
+        if "Grok: No answer this week." not in body or "declined to pick any game" not in body:
+            present.append("AI page hid the Grok-missing notice")
+        if "ai-picks-2026-w16.html" not in body or "ai-picks-2026-w17.html" not in body:
+            present.append("Week 17 AI page dropped an archive link")
+        if "Final:" in body.split('id="scoreboard"', 1)[0]:
+            present.append("Week 17 AI board graded a game that is not final")
+        vec_top5 = body.split("Provisional top 5 (DAL -3 provisional Best Bet;", 1)[-1].split('<ol class="picks">', 1)[-1].split("</ol>", 1)[0]
+        if "PHI" in vec_top5 or "MIA" in vec_top5 or "MIN" not in vec_top5:
+            present.append("Vector top 5 is not DAL -3, HOU +3.5, ATL +2.5, MIN -4.5, DEN -2.5")
+    if name == "ai-picks-w17":
+        if "Grok: No answer this week." not in body or "declined to pick any game" not in body or "All 16 games are pending." not in body or "Final:" in body:
+            present.append("Week 17 AI archive was rewritten or graded")
+        vec_top5 = body.split("Provisional top 5 (DAL -3 provisional Best Bet;", 1)[-1].split('<ol class="picks">', 1)[-1].split("</ol>", 1)[0]
+        if "PHI" in vec_top5 or "MIA" in vec_top5 or "MIN" not in vec_top5:
+            present.append("Week 17 archive Vector top 5 still recommends PHI or MIA")
     if name == "ai-picks-w16":
         if "Gemini: No answer this week." not in body or "Grok: No answer this week." not in body or "All 16 games are pending." not in body or "Final:" in body:
             present.append("Week 16 AI archive was rewritten or graded")
@@ -728,6 +778,7 @@ def main():
         ("card", CARD_URL, CARD_MARKERS),
         ("record", RECORD_URL, RECORD_MARKERS),
         ("ai-picks", AI_URL, AI_MARKERS),
+        ("ai-picks-w17", "https://www.vectorpicks.com/ai-picks-2026-w17.html", AI_W17_ARCHIVE_MARKERS),
         ("ai-picks-w16", "https://www.vectorpicks.com/ai-picks-2026-w16.html", AI_W16_ARCHIVE_MARKERS),
         ("ai-picks-w15", "https://www.vectorpicks.com/ai-picks-2026-w15.html", AI_W15_ARCHIVE_MARKERS),
         ("ai-picks-w14", "https://www.vectorpicks.com/ai-picks-2026-w14.html", AI_W14_ARCHIVE_MARKERS),
