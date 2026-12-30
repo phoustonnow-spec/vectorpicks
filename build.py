@@ -7144,7 +7144,7 @@ def validate_week17():
         "DAL \u22123",
         "HOU +3.5",
         "ATL +2.5",
-        "PHI +17",
+        "MIN \u22124.5",
         "DEN \u22122.5",
         "TEN +2.5",
         "ARI +5.5",
@@ -7215,12 +7215,27 @@ def validate_week17():
     if board["ais"][2].get("pick5") != ["NYG +3", "CAR +3.5", "ARI +5.5", "DET +5.5", "TB +3.5"]:
         raise SystemExit("Gemini top 5 was rewritten")
     vec = board.get("vector") or {}
-    if vec.get("sides", {}).get("NYG@DAL") != "DAL -3" or vec.get("pick5") != ["DAL -3", "HOU +3.5", "ATL +2.5", "PHI +17", "DEN -2.5"]:
+    if vec.get("sides", {}).get("NYG@DAL") != "DAL -3" or vec.get("pick5") != ["DAL -3", "HOU +3.5", "ATL +2.5", "MIN -4.5", "DEN -2.5"]:
         raise SystemExit("Vector Week 17 Best Bet or top 5 was rewritten")
+    if any(str(p).startswith("PHI") or str(p).startswith("MIA") for p in (vec.get("pick5") or [])):
+        raise SystemExit("Vector Week 17 top 5 recommends PHI or MIA")
+    if any(str(b.get("pick") or "").startswith(("PHI", "MIA")) for b in (vec.get("best_bets") or [])):
+        raise SystemExit("Vector Week 17 Best Bet recommends PHI or MIA")
     if vec.get("sides", {}).get("PIT@TEN") != "TEN +2.5" or vec.get("sides", {}).get("LV@ARI") != "ARI +5.5":
         raise SystemExit("Vector TEN or ARI model side was rewritten")
     if "TEN +2.5" in (vec.get("pick5") or []) or "ARI +5.5" in (vec.get("pick5") or []):
         raise SystemExit("Vector top 5 includes a model side that stays excluded")
+    vec_top5_lists = re.findall(r'Provisional top 5 \(DAL -3 provisional Best Bet; TEN \+2.5 and ARI \+5.5 model sides only, excluded; edges under 1 point are coin flips\)</h3><ol class="picks">(.*?)</ol>', ai, re.S)
+    if len(vec_top5_lists) < 2:
+        raise SystemExit("Vector provisional top 5 is missing from the card or the summary")
+    want_top5 = ["DAL \u22123", "HOU +3.5", "ATL +2.5", "MIN \u22124.5", "DEN \u22122.5"]
+    for raw in vec_top5_lists:
+        got = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", item)).strip().split(" ")[0:2] for item in re.findall(r"<li[^>]*>(.*?)</li>", raw, re.S)]
+        got = [" ".join(parts) for parts in got]
+        if got != want_top5:
+            raise SystemExit(f"Vector provisional top 5 is {got}")
+        if any(item.startswith("PHI") or item.startswith("MIA") for item in got):
+            raise SystemExit("Vector top 5 recommends PHI or MIA")
     if [b.get("pick") for b in (vec.get("best_bets") or [])] != ["DAL -3"]:
         raise SystemExit("Vector Best Bet is not DAL -3")
     if board.get("graded") is not False or board.get("results"):
