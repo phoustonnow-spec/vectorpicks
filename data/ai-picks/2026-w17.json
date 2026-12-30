@@ -12,7 +12,7 @@
     }
   ],
   "intro": "Same prompt, three of four AIs with usable picks (Grok declined to pick), and us. Entertainment only. Graded at the Westgate line each side was asked.",
-  "prompt_note": "Asked Wednesday Dec 30, 2026 (sent 2:26 to 2:27 PM PT; Gemini finished 2:30 PM PT, ChatGPT 2:35 PM PT, Claude 3:02 PM PT) on the official Westgate SuperContest Week 17 selection sheet (PDF created Wed Dec 30, 11:36 AM PT). 16 games across Thu, Sat, Sun and Mon; no byes, no neutral-site games. Partial board: Claude, ChatGPT and Gemini returned all 16 picks; Grok's first attempt stopped without an answer and its retry declined to pick. Nothing was filled in for Grok. Vector's sides come from the Tuesday model update, checked against Wednesday afternoon injury and line news (not a fresh fully reconciled numerical run). Vector has DAL -3 as its provisional Best Bet. TEN +2.5 and ARI +5.5 are model sides only, kept so every game has a side, and excluded from Best Bets and top 5. Games with an edge under 1 point are coin flips. All 16 games are pending.",
+  "prompt_note": "Asked Wednesday Dec 30, 2026 (sent 2:26 to 2:27 PM PT; Gemini finished 2:30 PM PT, ChatGPT 2:35 PM PT, Claude 3:02 PM PT) on the official Westgate SuperContest Week 17 selection sheet (PDF created Wed Dec 30, 11:36 AM PT). 16 games across Thu, Sat, Sun and Mon; no byes, no neutral-site games. Partial board: Claude, ChatGPT and Gemini returned all 16 picks; Grok's first attempt stopped without an answer and its retry declined to pick. Nothing was filled in for Grok. Vector's sides come from the Tuesday model update, checked against Wednesday afternoon injury and line news (not a fresh fully reconciled numerical run). Vector has DAL -3 as its provisional Best Bet. TEN +2.5 and ARI +5.5 are model sides only, kept so every game has a side, and excluded from Best Bets and top 5. PHI +17 is a model side only, never recommended, and stays out of Best Bets and top 5. Games with an edge under 1 point are coin flips. All 16 games are pending.",
   "line_source": "Westgate SuperContest Week 17 selection sheet, Wednesday Dec 30, 2026 (PDF created 11:36 AM PT)",
   "line_label": "Westgate line",
   "score_source": "ESPN NFL scoreboard (https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?week=17&seasontype=2&dates=2026). Only games with status final are stored. No Week 17 finals stored yet.",
@@ -492,7 +492,10 @@
       "SEA@CAR": "SEA -3.5",
       "LV@ARI": "ARI +5.5",
       "DET@CHI": "DET +5.5",
-      "PHI@SF": "PHI +17",
+      "PHI@SF": {
+        "pick": "PHI +17",
+        "note": "model side only, never recommended"
+      },
       "DEN@NE": "DEN -2.5",
       "HOU@GB": "HOU +3.5"
     },
@@ -557,7 +560,8 @@
       },
       {
         "pick": "PHI +17",
-        "game": "PHI@SF"
+        "game": "PHI@SF",
+        "note": "model side only, never recommended"
       },
       {
         "pick": "DEN -2.5",
@@ -576,7 +580,7 @@
       "MIN -4.5",
       "DEN -2.5"
     ],
-    "pick5_label": "Provisional top 5 (DAL -3 provisional Best Bet; TEN +2.5 and ARI +5.5 model sides only, excluded; edges under 1 point are coin flips)"
+    "pick5_label": "Provisional top 5 (DAL -3 provisional Best Bet; TEN +2.5 and ARI +5.5 model sides only, excluded; PHI +17 model side only, never recommended; edges under 1 point are coin flips)"
   },
   "consensus": [
     "Split: CIN -10.5 (Claude, Gemini) against BAL +10.5 (ChatGPT). Vector has BAL +10.5.",

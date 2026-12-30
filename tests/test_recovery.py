@@ -351,8 +351,12 @@ def test_built_pages():
     assert "DAL -3" in ai or "DAL \u22123" in ai
     assert "Every-game sides (provisional)" in ai
     assert "Provisional top 5 (DAL -3 provisional Best Bet; TEN +2.5 and ARI +5.5 model sides only, excluded" in ai
-    vec_top5 = ai.split("Provisional top 5 (DAL -3 provisional Best Bet;", 1)[-1].split("</ol>", 1)[0]
+    vec_top5 = ai.split("Provisional top 5 (DAL -3 provisional Best Bet;", 1)[-1].split("<ol class=\"picks\">", 1)[-1].split("</ol>", 1)[0]
     assert "MIN" in vec_top5 and "PHI" not in vec_top5 and "MIA" not in vec_top5
+    phi_row = ai.split("PHI @ SF", 1)[-1].split("</tr>", 1)[0]
+    assert "PHI +17" in phi_row and "model side only, never recommended" in phi_row
+    mia_row = ai.split("BUF @ MIA", 1)[-1].split("</tr>", 1)[0]
+    assert "BUF" in mia_row and "MIA +16.5" not in mia_row.split('data-l="Vector"', 1)[-1]
     assert "All 16 games are pending." in ai
     assert "Sat 01/02" in ai and "Sun 01/03" in ai and "Mon 01/04" in ai
     assert "ai-picks-2026-w17.html" in ai and "ai-picks-2026-w16.html" in ai and "ai-picks-2026-w15.html" in ai and "ai-picks-2026-w14.html" in ai

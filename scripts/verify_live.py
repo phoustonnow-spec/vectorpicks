@@ -266,6 +266,7 @@ AI_MARKERS = (
     "All 16 games are pending.",
     "Every-game sides (provisional)",
     "Provisional top 5 (DAL -3 provisional Best Bet; TEN +2.5 and ARI +5.5 model sides only, excluded",
+    "model side only, never recommended",
     "DAL \u22123",
     "HOU +3.5",
     "ATL +2.5",
@@ -693,13 +694,13 @@ def check(name, status, body, markers):
             present.append("Week 17 AI page dropped an archive link")
         if "Final:" in body.split('id="scoreboard"', 1)[0]:
             present.append("Week 17 AI board graded a game that is not final")
-        vec_top5 = body.split("Provisional top 5 (DAL -3 provisional Best Bet;", 1)[-1].split("</ol>", 1)[0]
+        vec_top5 = body.split("Provisional top 5 (DAL -3 provisional Best Bet;", 1)[-1].split('<ol class="picks">', 1)[-1].split("</ol>", 1)[0]
         if "PHI" in vec_top5 or "MIA" in vec_top5 or "MIN" not in vec_top5:
             present.append("Vector top 5 is not DAL -3, HOU +3.5, ATL +2.5, MIN -4.5, DEN -2.5")
     if name == "ai-picks-w17":
         if "Grok: No answer this week." not in body or "declined to pick any game" not in body or "All 16 games are pending." not in body or "Final:" in body:
             present.append("Week 17 AI archive was rewritten or graded")
-        vec_top5 = body.split("Provisional top 5 (DAL -3 provisional Best Bet;", 1)[-1].split("</ol>", 1)[0]
+        vec_top5 = body.split("Provisional top 5 (DAL -3 provisional Best Bet;", 1)[-1].split('<ol class="picks">', 1)[-1].split("</ol>", 1)[0]
         if "PHI" in vec_top5 or "MIA" in vec_top5 or "MIN" not in vec_top5:
             present.append("Week 17 archive Vector top 5 still recommends PHI or MIA")
     if name == "ai-picks-w16":

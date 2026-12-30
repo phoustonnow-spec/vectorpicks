@@ -7140,7 +7140,8 @@ def validate_week17():
         "three chatbots who answered",
         "All 16 games are pending.",
         "Every-game sides (provisional)",
-        "Provisional top 5 (DAL -3 provisional Best Bet; TEN +2.5 and ARI +5.5 model sides only, excluded; edges under 1 point are coin flips)",
+        "Provisional top 5 (DAL -3 provisional Best Bet; TEN +2.5 and ARI +5.5 model sides only, excluded; PHI +17 model side only, never recommended; edges under 1 point are coin flips)",
+        "model side only, never recommended",
         "DAL \u22123",
         "HOU +3.5",
         "ATL +2.5",
@@ -7186,6 +7187,14 @@ def validate_week17():
             cell = re.search(rf'<td data-l="{name}"[^>]*>(.*?)</td>', row, re.S)
             if not cell or pick not in cell.group(1):
                 raise SystemExit(f"AI {name} side for {label} is not {pick}")
+    phi_row = next(row for row in game_rows if "PHI @ SF" in row)
+    phi_cell = re.search(r'<td data-l="Vector"[^>]*>(.*?)</td>', phi_row, re.S)
+    if not phi_cell or "PHI +17" not in phi_cell.group(1) or "model side only, never recommended" not in phi_cell.group(1):
+        raise SystemExit("PHI @ SF Vector side is not labeled model side only, never recommended")
+    mia_row = next(row for row in game_rows if "BUF @ MIA" in row)
+    mia_cell = re.search(r'<td data-l="Vector"[^>]*>(.*?)</td>', mia_row, re.S)
+    if not mia_cell or "BUF" not in mia_cell.group(1) or "MIA +16.5" in mia_cell.group(1):
+        raise SystemExit("BUF @ MIA Vector side is not BUF -16.5")
     for row in game_rows:
         cell = re.search(r'<td data-l="Grok"[^>]*>(.*?)</td>', row, re.S)
         bold = re.search(r"<b>(.*?)</b>", cell.group(1) if cell else "", re.S)
@@ -7223,9 +7232,14 @@ def validate_week17():
         raise SystemExit("Vector Week 17 Best Bet recommends PHI or MIA")
     if vec.get("sides", {}).get("PIT@TEN") != "TEN +2.5" or vec.get("sides", {}).get("LV@ARI") != "ARI +5.5":
         raise SystemExit("Vector TEN or ARI model side was rewritten")
+    phi_side = (vec.get("sides") or {}).get("PHI@SF")
+    if as_pick(phi_side) != "PHI +17" or not isinstance(phi_side, dict) or "never recommended" not in str(phi_side.get("note") or ""):
+        raise SystemExit("Vector PHI +17 is not labeled model side only, never recommended")
+    if vec.get("sides", {}).get("BUF@MIA") != "BUF -16.5":
+        raise SystemExit("Vector BUF @ MIA side was rewritten")
     if "TEN +2.5" in (vec.get("pick5") or []) or "ARI +5.5" in (vec.get("pick5") or []):
         raise SystemExit("Vector top 5 includes a model side that stays excluded")
-    vec_top5_lists = re.findall(r'Provisional top 5 \(DAL -3 provisional Best Bet; TEN \+2.5 and ARI \+5.5 model sides only, excluded; edges under 1 point are coin flips\)</h3><ol class="picks">(.*?)</ol>', ai, re.S)
+    vec_top5_lists = re.findall(r'Provisional top 5 \(DAL -3 provisional Best Bet; TEN \+2.5 and ARI \+5.5 model sides only, excluded; PHI \+17 model side only, never recommended; edges under 1 point are coin flips\)</h3><ol class="picks">(.*?)</ol>', ai, re.S)
     if len(vec_top5_lists) < 2:
         raise SystemExit("Vector provisional top 5 is missing from the card or the summary")
     want_top5 = ["DAL \u22123", "HOU +3.5", "ATL +2.5", "MIN \u22124.5", "DEN \u22122.5"]
