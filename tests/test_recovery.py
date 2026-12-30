@@ -41,7 +41,10 @@ def test_calendar():
     assert build.nfl_week(date(2026, 12, 24)) == 16
     assert build.nfl_week(date(2026, 12, 28)) == 16
     assert build.nfl_week(date(2026, 12, 29)) == 17
+    assert build.nfl_week(date(2026, 12, 30)) == 17
     assert build.nfl_week(date(2026, 12, 31)) == 17
+    assert build.nfl_week(date(2027, 1, 2)) == 17
+    assert build.nfl_week(date(2027, 1, 4)) == 17
     assert build.nfl_week(date(2026, 11, 4)) == 9  # gap day belongs to the next week
     assert build.nfl_week(date(2026, 11, 2)) == 8
     assert build.nfl_week(date(2026, 10, 8)) == 5
@@ -49,6 +52,12 @@ def test_calendar():
     assert build.game_date_ok("2026-11-05", 9, 2026)
     assert not build.game_date_ok("2026-10-08", 9, 2026)
     assert not build.game_date_ok("2026-11-04", 9, 2026)
+    assert build.game_date_ok("2026-12-31", 17, 2026)
+    assert build.game_date_ok("2027-01-02", 17, 2026)
+    assert build.game_date_ok("2027-01-03", 17, 2026)
+    assert build.game_date_ok("2027-01-04", 17, 2026)
+    assert not build.game_date_ok("2027-01-05", 17, 2026)
+    assert not build.game_date_ok("2026-12-30", 17, 2026)
 
 
 def test_tnf_grade():
@@ -334,13 +343,27 @@ def test_built_pages():
     assert "LAMBDA LAMBDA LAMBDA-1" in w13_card and "41-16-3" in w13_card
     w11 = open(os.path.join(root, "ai-picks-2026-w11.html"), encoding="utf-8").read()
     assert "cXnzFQPN7mE" not in home + ai + card + shorts + archive + w11
-    assert "AI Picks Week 17 pending" in ai
-    assert "No sides were invented." in ai
-    assert "ai-picks-2026-w16.html" in ai and "ai-picks-2026-w15.html" in ai and "ai-picks-2026-w14.html" in ai
-    assert "Week 17 card pending: the Week 17 contest selection sheet was not posted as of Tue Dec 29, 2026 morning PT." in ai
+    assert "<title>AI Picks Week 17 2026 |" in ai
+    assert "Wed Dec 30, 2026" in ai and "Westgate SuperContest Week 17" in ai
+    assert "Partial board." in ai and "Grok: No answer this week." in ai
+    assert "declined to pick any game" in ai and "No Grok picks are shown or graded for Week 17." in ai
+    assert "three of four AIs with usable picks" in ai and "Gemini" in ai and "ChatGPT" in ai and "Claude" in ai
+    assert "DAL -3" in ai or "DAL \u22123" in ai
+    assert "Every-game sides (provisional)" in ai
+    assert "Provisional top 5 (DAL -3 provisional Best Bet; TEN +2.5 and ARI +5.5 model sides only, excluded" in ai
+    assert "All 16 games are pending." in ai
+    assert "Sat 01/02" in ai and "Sun 01/03" in ai and "Mon 01/04" in ai
+    assert "ai-picks-2026-w17.html" in ai and "ai-picks-2026-w16.html" in ai and "ai-picks-2026-w15.html" in ai and "ai-picks-2026-w14.html" in ai
+    assert "AI Picks Week 17 pending" not in ai and "No sides were invented." not in ai
+    assert "Gemini: No answer this week." not in ai
+    w17_ai = open(os.path.join(root, "ai-picks-2026-w17.html"), encoding="utf-8").read()
+    assert "<title>AI Picks Week 17 2026 archive |" in w17_ai
+    assert "Grok: No answer this week." in w17_ai and "declined to pick any game" in w17_ai
+    assert "All 16 games are pending." in w17_ai and "Final:" not in w17_ai
     w16_ai = open(os.path.join(root, "ai-picks-2026-w16.html"), encoding="utf-8").read()
     assert "<title>AI Picks Week 16 2026 archive |" in w16_ai
     assert "Gemini: No answer this week." in w16_ai and "Grok: No answer this week." in w16_ai
+    assert "Wed Dec 30, 2026" not in w16_ai and "BAL @ CIN" not in w16_ai
     w15_ai = open(os.path.join(root, "ai-picks-2026-w15.html"), encoding="utf-8").read()
     assert "<title>AI Picks Week 15 2026 archive |" in w15_ai
     assert "All 16 games are pending." in w15_ai and "Grok: No answer this week." in w15_ai and "No Best Bets" in w15_ai

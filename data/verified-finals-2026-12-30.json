@@ -1,0 +1,170 @@
+{
+  "captured": "2026-12-30",
+  "timezone": "source times are ESPN competition timestamps; card dates stay the US game date",
+  "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?week=17&seasontype=2&dates=2026",
+  "note": "Fetched Wed Dec 30, 2026. All 16 Week 17 games are scheduled and not final. No byes. Games run Thursday Dec 31 through Monday Jan 4, including dates in 2027. ESPN abbreviates Washington as WSH; this file uses WAS, the abbreviation already on the site. No scores are stored.",
+  "weeks": {
+    "17": [
+      {
+        "game": "BAL@CIN",
+        "away_abbr": "BAL",
+        "home_abbr": "CIN",
+        "away_score": 0,
+        "home_score": 0,
+        "state": "pre",
+        "detail": "12/31 - 8:15 PM EST",
+        "date_utc": "2027-01-01"
+      },
+      {
+        "game": "WAS@JAX",
+        "away_abbr": "WAS",
+        "home_abbr": "JAX",
+        "away_score": 0,
+        "home_score": 0,
+        "state": "pre",
+        "detail": "01/02 - 4:30 PM EST",
+        "date_utc": "2027-01-02"
+      },
+      {
+        "game": "KC@LAC",
+        "away_abbr": "KC",
+        "home_abbr": "LAC",
+        "away_score": 0,
+        "home_score": 0,
+        "state": "pre",
+        "detail": "01/02 - 8:00 PM EST",
+        "date_utc": "2027-01-03"
+      },
+      {
+        "game": "LAR@TB",
+        "away_abbr": "LAR",
+        "home_abbr": "TB",
+        "away_score": 0,
+        "home_score": 0,
+        "state": "pre",
+        "detail": "01/03 - 1:00 PM EST",
+        "date_utc": "2027-01-03"
+      },
+      {
+        "game": "MIN@NYJ",
+        "away_abbr": "MIN",
+        "home_abbr": "NYJ",
+        "away_score": 0,
+        "home_score": 0,
+        "state": "pre",
+        "detail": "01/03 - 1:00 PM EST",
+        "date_utc": "2027-01-03"
+      },
+      {
+        "game": "PIT@TEN",
+        "away_abbr": "PIT",
+        "home_abbr": "TEN",
+        "away_score": 0,
+        "home_score": 0,
+        "state": "pre",
+        "detail": "01/03 - 1:00 PM EST",
+        "date_utc": "2027-01-03"
+      },
+      {
+        "game": "NYG@DAL",
+        "away_abbr": "NYG",
+        "home_abbr": "DAL",
+        "away_score": 0,
+        "home_score": 0,
+        "state": "pre",
+        "detail": "01/03 - 1:00 PM EST",
+        "date_utc": "2027-01-03"
+      },
+      {
+        "game": "BUF@MIA",
+        "away_abbr": "BUF",
+        "home_abbr": "MIA",
+        "away_score": 0,
+        "home_score": 0,
+        "state": "pre",
+        "detail": "01/03 - 1:00 PM EST",
+        "date_utc": "2027-01-03"
+      },
+      {
+        "game": "IND@CLE",
+        "away_abbr": "IND",
+        "home_abbr": "CLE",
+        "away_score": 0,
+        "home_score": 0,
+        "state": "pre",
+        "detail": "01/03 - 1:00 PM EST",
+        "date_utc": "2027-01-03"
+      },
+      {
+        "game": "NO@ATL",
+        "away_abbr": "NO",
+        "home_abbr": "ATL",
+        "away_score": 0,
+        "home_score": 0,
+        "state": "pre",
+        "detail": "01/03 - 1:00 PM EST",
+        "date_utc": "2027-01-03"
+      },
+      {
+        "game": "SEA@CAR",
+        "away_abbr": "SEA",
+        "home_abbr": "CAR",
+        "away_score": 0,
+        "home_score": 0,
+        "state": "pre",
+        "detail": "01/03 - 1:00 PM EST",
+        "date_utc": "2027-01-03"
+      },
+      {
+        "game": "LV@ARI",
+        "away_abbr": "LV",
+        "home_abbr": "ARI",
+        "away_score": 0,
+        "home_score": 0,
+        "state": "pre",
+        "detail": "01/03 - 4:05 PM EST",
+        "date_utc": "2027-01-03"
+      },
+      {
+        "game": "DET@CHI",
+        "away_abbr": "DET",
+        "home_abbr": "CHI",
+        "away_score": 0,
+        "home_score": 0,
+        "state": "pre",
+        "detail": "01/03 - 4:25 PM EST",
+        "date_utc": "2027-01-03"
+      },
+      {
+        "game": "PHI@SF",
+        "away_abbr": "PHI",
+        "home_abbr": "SF",
+        "away_score": 0,
+        "home_score": 0,
+        "state": "pre",
+        "detail": "01/03 - 4:25 PM EST",
+        "date_utc": "2027-01-03"
+      },
+      {
+        "game": "DEN@NE",
+        "away_abbr": "DEN",
+        "home_abbr": "NE",
+        "away_score": 0,
+        "home_score": 0,
+        "state": "pre",
+        "detail": "01/03 - 8:20 PM EST",
+        "date_utc": "2027-01-04"
+      },
+      {
+        "game": "HOU@GB",
+        "away_abbr": "HOU",
+        "home_abbr": "GB",
+        "away_score": 0,
+        "home_score": 0,
+        "state": "pre",
+        "detail": "01/04 - 8:15 PM EST",
+        "date_utc": "2027-01-05"
+      }
+    ]
+  }
+}
