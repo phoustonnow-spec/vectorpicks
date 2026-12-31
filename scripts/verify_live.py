@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Check the live site after a merge. A local build is not a publish.
 
-Exit 0 only when https://www.vectorpicks.com serves the Tuesday Dec 29 Week 17 package
+Exit 0 only when https://www.vectorpicks.com serves the Thursday Dec 31 Week 17 card
 plus the Wednesday Dec 30 Week 17 AI board:
-Week 17 rankings posted, Week 17 card pending, Week 16 final 10-6-0,
-tracked weeks 15-12 / 22-28 / 43-44-3 / 81-85-3 with no Week 16 rows pending,
+Week 17 Thursday card of record, BAL +10.5 Lean, DAL -3 Best Bet, Week 16 final 10-6-0,
+tracked weeks 15-12 / 22-28 / 43-44-3 / 81-85-3 with 16 Week 17 rows pending,
 the Week 16 leaders Short first, the Saturday Short and the Wednesday-night Short kept,
 the Week 17 AI board current with Grok missing, the Week 16 AI board archived unchanged,
 and the Week 15 AI board archived unchanged.
-The home date line is Tuesday, Dec 29, 2026 PT.
+The home date line is Thursday, Dec 31, 2026 PT.
 Exit 1 when production is still an older card or is missing a marker.
 
   python3 scripts/verify_live.py
@@ -28,27 +28,28 @@ W9_CARD_URL = "https://www.vectorpicks.com/card-2026-w09.html"
 W10_CARD_URL = "https://www.vectorpicks.com/card-2026-w10.html"
 LIVE_MARKERS = (
     "Live Board",
-    "Week 17 has no card in the repo",
-    "Week 16 final",
+    "Our Spread is the Week 17",
+    "Week 17",
     "Entertainment and opinion only",
 )
 HOME_MARKERS = (
     "Week 17",
-    "Tuesday, Dec 29, 2026 PT",
-    "Week 17 power rankings are posted. The Week 17 card is not.",
-    "Week 17 card pending: the Week 17 contest selection sheet was not posted as of Tue Dec 29, 2026 morning PT.",
-    "HOU -7",
-    "KC +3",
+    "Thursday, Dec 31, 2026 PT",
+    "Thu Dec 31, 2026 morning PT",
+    "Westgate SuperContest Week 17 sheet, PDF created Wed Dec 30 11:36 AM PT",
+    "BAL +10.5",
+    "BAL @ CIN",
+    "DAL -3",
+    "HOU +3.5",
+    "ATL +2.5",
+    "DEN -2.5",
+    "PHI +17",
     "model side only, never recommended",
     "Vector power rankings entering Week 17 (2026)",
     "movement vs. Week 16 Tuesday",
     'id="rankings"',
-    'id="week-17-status"',
-    'id="week-16-final"',
-    "BAL @ CIN (Thu Dec 31, 5:15 PM PT)",
-    "HOU @ GB (Mon Jan 4, 5:15 PM PT)",
-    "No byes in Week 17.",
-    "Week 16 final 10-6-0 (Best Bets 1-0-0, Leans 0-0-0, Card 9-6-0).",
+    'id="tnf"',
+    "Week 16 final 16/16 at original Westgate lines, Wednesday Dec 23 card of record: full card 10-6-0, Best Bets 1-0-0 (KC +3 won, SF 9, KC 20), Leans 0-0-0, Card 9-6-0.",
     "NYG 10, DET 17",
     "NYG +5.5 lost",
     "SF 9, KC 20",
@@ -61,19 +62,14 @@ HOME_MARKERS = (
     "-6u",
     "-1u",
     "-4u",
-    "Saturday update (Dec 26, 2026)",
-    "Saturday update: Best Bet KC +3; Picks NO -6.5, PIT +3, LV -3, BAL -2.5, CIN -7",
-    "HOU 17, PHI 13",
-    "Wednesday-night card",
     "Tracked weeks",
     "04Y_tiJnsbM",
     'data-yt="04Y_tiJnsbM"',
     "Week 16 Westgate SuperContest Top 5 Leaders",
-    "Steelers and Raiders on 3 of 5",
-    "NEOPOLITAN-1 (46-28-1)",
-    "PIT +3 and LV -3 (3 of 5 each)",
-    "yyVF0iTj6NE",
-    "Week 16 Saturday Update: 2-2 Start, Best Bet KC +3 | Vector Picks #Shorts",
+    "Week 17 Thursday Short coming soon",
+    "OFFICIAL Week 16 leader results",
+    "52-25-3",
+    "48-31-1",
     "Entertainment only, not betting advice",
     "Entertainment and opinion only. Not betting advice.",
 )
@@ -218,36 +214,25 @@ SHORTS_MARKERS = (
     "BUF@MIN (Monday night) is Pending",
 )
 CARD_MARKERS = (
-    "Week 17 card pending: the Week 17 contest selection sheet was not posted as of Tue Dec 29, 2026 morning PT.",
-    "Wed Dec 23, 2026 ~9:00 PM PT",
-    "Wednesday Dec 23, 2026 night card of record",
-    "Week 16 final 10-6-0",
-    "yyVF0iTj6NE",
-    "https://www.youtube.com/shorts/yyVF0iTj6NE",
-    "0jJNacTcdY0",
-    "https://www.youtube.com/shorts/0jJNacTcdY0",
-    "04Y_tiJnsbM",
-    "https://www.youtube.com/shorts/04Y_tiJnsbM",
-    "NEOPOLITAN-1 (46-28-1)",
+    "Thu Dec 31, 2026 morning PT",
+    "Westgate SuperContest Week 17 sheet, PDF created Wed Dec 30 11:36 AM PT",
+    "Week 16 final 16/16",
     "Contest-leader rows are not Vector picks",
-    "Saturday update (Dec 26, 2026)",
-    "Wednesday-night card",
     'id="card-as-of"',
     'id="tnf"',
-    "HOU -7",
-    "HOU @ PHI",
-    "KC +3",
+    "BAL +10.5",
+    "BAL @ CIN",
+    "DAL -3",
     "Best Bet",
-    "NYJ \u22121.5",
-    "NYG +5.5",
-    "MIA +4",
-    "DAL +3.5",
+    "HOU +3.5",
+    "ATL +2.5",
+    "DEN -2.5",
+    "PHI +17",
     "model side only, never recommended",
-    "Predicted score",
-    "HOU 22, PHI 14",
-    "SF 22, KC 26",
     "NYG 10, DET 17",
-    "Week 15 final 10-6-0 (no Best Bets)",
+    "Week 17 Thursday Short coming soon",
+    "card-2026-w16.html",
+    "OFFICIAL Week 16 leader results",
     "Entertainment only, not betting advice.",
     "LAMBDA LAMBDA LAMBDA-1",
 )
@@ -473,6 +458,9 @@ RECORD_MARKERS = (
     "81-85-3",
     "Week 15 final 10-6",
     "Week 16 final 10-6",
+    "Week 17 pending: 16",
+    "BAL@CIN",
+    "DAL -3",
     "HOU 17, PHI 13",
     "GB 19, CHI 21",
     "BUF 24, DEN 20",
@@ -577,7 +565,7 @@ STALE = (
 
 
 def fetch(url):
-    bust = url + ("&" if "?" in url else "?") + "cb=20261229tue"
+    bust = url + ("&" if "?" in url else "?") + "cb=20261231thu"
     request = urllib.request.Request(bust, headers={
         "Cache-Control": "no-cache",
         "Pragma": "no-cache",
@@ -603,15 +591,15 @@ def check(name, status, body, markers):
                 present.append(edge)
     if name == "homepage":
         week_card = body.split('class="panel week-card"', 1)[-1].split("</section>", 1)[0]
-        if "KC +3" not in week_card or "Best Bet" not in week_card:
-            present.append("home is missing the Week 16 Best Bet KC +3")
+        if "DAL -3" not in week_card or "Best Bet" not in week_card:
+            present.append("home is missing the Week 17 Best Bet DAL -3")
         if "13 games pending. Not graded." in body or "1 of 13 graded. 12 games pending." in body or "7-7-1" in body or "36-42-1" in body or "12-10-0" in body:
             present.append("home still shows a pending or pre-grade Week 11 record")
         if "16 games pending. Not graded." in body or "5 of 16 graded" in body or "Week 12 so far" in body or "Week 12 to date" in body or "through Friday" in body or "18-25-0" in body or "45-51-1" in body:
             present.append("home still shows an in-progress Week 12 record")
         tnf = body.split('id="tnf"', 1)[-1].split("</div>", 1)[0]
-        if ("HOU -7" not in tnf and "HOU \u22127" not in tnf) or "tier-card" not in tnf or "HOU @ PHI" not in tnf or "LOSS" not in tnf:
-            present.append("home TNF is not the graded HOU -7 Card loss")
+        if ("BAL +10.5" not in tnf) or "BAL @ CIN" not in tnf or "Lean (downgraded)" not in tnf:
+            present.append("home TNF is not the BAL +10.5 Lean")
         if "Vector power rankings entering Week 16" in body:
             present.append("home is still on the Week 16 rankings")
         if "73-81-3" in body or "36-40-3" in body or "Week 16 pending: 12" in body:
@@ -626,24 +614,23 @@ def check(name, status, body, markers):
             present.append("home still shows Week 13 in progress")
         if "Vector power rankings entering Week 13" in body:
             present.append("home is still on the Week 13 rankings")
-    card_table = body.split('id="week-16-card-table"', 1)[-1].split("</section>", 1)[0] if name == "card" else ""
+    card_table = body.split('id="week-17-card-table"', 1)[-1].split("</section>", 1)[0] if name == "card" else ""
     if name == "card" and (
         card_table.count("<tr") != 17
-        or "HOU \u22127" not in card_table
-        or "KC +3" not in card_table
-        or "NYJ \u22121.5" not in card_table
+        or "BAL +10.5" not in card_table
+        or "DAL" not in card_table
+        or "PHI +17" not in card_table
         or "model side only, never recommended" not in card_table
-        or "Predicted score" not in card_table
     ):
-        present.append("Week 16 Wednesday-night card table is incomplete")
+        present.append("Week 17 Thursday card table is incomplete")
     if name == "homepage" and ('data-yt="04Y_tiJnsbM"' not in body or 'data-yt="yyVF0iTj6NE"' in body or 'data-yt="0jJNacTcdY0"' in body or 'data-yt="BQ5B6eK55KQ"' in body or 'data-yt="Px97aqAy3ng"' in body or 'data-yt="0Xcpz2yzVew"' in body):
         present.append("home latest Short is not the Week 16 leaders Short")
     if name == "card":
         hero = body.split('id="tnf"', 1)[0]
-        if "yyVF0iTj6NE" not in hero or "0jJNacTcdY0" not in hero or "04Y_tiJnsbM" in hero or "Wed Dec 23, 2026 ~9:00 PM PT" not in hero or "04Y_tiJnsbM" not in body:
-            present.append("Week 16 card Shorts are not the Saturday Short in the hero plus the leaders Short")
-    if name == "live" and ("Week 17 has no card in the repo" not in body or "Week 16 final" not in body or "assets/live.js" in body or "Our Spread is the Week 16" in body):
-        present.append("live board is not the Week 17 gap page")
+        if "Thu Dec 31, 2026 morning PT" not in hero or "Week 17 Thursday Short coming soon" not in body or "yyVF0iTj6NE" in hero or "0jJNacTcdY0" in hero:
+            present.append("Week 17 card is missing the Thursday stamp or still shows a Week 16 Short as the Week 17 video")
+    if name == "live" and ("Our Spread is the Week 17" not in body or "assets/live.js" not in body or "Week 17 has no card in the repo" in body):
+        present.append("live board is not the Week 17 card")
     if name in ("homepage", "card", "live", "record") and (
         "Week 16 card pending" in body
         or "The Week 16 card is not." in body
@@ -652,8 +639,8 @@ def check(name, status, body, markers):
         or "{{TIKTOK_URL}}" in body
     ):
         present.append("Week 16 pending or placeholder text is still on the page")
-    if name in ("homepage", "card") and "Week 17 card pending" not in body:
-        present.append("Week 17 pending notice is missing")
+    if name in ("homepage", "card") and "Week 17 card pending" in body:
+        present.append("Week 17 pending notice is still on the page")
     if name in ("card", "record"):
         for edge in (
             "the Week 10 Vector card publishes after the official contest lines are out",

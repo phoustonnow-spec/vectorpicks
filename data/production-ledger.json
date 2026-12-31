@@ -1076,6 +1076,36 @@
         "The Week 16 AI board stays its own board and is not graded from this package",
         "Entertainment only, not betting advice"
       ]
+    },
+    {
+      "week": 17,
+      "season": 2026,
+      "published_at_pt": "2026-12-31",
+      "dedup_key": "2026-w17-thursday-card",
+      "source": "Thursday Dec 31, 2026 morning Vector card at the Westgate SuperContest Week 17 sheet, PDF created Wed Dec 30 11:36 AM PT. No official Wednesday card was published. This Thursday card is the Week 17 card of record. The Week 17 Thursday Short is built but not uploaded yet.",
+      "included": [
+        "Week 17 Thursday Vector card, contest lines, a side on all 16 games",
+        "Best Bet DAL -3; Thursday Lean (downgraded) BAL +10.5; top picks DAL -3, HOU +3.5, ATL +2.5, DEN -2.5",
+        "TEN +2.5 and ARI +5.5 on the full card as model sides only",
+        "PHI +17 on the full card as model side only, never recommended",
+        "Week 17 tracker rows pending, not graded",
+        "Week 16 recap final 10-6-0, Best Bet KC +3 won, Monday night NYG 10, DET 17",
+        "OFFICIAL Week 16 contest-leader results, not Vector picks",
+        "Week 17 Thursday Short placeholder; previous Shorts kept",
+        "Week 17 power rankings kept from Tuesday"
+      ],
+      "public_video_ids": [],
+      "never_embed": [
+        "cXnzFQPN7mE"
+      ],
+      "gaps": [
+        "Week 17 Thursday Short is not uploaded yet, so no Week 17 video URL is shown",
+        "Thursday card is not a fresh fully reconciled numerical run",
+        "TEN +2.5, ARI +5.5, and PHI +17 stay off Best Bets and top picks",
+        "The Week 17 AI board stays its own board",
+        "Tracked-weeks W-L stays the Week 16 totals; Week 17 is pending",
+        "Entertainment only, not betting advice"
+      ]
     }
   ]
 }
