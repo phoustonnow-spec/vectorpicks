@@ -1106,6 +1106,29 @@
         "Tracked-weeks W-L stays the Week 16 totals; Week 17 is pending",
         "Entertainment only, not betting advice"
       ]
+    },
+    {
+      "week": 17,
+      "season": 2026,
+      "published_at_pt": "2026-12-31",
+      "dedup_key": "2026-w17-thursday-short",
+      "source": "Public YouTube Short https://www.youtube.com/shorts/jeLX5LlkPlI on Vector Picks, title Week 17 NFL AI Picks: BAL +10.5 Thursday (BAL @ CIN) | Week 16 Recap 10-6 #Shorts. Verified public Thu Dec 31, 2026. The earlier Shorts stay listed.",
+      "included": [
+        "Week 17 Thursday YouTube Short on the home Latest Short",
+        "Same Short on the Week 17 card video slot",
+        "Same Short listed first on the Shorts page",
+        "Earlier Shorts kept"
+      ],
+      "public_video_ids": [
+        "jeLX5LlkPlI"
+      ],
+      "never_embed": [
+        "cXnzFQPN7mE"
+      ],
+      "gaps": [
+        "The Short is the published Thursday card. It is not a line change.",
+        "Entertainment only, not betting advice"
+      ]
     }
   ]
 }

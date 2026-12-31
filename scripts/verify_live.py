@@ -5,7 +5,7 @@ Exit 0 only when https://www.vectorpicks.com serves the Thursday Dec 31 Week 17 
 plus the Wednesday Dec 30 Week 17 AI board:
 Week 17 Thursday card of record, BAL +10.5 Lean, DAL -3 Best Bet, Week 16 final 10-6-0,
 tracked weeks 15-12 / 22-28 / 43-44-3 / 81-85-3 with 16 Week 17 rows pending,
-the Week 16 leaders Short first, the Saturday Short and the Wednesday-night Short kept,
+the Week 17 Thursday Short first, the Week 16 leaders Short, the Saturday Short and the Wednesday-night Short kept,
 the Week 17 AI board current with Grok missing, the Week 16 AI board archived unchanged,
 and the Week 15 AI board archived unchanged.
 The home date line is Thursday, Dec 31, 2026 PT.
@@ -63,10 +63,9 @@ HOME_MARKERS = (
     "-1u",
     "-4u",
     "Tracked weeks",
-    "04Y_tiJnsbM",
-    'data-yt="04Y_tiJnsbM"',
-    "Week 16 Westgate SuperContest Top 5 Leaders",
-    "Week 17 Thursday Short coming soon",
+    "jeLX5LlkPlI",
+    'data-yt="jeLX5LlkPlI"',
+    "Week 17 NFL AI Picks: BAL +10.5 Thursday (BAL @ CIN) | Week 16 Recap 10-6 #Shorts",
     "OFFICIAL Week 16 leader results",
     "52-25-3",
     "48-31-1",
@@ -74,6 +73,9 @@ HOME_MARKERS = (
     "Entertainment and opinion only. Not betting advice.",
 )
 SHORTS_MARKERS = (
+    "jeLX5LlkPlI",
+    "youtube-nocookie.com/embed/jeLX5LlkPlI",
+    "Week 17 NFL AI Picks: BAL +10.5 Thursday (BAL @ CIN) | Week 16 Recap 10-6 #Shorts",
     "04Y_tiJnsbM",
     "youtube-nocookie.com/embed/04Y_tiJnsbM",
     "Week 16 Westgate SuperContest Top 5 Leaders",
@@ -230,7 +232,8 @@ CARD_MARKERS = (
     "PHI +17",
     "model side only, never recommended",
     "NYG 10, DET 17",
-    "Week 17 Thursday Short coming soon",
+    "jeLX5LlkPlI",
+    "https://www.youtube.com/shorts/jeLX5LlkPlI",
     "card-2026-w16.html",
     "OFFICIAL Week 16 leader results",
     "Entertainment only, not betting advice.",
@@ -405,7 +408,6 @@ RECORD_MARKERS = (
     "-2u",
     "-6u",
     "The other 12 Week 11 rows stay pending",
-    "JERRYDABEST-1",
     "Gaps, not a complete season",
     "Saturday tier changes are not folded in.",
     "GB@LAR",
@@ -451,7 +453,7 @@ RECORD_MARKERS = (
     "MIN@NE",
     "NE +4.5",
     "Thu Dec 10, 2026 8:30 AM PT",
-    "&middot; 0 pending",
+    "&middot; 16 pending",
     "15-12-0",
     "22-28-0",
     "43-44-3",
@@ -476,8 +478,9 @@ RECORD_MARKERS = (
     "NYG@DET",
     "Week 14 final 8-7-0",
     "PIT 9, JAX 27",
-    "Unofficial",
     "LAMBDA LAMBDA LAMBDA-1",
+    "OFFICIAL Week 16 leader results",
+    "jeLX5LlkPlI",
 )
 W11_URL = "https://www.vectorpicks.com/ai-picks-2026-w11.html"
 W11_MARKERS = (
@@ -595,7 +598,7 @@ def check(name, status, body, markers):
             present.append("home is missing the Week 17 Best Bet DAL -3")
         if "13 games pending. Not graded." in body or "1 of 13 graded. 12 games pending." in body or "7-7-1" in body or "36-42-1" in body or "12-10-0" in body:
             present.append("home still shows a pending or pre-grade Week 11 record")
-        if "16 games pending. Not graded." in body or "5 of 16 graded" in body or "Week 12 so far" in body or "Week 12 to date" in body or "through Friday" in body or "18-25-0" in body or "45-51-1" in body:
+        if "5 of 16 graded" in body or "Week 12 so far" in body or "Week 12 to date" in body or "through Friday" in body or "18-25-0" in body or "45-51-1" in body:
             present.append("home still shows an in-progress Week 12 record")
         tnf = body.split('id="tnf"', 1)[-1].split("</div>", 1)[0]
         if ("BAL +10.5" not in tnf) or "BAL @ CIN" not in tnf or "Lean (downgraded)" not in tnf:
@@ -623,12 +626,14 @@ def check(name, status, body, markers):
         or "model side only, never recommended" not in card_table
     ):
         present.append("Week 17 Thursday card table is incomplete")
-    if name == "homepage" and ('data-yt="04Y_tiJnsbM"' not in body or 'data-yt="yyVF0iTj6NE"' in body or 'data-yt="0jJNacTcdY0"' in body or 'data-yt="BQ5B6eK55KQ"' in body or 'data-yt="Px97aqAy3ng"' in body or 'data-yt="0Xcpz2yzVew"' in body):
-        present.append("home latest Short is not the Week 16 leaders Short")
+    if name == "homepage" and ('data-yt="jeLX5LlkPlI"' not in body or 'data-yt="04Y_tiJnsbM"' in body or 'data-yt="yyVF0iTj6NE"' in body or 'data-yt="0jJNacTcdY0"' in body or 'data-yt="BQ5B6eK55KQ"' in body or 'data-yt="Px97aqAy3ng"' in body or 'data-yt="0Xcpz2yzVew"' in body):
+        present.append("home latest Short is not the Week 17 Thursday Short")
+    if name in ("homepage", "card", "shorts") and "Week 17 Thursday Short coming soon" in body:
+        present.append("Week 17 Short placeholder is still on the page")
     if name == "card":
         hero = body.split('id="tnf"', 1)[0]
-        if "Thu Dec 31, 2026 morning PT" not in hero or "Week 17 Thursday Short coming soon" not in body or "yyVF0iTj6NE" in hero or "0jJNacTcdY0" in hero:
-            present.append("Week 17 card is missing the Thursday stamp or still shows a Week 16 Short as the Week 17 video")
+        if "Thu Dec 31, 2026 morning PT" not in hero or "jeLX5LlkPlI" not in hero or "yyVF0iTj6NE" in hero or "0jJNacTcdY0" in hero:
+            present.append("Week 17 card is missing the Thursday stamp or Short, or still shows a Week 16 Short as the Week 17 video")
     if name == "live" and ("Our Spread is the Week 17" not in body or "assets/live.js" not in body or "Week 17 has no card in the repo" in body):
         present.append("live board is not the Week 17 card")
     if name in ("homepage", "card", "live", "record") and (
@@ -717,7 +722,8 @@ def check(name, status, body, markers):
     if name == "week10-card" and ("Week 11" in body or "IND +12.5" in body or "WAS +6.5" in body or "LqjTjbZOWb4" in body or "aXnadwU-Z7U" in body):
         present.append("week 11 card leaked into the week 10 archive")
     order_bad = name == "shorts" and (
-        body.find("04Y_tiJnsbM") > body.find("yyVF0iTj6NE")
+        body.find("jeLX5LlkPlI") > body.find("04Y_tiJnsbM")
+        or body.find("04Y_tiJnsbM") > body.find("yyVF0iTj6NE")
         or body.find("yyVF0iTj6NE") > body.find("0jJNacTcdY0")
         or body.find("0jJNacTcdY0") > body.find("BQ5B6eK55KQ")
         or body.find("BQ5B6eK55KQ") > body.find("Px97aqAy3ng")
