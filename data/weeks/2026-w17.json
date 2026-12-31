@@ -10,13 +10,12 @@
   "market_source": "no separate market table on this Thursday card (blank, not invented)",
   "hfa_note": "Home field is about 2 points, and 0 at a neutral site. Thursday card uses Vector's Tuesday Dec 29 model with Wednesday Dec 30 injury and line estimates; Thursday morning checked the NFL.com and public injury reports. This is not a fresh fully reconciled numerical run. Approximate values are marked. Saturday Jan 2 update to follow.",
   "update_note": "Thursday Dec 31, 2026 morning card of record. Every game has a side; no passes. One Best Bet: DAL -3. Thursday night Lean (downgraded): BAL +10.5. Top picks: DAL -3, HOU +3.5, ATL +2.5, DEN -2.5. TEN +2.5 and ARI +5.5 are model sides only. PHI +17 is a model side only, never recommended. Every edge under 1.0 is a coin flip / model side, not a recommendation. Tiers are confidence labels, not proven probabilities. Games run Thursday, Saturday, Sunday, and Monday, including dates in 2027. No byes. Thursday card uses Vector's Tuesday Dec 29 model with Wednesday Dec 30 injury and line estimates; Thursday morning checked the NFL.com and public injury reports. This is not a fresh fully reconciled numerical run. Approximate values are marked. Saturday Jan 2 update to follow. Entertainment only, not betting advice.",
-  "video_url": null,
-  "youtube_short_url": null,
-  "short_placeholder": "Week 17 Thursday Short coming soon",
-  "video_url_note": "The Week 17 Thursday Short is built but not uploaded yet. No Week 17 video URL is published. Previous Shorts stay labeled with their own weeks.",
+  "video_url": "https://www.youtube.com/shorts/jeLX5LlkPlI",
+  "youtube_short_url": "https://www.youtube.com/shorts/jeLX5LlkPlI",
+  "video_url_note": "Verified public YouTube Short on @VectorPicks, published Thu Dec 31, 2026.",
   "short": {
-    "title": "Week 17 Thursday Short coming soon",
-    "youtube_url": null
+    "title": "Week 17 NFL AI Picks: BAL +10.5 Thursday (BAL @ CIN) | Week 16 Recap 10-6 #Shorts",
+    "youtube_url": "https://www.youtube.com/shorts/jeLX5LlkPlI"
   },
   "tnf": {
     "game": "BAL @ CIN",
@@ -361,7 +360,7 @@
     "Week 17 power rankings stay the Tuesday board already posted.",
     "The Week 17 AI board stays its own board and is not graded from this card.",
     "Week 4's 13 unpublished model sides stay off the record.",
-    "Week 17 Thursday Short coming soon. The Short is built but not uploaded yet. No Week 17 video URL is published. Previous Shorts stay labeled with their own weeks.",
+    "The Week 17 Thursday Short is https://www.youtube.com/shorts/jeLX5LlkPlI. It is the published Thursday card. It is not a line change. Previous Shorts stay labeled with their own weeks.",
     "OFFICIAL Week 16 leader results are contest-leader rows, not Vector picks."
   ]
 }

@@ -109,7 +109,9 @@ def test_built_pages():
     assert "Week 16 final 16/16 at original Westgate lines, Wednesday Dec 23 card of record: full card 10-6-0, Best Bets 1-0-0 (KC +3 won, SF 9, KC 20), Leans 0-0-0, Card 9-6-0." in home
     assert "NYG 10, DET 17" in home and "NYG +5.5 lost" in home
     assert "11-5-0" in home
-    assert "Week 17 Thursday Short coming soon" in home
+    assert "Week 17 Thursday Short coming soon" not in home
+    assert "jeLX5LlkPlI" in home and 'data-yt="jeLX5LlkPlI"' in home
+    assert "Week 17 NFL AI Picks: BAL +10.5 Thursday (BAL @ CIN) | Week 16 Recap 10-6 #Shorts" in home
     assert "{{YOUTUBE_SHORT_URL}}" not in home and "{{TIKTOK_URL}}" not in home
     box = home.split('class="panel record-box"', 1)[1].split("</section>", 1)[0]
     assert "15-12-0" in box and "22-28-0" in box and "43-44-3" in box and "81-85-3" in box
@@ -126,11 +128,9 @@ def test_built_pages():
     assert "Vector power rankings entering Week 15" not in home
     assert "Vector power rankings entering Week 14" not in home
     shorts = open(os.path.join(root, "shorts.html"), encoding="utf-8").read()
-    assert "04Y_tiJnsbM" in home and 'data-yt="04Y_tiJnsbM"' in home
-    assert "Week 16 Westgate SuperContest Top 5 Leaders | Steelers and Raiders on 3 of 5 #Shorts" in home
-    assert "yyVF0iTj6NE" in home and 'data-yt="yyVF0iTj6NE"' not in home
-    assert "Week 16 Saturday Update: 2-2 Start, Best Bet KC +3 | Vector Picks #Shorts" in home
-    assert "0jJNacTcdY0" in home
+    assert "04Y_tiJnsbM" not in home and 'data-yt="04Y_tiJnsbM"' not in home
+    assert "yyVF0iTj6NE" not in home and 'data-yt="yyVF0iTj6NE"' not in home
+    assert "0jJNacTcdY0" not in home
     assert 'data-yt="0jJNacTcdY0"' not in home
     assert 'data-yt="BQ5B6eK55KQ"' not in home and 'data-yt="Px97aqAy3ng"' not in home and 'data-yt="0Xcpz2yzVew"' not in home
     assert "Contest-leader rows are not Vector picks" in home
@@ -139,7 +139,10 @@ def test_built_pages():
     assert "LAMBDA LAMBDA LAMBDA-1" in home
     assert "JJ &amp; JF-1" in home
     assert "These standings are not Vector picks." in home
-    assert "Week 16" in home.split('class="panel home-short"', 1)[1].split("</section>", 1)[0]
+    assert "Week 17" in home.split('class="panel home-short"', 1)[1].split("</section>", 1)[0]
+    assert "jeLX5LlkPlI" in shorts and shorts.find("jeLX5LlkPlI") < shorts.find("04Y_tiJnsbM")
+    assert "youtube-nocookie.com/embed/jeLX5LlkPlI" in shorts
+    assert "Week 17 NFL AI Picks: BAL +10.5 Thursday (BAL @ CIN) | Week 16 Recap 10-6 #Shorts" in shorts
     assert 'data-yt="vrJB_xGHe2o"' not in home and 'data-yt="0NC66TPywiY"' not in home and 'data-yt="VMwVPQtbbeo"' not in home
     assert 'data-yt="aXnadwU-Z7U"' not in home and 'data-yt="Qd7DWqq_jy8"' not in home
     assert "Entertainment only, not betting advice" in home
@@ -262,7 +265,9 @@ def test_built_pages():
     phi_row = card_table.split("PHI @ SF", 1)[-1].split("</tr>", 1)[0]
     assert "PHI +17" in phi_row and "never recommended" in phi_row
     assert "card-2026-w16.html" in card
-    assert "Week 17 Thursday Short coming soon" in card
+    assert "Week 17 Thursday Short coming soon" not in card
+    assert "jeLX5LlkPlI" in card
+    assert "https://www.youtube.com/shorts/jeLX5LlkPlI" in card
     assert "yyVF0iTj6NE" not in card.split('id="tnf"', 1)[0]
     w16_card = open(os.path.join(root, "card-2026-w16.html"), encoding="utf-8").read()
     assert "Wed Dec 23, 2026 ~9:00 PM PT" in w16_card and "Saturday update (Dec 26, 2026)" in w16_card
@@ -325,7 +330,10 @@ def test_built_pages():
     assert "model side only, never recommended" in card
     hero = card.split('id="tnf"', 1)[0]
     assert "Thu Dec 31, 2026 morning PT" in hero
+    assert "jeLX5LlkPlI" in hero
     assert "yyVF0iTj6NE" not in hero and "0jJNacTcdY0" not in hero and "04Y_tiJnsbM" not in hero
+    w17_card = open(os.path.join(root, "card-2026-w17.html"), encoding="utf-8").read()
+    assert "jeLX5LlkPlI" in w17_card and "Week 17 Thursday Short coming soon" not in w17_card
     assert "LAMBDA LAMBDA LAMBDA-1" in card and "OFFICIAL Week 16 leader results" in card
     assert "Contest-leader rows are not Vector picks" in card
     assert "K7FP7elGkwE" in w14_card and "HIPPOBOY320-1 41-22-2" in w14_card and "45-17-3" in w14_card

@@ -1189,7 +1189,7 @@ def build_card(w, tidx, fname, preface=""):
             f'Graded results use the {e(prior_name)} picks.</p>\n'
         )
     changes_html = changes_since_tuesday_html(w)
-    as_of_attr = ' id="card-as-of"' if int(w.get("week") or 0) in (13, 14, 15, 16) else ""
+    as_of_attr = ' id="card-as-of"' if int(w.get("week") or 0) in (13, 14, 15, 16, 17) else ""
     grade_html = ""
     if int(w["week"]) >= FULL_CARD_FROM_WEEK:
         sentence = week_final_sentence(list(tidx.values()), w["season"], w["week"])
@@ -7097,7 +7097,8 @@ def validate_week17():
         "JJ &amp; JF-1",
         "48-31-1",
         "48.50 points",
-        "Week 17 Thursday Short coming soon",
+        "jeLX5LlkPlI",
+        "Week 17 NFL AI Picks: BAL +10.5 Thursday (BAL @ CIN) | Week 16 Recap 10-6 #Shorts",
         model_note,
         "Entertainment only, not betting advice.",
         "Vector power rankings entering Week 17 (2026)",
@@ -7160,8 +7161,10 @@ def validate_week17():
         raise SystemExit("weekly card lost the Thursday stamp or the line provenance")
     if "yyVF0iTj6NE" in card.split('id="tnf"', 1)[0] or "0jJNacTcdY0" in card.split('id="tnf"', 1)[0]:
         raise SystemExit("Week 17 card presents a Week 16 video as the Week 17 video")
-    if "Week 17 Thursday Short coming soon" not in card:
-        raise SystemExit("Week 17 card is missing the Short placeholder")
+    if "jeLX5LlkPlI" not in card or "Week 17 Thursday Short coming soon" in card:
+        raise SystemExit("Week 17 card is missing the Thursday Short or still shows the placeholder")
+    if "jeLX5LlkPlI" not in w17 or "Week 17 Thursday Short coming soon" in w17:
+        raise SystemExit("Week 17 archive is missing the Thursday Short or still shows the placeholder")
     if "card-2026-w16.html" not in card:
         raise SystemExit("Week 17 card does not link the Week 16 archive")
     if "Wed Dec 23, 2026 ~9:00 PM PT" not in w16 or "10-6-0" not in w16 or "NYG 10, DET 17" not in w16:
@@ -7189,10 +7192,12 @@ def validate_week17():
     card17 = json.load(open(os.path.join(DATA, "weeks", "2026-w17.json"), encoding="utf-8"))
     if card17.get("as_of") != "Thu Dec 31, 2026 morning PT" or card17.get("line_source") != provenance:
         raise SystemExit("Week 17 card stamp or line provenance changed")
-    if card17.get("video_url") or card17.get("youtube_short_url") or (card17.get("short") or {}).get("youtube_url"):
-        raise SystemExit("Week 17 card published a video URL before the Short was uploaded")
-    if card17.get("short_placeholder") != "Week 17 Thursday Short coming soon":
-        raise SystemExit("Week 17 Short placeholder changed")
+    if card17.get("video_url") != "https://www.youtube.com/shorts/jeLX5LlkPlI":
+        raise SystemExit("Week 17 card video slot is not the Thursday Short")
+    if (card17.get("short") or {}).get("youtube_url") != "https://www.youtube.com/shorts/jeLX5LlkPlI":
+        raise SystemExit("Week 17 card Short title slot is not the Thursday Short")
+    if card17.get("short_placeholder"):
+        raise SystemExit("Week 17 Short placeholder is still set")
     if len(card17.get("games") or []) != 16 or any(g.get("predicted_score") for g in card17["games"]):
         raise SystemExit("Week 17 card is not 16 games or invented a predicted score")
     if [g["pick"] for g in card17["games"] if g.get("tier") == "Best Bet"] != ["DAL -3"]:
@@ -7223,11 +7228,18 @@ def validate_week17():
     w16_ai = open(os.path.join(OUT, "ai-picks-2026-w16.html"), encoding="utf-8").read()
     if "<title>AI Picks Week 16 2026 archive |" not in w16_ai or "Gemini: No answer this week." not in w16_ai:
         raise SystemExit("Week 16 AI archive was rewritten")
-    for vid in ("04Y_tiJnsbM", "yyVF0iTj6NE", "0jJNacTcdY0", "BQ5B6eK55KQ", "Px97aqAy3ng", "0Xcpz2yzVew"):
+    for vid in ("jeLX5LlkPlI", "04Y_tiJnsbM", "yyVF0iTj6NE", "0jJNacTcdY0", "BQ5B6eK55KQ", "Px97aqAy3ng", "0Xcpz2yzVew"):
         if vid not in shorts:
             raise SystemExit(f"shorts page dropped {vid}")
-    if shorts.find("04Y_tiJnsbM") > shorts.find("yyVF0iTj6NE") or shorts.find("yyVF0iTj6NE") > shorts.find("0jJNacTcdY0"):
-        raise SystemExit("Week 16 leaders Short is not ahead of the Saturday Short and the Wednesday-night Short")
+    if shorts.find("jeLX5LlkPlI") > shorts.find("04Y_tiJnsbM") or shorts.find("04Y_tiJnsbM") > shorts.find("yyVF0iTj6NE") or shorts.find("yyVF0iTj6NE") > shorts.find("0jJNacTcdY0"):
+        raise SystemExit("Week 17 Thursday Short is not ahead of the Week 16 Shorts")
+    if 'data-yt="jeLX5LlkPlI"' not in home or 'data-yt="04Y_tiJnsbM"' in home:
+        raise SystemExit("home Latest Short is not the Week 17 Thursday Short")
+    if "Week 17 Thursday Short coming soon" in home or "Week 17 Thursday Short coming soon" in card or "Week 17 Thursday Short coming soon" in shorts:
+        raise SystemExit("Week 17 Short placeholder is still on a current page")
+    listed = json.load(open(os.path.join(DATA, "shorts.json"), encoding="utf-8"))["shorts"]
+    if "jeLX5LlkPlI" not in (listed[0].get("youtube_url") or "") or listed[0].get("date") != "2026-12-31" or int(listed[0].get("week") or 0) != 17:
+        raise SystemExit("shorts.json does not lead with the Week 17 Thursday Short")
     sitemap = open(os.path.join(OUT, "sitemap.xml"), encoding="utf-8").read()
     if "https://www.vectorpicks.com/card-2026-w17.html" not in sitemap or "https://www.vectorpicks.com/card-2026-w16.html" not in sitemap:
         raise SystemExit("sitemap is missing a Week 17 or Week 16 card archive")
