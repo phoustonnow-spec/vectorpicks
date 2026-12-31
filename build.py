@@ -442,6 +442,12 @@ def rec_text(rs):
     return t["rec"][:-2] if t["P"] == 0 else t["rec"]
 
 def week16_pending_html(rows):
+    pending17 = [r for r in rows if int(r["Week"]) == 17 and r["_res"] == "pending"]
+    if pending17:
+        best = sum(1 for r in pending17 if r["Tier"] == "Best Bet")
+        lean = sum(1 for r in pending17 if r["Tier"] == "Lean")
+        card = sum(1 for r in pending17 if r["Tier"] == "Card")
+        return f'<p class="note">Week 17 pending: {len(pending17)} ({best} Best Bet, {lean} Lean, {card} Card)</p>'
     pending = [r for r in rows if int(r["Week"]) == 16 and r["_res"] == "pending"]
     if not pending:
         return ""
@@ -503,13 +509,14 @@ def tnf_html(w, row=None):
     note_html = f'<p class="note">{e(note)}</p>' if note else ""
     history = (tnf.get("tuesday_view") or "").strip()
     history_html = f'<p class="note">{e(history)}</p>' if history else ""
+    approx = "approximately " if tnf.get("approximate") else ""
     return (
         f'<div class="callout" id="tnf"><p class="kicker">Thursday night</p>'
         f'<p><b>{e(minus(tnf.get("pick") or ""))}</b> {tier_badge(tnf.get("tier") or "")} '
         f'{e(tnf.get("game") or "")}. Kickoff {e(tnf.get("kickoff_pt") or "")}. '
         f'Westgate {e(minus(tnf.get("westgate") or ""))}.</p>'
-        f'<p class="note">Our Spread {e(minus(tnf.get("our_spread") or ""))}. '
-        f'{"Edge" if int((w or {}).get("week") or 0) >= 16 else "Gap"} {gap_text({"gap": tnf.get("gap")})}.</p>'
+        f'<p class="note">Our Spread {approx}{e(minus(tnf.get("our_spread") or ""))}. '
+        f'{"Edge" if int((w or {}).get("week") or 0) >= 16 else "Gap"} {approx}{gap_text({"gap": tnf.get("gap")})}.</p>'
         f'{note_html}{history_html}{grade}</div>\n'
     )
 
@@ -989,10 +996,21 @@ def prior_recap_html(w):
         f'{leaders_html(w)}</section>\n'
     )
 
+def short_placeholder_html(w):
+    """Visible placeholder when this week's Short is built but not uploaded."""
+    text = ((w or {}).get("short_placeholder") or "").strip()
+    url = (w or {}).get("video_url") or ((w or {}).get("short") or {}).get("youtube_url") or (w or {}).get("youtube_short_url")
+    if text and not yt_id(url or ""):
+        return f'<p class="note" id="week-short-placeholder">{e(text)}</p>\n'
+    return ""
+
 def card_short_html(w):
     short = (w or {}).get("short") or {}
     # video_url is the Thursday Short slot. Empty or null renders nothing.
     url = (w or {}).get("video_url") or short.get("youtube_url") or ""
+    placeholder = short_placeholder_html(w)
+    if placeholder and not yt_id(url):
+        return placeholder
     vid = yt_id(url)
     saturday = (w or {}).get("saturday_update") or {}
     sat_url = saturday.get("video_url") or ""
@@ -1032,7 +1050,8 @@ def edge_card_table_html(w, tidx):
     rows = ""
     for g in w["games"]:
         our = g.get("our") or ""
-        our_cell = f"<b>{e(minus(our))}</b>" if str(our).strip() else "\u2014"
+        approx = "approx. " if g.get("approximate") else ""
+        our_cell = f"<b>{approx}{e(minus(our))}</b>" if str(our).strip() else "\u2014"
         cls = TIER_CLASS.get(tier_key(g.get("tier")), "card")
         pick_html = e(minus(g["pick"]))
         tier_html = tier_badge(tier_key(g.get("tier")) if g.get("model_only") else g["tier"])
@@ -1045,7 +1064,7 @@ def edge_card_table_html(w, tidx):
 <td data-l="{e(line_col)} line">{e(minus(g['westgate']))}</td>
 <td data-l="Our Spread">{our_cell}</td>
 <td data-l="Pick" class="pick">{pick_html}</td>
-<td data-l="Edge" class="gap">{gap_text(g)}</td>
+<td data-l="Edge" class="gap">{approx}{gap_text(g)}</td>
 <td data-l="Tier">{tier_html}</td>
 <td data-l="Predicted score">{e(predicted)}</td>
 <td class="note-cell" data-l="Note">{e(minus(g['note']))}</td>
@@ -1694,10 +1713,18 @@ def home_short_section(sh, week_no):
         )
         also_html = f'<p class="note">Also this week: {links}.</p>'
     results_note = leader_home_note(sh, week_no)
+    placeholder = ""
+    featured_week = next((item for item in (globals().get("WEEKS") or []) if int(item.get("week") or 0) == int(week_no or 0)), None)
+    if featured_week:
+        placeholder = short_placeholder_html(featured_week)
     if not facade:
-        return '<section class="panel"><h2>Latest Short</h2><p class="muted">A new Short is on the way.</p><p><a href="shorts.html">Shorts &rarr;</a></p></section>'
+        return (
+            '<section class="panel"><h2>Latest Short</h2>'
+            f'{placeholder}'
+            '<p class="muted">A new Short is on the way.</p><p><a href="shorts.html">Shorts &rarr;</a></p></section>'
+        )
     return (
-        f'<section class="panel home-short"><h2>Latest Short</h2>{facade}'
+        f'<section class="panel home-short"><h2>Latest Short</h2>{placeholder}{facade}'
         f'<p class="muted">{e(short_title)}</p>'
         f'{also_html}'
         f'{results_note}'
@@ -1819,7 +1846,7 @@ def published_pick(game, away_abbr, home_abbr):
     """Westgate side we actually publish. Pass and 'No side' stay blank."""
     tier = (game.get("tier") or "").strip()
     empty = {"pick_team": None, "pick_abbr": None, "pick_line": None, "pick_label": None, "tier": tier or None}
-    if tier not in PUBLISHED_TIERS:
+    if tier not in PUBLISHED_TIERS and tier_key(tier) not in PUBLISHED_TIERS and tier_key(tier) != "Pick":
         return empty
     parsed = parse_our(game.get("pick") or "")
     if not parsed or parsed[0] not in (away_abbr, home_abbr) or parsed[0] not in ABBR:
@@ -4689,8 +4716,29 @@ def validate_sources(weeks, rows, shorts):
                 if any((r.get("Final Score") or "").strip() or (r.get("Units") or "").strip() for r in week16_rows):
                     raise SystemExit("week 16 tracker has a result or units before a grade")
             want_pending = 0 if week16_complete else (12 if week16_graded else 16)
+            week17_rows = [r for r in rows if int(r["Week"]) == 17]
+            if week17_rows:
+                want_pending += len([r for r in week17_rows if r["_res"] == "pending"])
             if tally(rows)["pending"] != want_pending:
-                raise SystemExit("tracked pending count is not the remaining Week 16 rows")
+                raise SystemExit("tracked pending count is not the remaining Week 16 or Week 17 rows")
+        week17_rows = [r for r in rows if int(r["Week"]) == 17]
+        if week17_rows:
+            if len(week17_rows) != 16:
+                raise SystemExit("week 17 tracker is not 16 rows")
+            if sum(1 for r in week17_rows if r["Tier"] == "Best Bet") != 1 or sum(1 for r in week17_rows if r["Tier"] == "Lean") != 1 or sum(1 for r in week17_rows if r["Tier"] == "Card") != 14:
+                raise SystemExit("week 17 tracker tiers are not 1 Best Bet, 1 Lean, and 14 Card")
+            if any(r["_res"] != "pending" for r in week17_rows):
+                raise SystemExit("week 17 tracker is not 16 pending rows")
+            if any((r.get("Final Score") or "").strip() or (r.get("Units") or "").strip() for r in week17_rows):
+                raise SystemExit("week 17 tracker has a result or units before a grade")
+            dal17 = next(r for r in week17_rows if r["Game"] == "NYG@DAL")
+            bal17 = next(r for r in week17_rows if r["Game"] == "BAL@CIN")
+            if dal17["Pick"] != "DAL" or str(dal17["Line"]) != "-3" or dal17["Tier"] != "Best Bet":
+                raise SystemExit("week 17 Best Bet is not DAL -3")
+            if bal17["Pick"] != "BAL" or str(bal17["Line"]) != "+10.5" or bal17["Tier"] != "Lean" or bal17["Date"] != "2026-12-31":
+                raise SystemExit("week 17 Lean is not BAL +10.5 on 2026-12-31")
+            if any(not str(r["Date"]).startswith("2027-") for r in week17_rows if r["Game"] != "BAL@CIN"):
+                raise SystemExit("week 17 tracker dates after Thursday do not cross into 2027")
         card16_final = json.load(open(os.path.join(DATA, "weeks", "2026-w16.json")))
         if week16_complete:
             if "10-6-0" not in (card16_final.get("final_note") or "") or "Graded rows stay the Wednesday-night card" not in (card16_final.get("final_note") or ""):
@@ -6993,309 +7041,207 @@ def validate_week15():
     print("OK week 15: Saturday update separate, TNF LAC +10.5 win, Thursday card unchanged, 15 pending, tracked 14-12 / 22-28 / 25-32-3 / 62-73-3")
 
 def validate_week17():
-    """Week 17 AI board is current. The Week 17 card stays pending. Week 16 stays the graded Wednesday-night archive."""
+    """Week 17 Thursday card is current. Week 16 stays the graded Wednesday-night archive."""
     home = open(os.path.join(OUT, "index.html"), encoding="utf-8").read()
     card = open(os.path.join(OUT, "card.html"), encoding="utf-8").read()
+    w17 = open(os.path.join(OUT, "card-2026-w17.html"), encoding="utf-8").read()
     w16 = open(os.path.join(OUT, "card-2026-w16.html"), encoding="utf-8").read()
     w15 = open(os.path.join(OUT, "card-2026-w15.html"), encoding="utf-8").read()
     record = open(os.path.join(OUT, "record.html"), encoding="utf-8").read()
     live = open(os.path.join(OUT, "live.html"), encoding="utf-8").read()
     ai = open(os.path.join(OUT, "ai-picks.html"), encoding="utf-8").read()
     shorts = open(os.path.join(OUT, "shorts.html"), encoding="utf-8").read()
-    status = "Week 17 card pending: the Week 17 contest selection sheet was not posted as of Tue Dec 29, 2026 morning PT."
-    final16 = "Week 16 final 10-6-0 (Best Bets 1-0-0, Leans 0-0-0, Card 9-6-0)."
+    pending_gone = (
+        "Week 17 card pending: the Week 17 contest selection sheet was not posted as of Tue Dec 29, 2026 morning PT.",
+        "Week 17 power rankings are posted. The Week 17 card is not.",
+        "No Week 17 picks, edges, or line comparisons are published here.",
+        "Week 17 has no card in the repo",
+    )
+    for doc, name in ((home, "home"), (card, "card"), (live, "live"), (record, "record"), (w17, "week 17 archive")):
+        for stale in pending_gone:
+            if stale in doc:
+                raise SystemExit(f"{name} still has {stale}")
+    recap16 = "Week 16 final 16/16 at original Westgate lines, Wednesday Dec 23 card of record: full card 10-6-0, Best Bets 1-0-0 (KC +3 won, SF 9, KC 20), Leans 0-0-0, Card 9-6-0."
+    provenance = "Westgate SuperContest Week 17 sheet, PDF created Wed Dec 30 11:36 AM PT"
+    model_note = "Tuesday Dec 29 model with Wednesday Dec 30 injury and line estimates"
     for needle in (
         "Week 17",
         stamp_pt(today_pt()),
-        "Week 17 power rankings are posted. The Week 17 card is not.",
-        status,
-        "No Week 17 picks, edges, or line comparisons",
-        "Vector power rankings entering Week 17 (2026)",
-        "movement vs. Week 16 Tuesday",
-        'id="rankings"',
-        'id="week-17-status"',
-        "BAL @ CIN (Thu Dec 31, 5:15 PM PT)",
-        "HOU @ GB (Mon Jan 4, 5:15 PM PT)",
-        "No byes in Week 17.",
-        'id="week-16-final"',
-        final16,
+        "Thu Dec 31, 2026 morning PT",
+        provenance,
+        "BAL +10.5",
+        "BAL @ CIN",
+        "Thu Dec 31, 5:15 PM PT",
+        "CIN -10.5",
+        "Lean (downgraded)",
+        "DAL -3",
+        "HOU +3.5",
+        "ATL +2.5",
+        "DEN -2.5",
+        "TEN +2.5",
+        "ARI +5.5",
+        "PHI +17",
+        "model side only, never recommended",
+        recap16,
         "NYG 10, DET 17",
         "NYG +5.5 lost",
-        "Graded rows stay the Wednesday-night card.",
-        "KC +3",
-        "SF 9, KC 20",
+        "11-5-0",
+        "81-85-3",
         "15-12-0",
         "22-28-0",
         "43-44-3",
-        "81-85-3",
-        "+3u",
-        "-6u",
-        "-1u",
-        "-4u",
+        "OFFICIAL Week 16 leader results",
+        "LAMBDA LAMBDA LAMBDA-1",
+        "52-25-3",
+        "53.50 points",
+        "JJ &amp; JF-1",
+        "48-31-1",
+        "48.50 points",
+        "Week 17 Thursday Short coming soon",
+        model_note,
         "Entertainment only, not betting advice.",
-        "04Y_tiJnsbM",
-        "yyVF0iTj6NE",
-        "0jJNacTcdY0",
-        "Saturday update (Dec 26, 2026)",
-        "Wednesday-night card",
-        "11-5-0",
+        "Vector power rankings entering Week 17 (2026)",
+        'id="rankings"',
+        'id="tnf"',
+        "Chidobe Awuzie",
+        "Swayze Bozeman",
     ):
         if needle not in home:
             raise SystemExit(f"home is missing {needle}")
-    for stale in (
-        "Week 16 pending: 12",
-        "12 pending",
-        "73-81-3",
-        "36-40-3",
-        "-8u",
-        "Week 16 power rankings are posted",
-        "Our Spread is the Week 16",
-        "Week 16 card pending",
+        if needle not in card and needle not in ("Vector power rankings entering Week 17 (2026)", 'id="rankings"', stamp_pt(today_pt())):
+            raise SystemExit(f"card is missing {needle}")
+    if "card-2026-w16.html" not in card:
+        raise SystemExit("Week 17 card does not link the Week 16 archive")
+    if "Week 16 card pending" in home or "The Week 16 card is not." in home:
+        raise SystemExit("home still says the Week 16 card is pending")
+    tnf = home.split('id="tnf"', 1)[-1].split("</div>", 1)[0]
+    if "BAL +10.5" not in tnf or "BAL @ CIN" not in tnf or "Lean (downgraded)" not in tnf or "approximately" not in tnf:
+        raise SystemExit("home TNF block is not the BAL +10.5 Lean")
+    if "DAL -3" not in home or "Best Bet" not in home:
+        raise SystemExit("home is missing the DAL -3 Best Bet")
+    top = home.split('id="week-17-top5"', 1)[-1].split("</ol>", 1)[0]
+    if "DAL" not in top or "HOU +3.5" not in top or "ATL +2.5" not in top or "DEN" not in top:
+        raise SystemExit("home top picks are not DAL -3, HOU +3.5, ATL +2.5, DEN -2.5")
+    if "MIN" in top or "PHI" in top or "TEN" in top or "ARI" in top:
+        raise SystemExit("home top picks recommend a side that stays off the highlight list")
+    table = home.split('id="week-17-card-table"', 1)[-1].split("</section>", 1)[0]
+    if table.count("<tr") != 17:
+        raise SystemExit("home Week 17 card table is not 16 games")
+    if "Predicted score" in table and any(score in table for score in ("BAL 17", "CIN 24", "DAL 27")):
+        raise SystemExit("Week 17 card invented a predicted score")
+    for game, pick in (
+        ("BAL @ CIN", "BAL +10.5"),
+        ("WAS @ JAX", "WAS +6.5"),
+        ("KC @ LAC", "KC"),
+        ("NYG @ DAL", "DAL"),
+        ("PHI @ SF", "PHI +17"),
+        ("HOU @ GB", "HOU +3.5"),
+        ("PIT @ TEN", "TEN +2.5"),
+        ("LV @ ARI", "ARI +5.5"),
     ):
-        if stale in home:
-            raise SystemExit(f"home still has a stale marker ({stale})")
+        row = table.split(game, 1)[-1].split("</tr>", 1)[0]
+        if pick not in row and pick.replace("-", "\u2212") not in row and pick.replace("+", "+") not in row:
+            raise SystemExit(f"Week 17 table is missing {pick} for {game}")
+    phi_row = table.split("PHI @ SF", 1)[-1].split("</tr>", 1)[0]
+    if "never recommended" not in phi_row:
+        raise SystemExit("PHI +17 is not labeled never recommended")
     box = home.split('class="panel record-box"', 1)[1].split("</section>", 1)[0]
     for needle in (
-        ">15-12-0</div><div class=\"rec-sub\">+3u &middot; 0 pending</div>",
-        ">22-28-0</div><div class=\"rec-sub\">-6u &middot; 0 pending</div>",
-        ">43-44-3</div><div class=\"rec-sub\">-1u &middot; 0 pending</div>",
-        ">81-85-3</div><div class=\"rec-sub\">-4u &middot; 0 pending</div>",
+        ">15-12-0</div><div class=\"rec-sub\">+3u &middot; 1 pending</div>",
+        ">22-28-0</div><div class=\"rec-sub\">-6u &middot; 1 pending</div>",
+        ">43-44-3</div><div class=\"rec-sub\">-1u &middot; 14 pending</div>",
+        ">81-85-3</div><div class=\"rec-sub\">-4u &middot; 16 pending</div>",
     ):
         if needle not in box:
             raise SystemExit(f"home record box is missing {needle}")
-    rank = json.load(open(os.path.join(DATA, "rankings", "2026-w17.json")))
-    if rank["rows"][0]["team"] != "BUF" or rank["rows"][0]["rating"] != 6.1 or rank["rows"][-1]["team"] != "ARI" or rank["rows"][-1]["rating"] != -12.5:
-        raise SystemExit("Week 17 rankings are not BUF 6.1 through ARI -12.5")
-    if rank.get("byes") != [] or len(rank.get("games") or []) != 16:
-        raise SystemExit("Week 17 schedule or byes changed")
-    if "BUF" not in home or "ARI" not in home:
-        raise SystemExit("home rankings dropped BUF or ARI")
-    if status not in card or "Week 16" not in card:
-        raise SystemExit("weekly card is missing the Week 17 pending status or the Week 16 card")
-    if "Week 16 final" not in card and final16 not in card:
-        raise SystemExit("weekly card is not labeled Week 16 final")
-    if "Wed Dec 23, 2026 ~9:00 PM PT" not in card or "HOU -7" not in card or "NYG +5.5" not in card:
-        raise SystemExit("weekly card lost the Wednesday-night Week 16 card")
-    if "KC +3" not in card or "Best Bet" not in card or "model side only, never recommended" not in card:
-        raise SystemExit("weekly card lost a Wednesday-night Week 16 side")
-    if "Saturday update (Dec 26, 2026)" not in card or "DET" not in card:
-        raise SystemExit("weekly card lost the Saturday update")
-    saturday = card.split('id="week-16-saturday"', 1)[-1].split("</section>", 1)[0]
-    sat_body = saturday.split("<tbody>", 1)[-1].split("</tbody>", 1)[0]
-    if sat_body.count("<tr") != 16:
-        raise SystemExit("Saturday card is not 16 rows")
-    nyg_sat = sat_body.split("NYG @ DET", 1)[-1].split("</tr>", 1)[0]
-    if "DET" not in nyg_sat or "NYG +5.5" not in nyg_sat or "WIN" not in nyg_sat or "NYG 10, DET 17" not in nyg_sat:
-        raise SystemExit("Saturday NYG row is not the DET -5.5 win against the Wednesday-night NYG +5.5")
-    kc_sat = sat_body.split("SF @ KC", 1)[-1].split("</tr>", 1)[0]
-    if "KC +3" not in kc_sat or "WIN" not in kc_sat or "SF 9, KC 20" not in kc_sat:
-        raise SystemExit("Saturday SF row is not the graded KC +3 win")
-    if "yyVF0iTj6NE" not in card or "0jJNacTcdY0" not in card or "04Y_tiJnsbM" not in card:
-        raise SystemExit("Week 16 card dropped a published Short")
+    if "Week 17 pending: 16 (1 Best Bet, 1 Lean, 14 Card)" not in home or "Week 17 pending: 16 (1 Best Bet, 1 Lean, 14 Card)" not in record:
+        raise SystemExit("Week 17 pending count is missing")
+    if provenance not in card or "Thu Dec 31, 2026 morning PT" not in card:
+        raise SystemExit("weekly card lost the Thursday stamp or the line provenance")
+    if "yyVF0iTj6NE" in card.split('id="tnf"', 1)[0] or "0jJNacTcdY0" in card.split('id="tnf"', 1)[0]:
+        raise SystemExit("Week 17 card presents a Week 16 video as the Week 17 video")
+    if "Week 17 Thursday Short coming soon" not in card:
+        raise SystemExit("Week 17 card is missing the Short placeholder")
+    if "card-2026-w16.html" not in card:
+        raise SystemExit("Week 17 card does not link the Week 16 archive")
     if "Wed Dec 23, 2026 ~9:00 PM PT" not in w16 or "10-6-0" not in w16 or "NYG 10, DET 17" not in w16:
         raise SystemExit("Week 16 archive lost the Wednesday-night stamp or the Monday final")
+    if "Unofficial: Week 15 result" not in w16:
+        raise SystemExit("Week 16 archive lost the unofficial Week 15 leader note")
     if "Week 17" in w16.split('id="tnf"', 1)[0]:
         raise SystemExit("Week 16 archive hero picked up the Week 17 package")
-    if "NYG +5.5" not in w16 or "KC +3" not in w16:
-        raise SystemExit("Week 16 archive lost a Wednesday-night pick")
-    if "Thu Dec 17, 2026 8:50 AM PT" not in w15 or "NE 23, KC 20" not in w15 or "10-6-0" not in w15:
+    if "Thu Dec 17, 2026 8:50 AM PT" not in w15 or "NE 23, KC 20" not in w15:
         raise SystemExit("Week 15 archive lost the Thursday stamp or the Monday final")
-    if "Week 16" in w15.split('id="tnf"', 1)[0]:
-        raise SystemExit("Week 15 archive hero picked up the Week 16 package")
-    if final16 not in record or "NYG 10, DET 17" not in record or "81-85-3" not in record or "43-44-3" not in record:
-        raise SystemExit("record is missing the Week 16 final or the tracked totals")
-    if "Week 16 pending: 12" in record or "Week 16 pending: 16" in record.split("<h2>Gaps, not a complete season</h2>", 1)[0]:
-        raise SystemExit("record still shows Week 16 pending")
-    graded_tbl = record.split("<h2>Graded picks</h2>", 1)[-1].split("<h2>Pending</h2>", 1)[0]
-    for game, score, mark in (
-        ("HOU@PHI", "HOU 17, PHI 13", "LOSS"),
-        ("GB@CHI", "GB 19, CHI 21", "WIN"),
-        ("SF@KC", "SF 9, KC 20", "WIN"),
-        ("NYG@DET", "NYG 10, DET 17", "LOSS"),
-        ("WAS@MIN", "WAS 17, MIN 10", "WIN"),
-        ("CLE@BAL", "CLE 20, BAL 23", "WIN"),
-    ):
-        row = graded_tbl.split(game, 1)[-1].split("</tr>", 1)[0]
-        if score not in row or mark not in row:
-            raise SystemExit(f"record graded table is missing {game} {mark}")
+    if recap16 not in record or "81-85-3" not in record or "43-44-3" not in record:
+        raise SystemExit("record is missing the Week 16 recap or the tracked totals")
     pending_tbl = record.split("<h2>Pending</h2>", 1)[-1].split("</section>", 1)[0]
-    if "PENDING" in pending_tbl or "NYG@DET" in pending_tbl:
+    if pending_tbl.count("PENDING") != 16 or "BAL@CIN" not in pending_tbl or "HOU@GB" not in pending_tbl:
+        raise SystemExit("record pending table is not the 16 Week 17 rows")
+    if "NYG@DET" in pending_tbl:
         raise SystemExit("record pending table still lists a Week 16 row")
-    if "Week 17 has no card in the repo" not in live or "Week 16 final" not in live:
-        raise SystemExit("live board is not the Week 17 gap page")
-    if "Our Spread is the Week 16" in live or "assets/live.js" in live:
-        raise SystemExit("live board is still treating the Week 16 card as current")
-    if "<title>AI Picks Week 17 2026 |" not in ai or "<title>AI Picks Week 17 2026 archive |" in ai:
-        raise SystemExit("AI page title is not the Week 17 board")
-    grok_reason = "Grok was given the identical prompt (free Fast mode; its Auto, Expert and Heavy modes require a paid plan on this account). The first attempt stopped after about 11 minutes with no answer. On the one retry it answered but declined to pick any game, saying it could not verify the data the method needs. No Grok picks are shown or graded for Week 17."
-    for needle in (
-        "Wed Dec 30, 2026",
-        "Westgate line",
-        "Westgate SuperContest Week 17",
-        "Partial board.",
-        "Grok did not answer. Nothing was filled in.",
-        "Grok: No answer this week.",
-        grok_reason,
-        "three of four AIs with usable picks",
-        "three chatbots who answered",
-        "All 16 games are pending.",
-        "Every-game sides (provisional)",
-        "Provisional top 5 (DAL -3 provisional Best Bet; TEN +2.5 and ARI +5.5 model sides only, excluded; PHI +17 model side only, never recommended; edges under 1 point are coin flips)",
-        "model side only, never recommended",
-        "DAL \u22123",
-        "HOU +3.5",
-        "ATL +2.5",
-        "MIN \u22124.5",
-        "DEN \u22122.5",
-        "TEN +2.5",
-        "ARI +5.5",
-        "Sat 01/02",
-        "Sun 01/03",
-        "Mon 01/04",
-        "ai-picks-2026-w17.html",
-        "ai-picks-2026-w16.html",
-        "ai-picks-2026-w15.html",
-        "Entertainment only.",
-    ):
-        if needle not in ai:
-            raise SystemExit(f"AI page is missing {needle}")
-    if "AI Picks Week 17 pending" in ai or "No sides were invented." in ai:
-        raise SystemExit("AI page is still the Week 17 pending board")
-    if "four chatbots" in ai or "four of four" in ai:
-        raise SystemExit("AI page implies four AIs answered")
-    if "Final:" in ai.split('id="scoreboard"', 1)[0]:
-        raise SystemExit("Week 17 AI board graded a game that is not final")
-    grid = re.search(r'<table class="rec-table ai-grid">.*?</table>', ai, re.S)
-    if not grid or "Westgate line" not in grid.group(0):
-        raise SystemExit("Week 17 AI grid is missing")
-    game_rows = re.findall(r'<tr><td class="game">.*?</tr>', grid.group(0), re.S)
-    if len(game_rows) != 16:
-        raise SystemExit(f"Week 17 AI grid has {len(game_rows)} games, expected 16")
-    dal = next(row for row in game_rows if "NYG @ DAL" in row)
-    vec_cell = re.search(r'<td data-l="Vector"[^>]*>(.*?)</td>', dal, re.S)
-    if not vec_cell or "DAL" not in vec_cell.group(1) or "Best Bet" not in vec_cell.group(1):
-        raise SystemExit("AI Vector side for NYG @ DAL is not the DAL -3 Best Bet")
-    for label, claude_pick, chat_pick, gem_pick in (
-        ("BAL @ CIN", "CIN \u221210.5", "BAL +10.5", "CIN \u221210.5"),
-        ("NYG @ DAL", "NYG +3", "NYG +3", "NYG +3"),
-        ("PHI @ SF", "SF \u221217", "PHI +17", "PHI +17"),
-        ("DEN @ NE", "NE +2.5", "NE +2.5", "DEN \u22122.5"),
-        ("HOU @ GB", "GB \u22123.5", "HOU +3.5", "GB \u22123.5"),
-    ):
-        row = next(r for r in game_rows if label in r)
-        for name, pick in (("Claude", claude_pick), ("ChatGPT", chat_pick), ("Gemini", gem_pick)):
-            cell = re.search(rf'<td data-l="{name}"[^>]*>(.*?)</td>', row, re.S)
-            if not cell or pick not in cell.group(1):
-                raise SystemExit(f"AI {name} side for {label} is not {pick}")
-    phi_row = next(row for row in game_rows if "PHI @ SF" in row)
-    phi_cell = re.search(r'<td data-l="Vector"[^>]*>(.*?)</td>', phi_row, re.S)
-    if not phi_cell or "PHI +17" not in phi_cell.group(1) or "model side only, never recommended" not in phi_cell.group(1):
-        raise SystemExit("PHI @ SF Vector side is not labeled model side only, never recommended")
-    mia_row = next(row for row in game_rows if "BUF @ MIA" in row)
-    mia_cell = re.search(r'<td data-l="Vector"[^>]*>(.*?)</td>', mia_row, re.S)
-    if not mia_cell or "BUF" not in mia_cell.group(1) or "MIA +16.5" in mia_cell.group(1):
-        raise SystemExit("BUF @ MIA Vector side is not BUF -16.5")
-    for row in game_rows:
-        cell = re.search(r'<td data-l="Grok"[^>]*>(.*?)</td>', row, re.S)
-        bold = re.search(r"<b>(.*?)</b>", cell.group(1) if cell else "", re.S)
-        bold_text = re.sub(r"<[^>]+>", "", bold.group(1) if bold else "").strip()
-        if not cell or bold_text != "No answer this week" or "declined to pick any game" not in cell.group(1):
-            raise SystemExit("A Grok cell was hidden or filled in with a pick")
-        if 'data-l="Gemini"' not in row or "No answer this week" in (re.search(r'<td data-l="Gemini"[^>]*>(.*?)</td>', row, re.S).group(1)):
-            raise SystemExit("Gemini is missing from a Week 17 game row")
-    grok_card = re.search(r'<div class="panel" id="missing-grok">.*?</div>', ai, re.S)
-    if not grok_card or "No answer this week" not in grok_card.group(0) or grok_reason not in grok_card.group(0) or "<ol" in grok_card.group(0) or "Best bets" in grok_card.group(0):
-        raise SystemExit("Grok card is missing, hides the reason, or lists picks")
-    if 'id="missing-gemini"' in ai or "Gemini: No answer this week." in ai:
-        raise SystemExit("Week 17 AI page still treats Gemini as missing")
-    board = json.load(open(os.path.join(DATA, "ai-picks", "2026-w17.json"), encoding="utf-8"))
-    if board.get("partial") is not True or board.get("week") != 17 or board.get("as_of") != "Wed Dec 30, 2026":
-        raise SystemExit("Week 17 file is not the Wednesday partial board")
-    if [a.get("id") for a in board.get("ais") or []] != ["claude", "chatgpt", "gemini"]:
-        raise SystemExit("Week 17 AI board is not the Claude, ChatGPT and Gemini partial board")
-    if [m.get("id") for m in (board.get("missing_ais") or [])] != ["grok"]:
-        raise SystemExit("Week 17 file is not the Grok-missing board")
-    if grok_reason not in ((board.get("missing_ais") or [{}])[0].get("reason") or ""):
-        raise SystemExit("Week 17 Grok reason was rewritten")
-    if board["ais"][0].get("pick5") != ["JAX -6.5", "KC -7.5", "NE +2.5", "CLE -4.5", "CAR +3.5"]:
-        raise SystemExit("Claude top 5 was rewritten")
-    if board["ais"][1].get("pick5") != ["MIA +16.5", "NYJ +4.5", "ARI +5.5", "CAR +3.5", "DET +5.5"]:
-        raise SystemExit("ChatGPT top 5 was rewritten")
-    if board["ais"][2].get("pick5") != ["NYG +3", "CAR +3.5", "ARI +5.5", "DET +5.5", "TB +3.5"]:
-        raise SystemExit("Gemini top 5 was rewritten")
-    vec = board.get("vector") or {}
-    if vec.get("sides", {}).get("NYG@DAL") != "DAL -3" or vec.get("pick5") != ["DAL -3", "HOU +3.5", "ATL +2.5", "MIN -4.5", "DEN -2.5"]:
-        raise SystemExit("Vector Week 17 Best Bet or top 5 was rewritten")
-    if any(str(p).startswith("PHI") or str(p).startswith("MIA") for p in (vec.get("pick5") or [])):
-        raise SystemExit("Vector Week 17 top 5 recommends PHI or MIA")
-    if any(str(b.get("pick") or "").startswith(("PHI", "MIA")) for b in (vec.get("best_bets") or [])):
-        raise SystemExit("Vector Week 17 Best Bet recommends PHI or MIA")
-    if vec.get("sides", {}).get("PIT@TEN") != "TEN +2.5" or vec.get("sides", {}).get("LV@ARI") != "ARI +5.5":
-        raise SystemExit("Vector TEN or ARI model side was rewritten")
-    phi_side = (vec.get("sides") or {}).get("PHI@SF")
-    if as_pick(phi_side) != "PHI +17" or not isinstance(phi_side, dict) or "never recommended" not in str(phi_side.get("note") or ""):
-        raise SystemExit("Vector PHI +17 is not labeled model side only, never recommended")
-    if vec.get("sides", {}).get("BUF@MIA") != "BUF -16.5":
-        raise SystemExit("Vector BUF @ MIA side was rewritten")
-    if "TEN +2.5" in (vec.get("pick5") or []) or "ARI +5.5" in (vec.get("pick5") or []):
-        raise SystemExit("Vector top 5 includes a model side that stays excluded")
-    vec_top5_lists = re.findall(r'Provisional top 5 \(DAL -3 provisional Best Bet; TEN \+2.5 and ARI \+5.5 model sides only, excluded; PHI \+17 model side only, never recommended; edges under 1 point are coin flips\)</h3><ol class="picks">(.*?)</ol>', ai, re.S)
-    if len(vec_top5_lists) < 2:
-        raise SystemExit("Vector provisional top 5 is missing from the card or the summary")
-    want_top5 = ["DAL \u22123", "HOU +3.5", "ATL +2.5", "MIN \u22124.5", "DEN \u22122.5"]
-    for raw in vec_top5_lists:
-        got = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", item)).strip().split(" ")[0:2] for item in re.findall(r"<li[^>]*>(.*?)</li>", raw, re.S)]
-        got = [" ".join(parts) for parts in got]
-        if got != want_top5:
-            raise SystemExit(f"Vector provisional top 5 is {got}")
-        if any(item.startswith("PHI") or item.startswith("MIA") for item in got):
-            raise SystemExit("Vector top 5 recommends PHI or MIA")
-    if [b.get("pick") for b in (vec.get("best_bets") or [])] != ["DAL -3"]:
-        raise SystemExit("Vector Best Bet is not DAL -3")
-    if board.get("graded") is not False or board.get("results"):
-        raise SystemExit("Week 17 stored a result before any game is final")
-    if [g.get("date") for g in board.get("games") or [] if str(g.get("date") or "").startswith("2027-")] != [
+    if "Our Spread is the Week 17" not in live or "assets/live.js" not in live:
+        raise SystemExit("live board is not the Week 17 card")
+    rank = json.load(open(os.path.join(DATA, "rankings", "2026-w17.json")))
+    if rank.get("status"):
+        raise SystemExit("Week 17 rankings still carry a pending status")
+    if rank["rows"][0]["team"] != "BUF" or rank["rows"][-1]["team"] != "ARI":
+        raise SystemExit("Week 17 rankings were rewritten")
+    card17 = json.load(open(os.path.join(DATA, "weeks", "2026-w17.json"), encoding="utf-8"))
+    if card17.get("as_of") != "Thu Dec 31, 2026 morning PT" or card17.get("line_source") != provenance:
+        raise SystemExit("Week 17 card stamp or line provenance changed")
+    if card17.get("video_url") or card17.get("youtube_short_url") or (card17.get("short") or {}).get("youtube_url"):
+        raise SystemExit("Week 17 card published a video URL before the Short was uploaded")
+    if card17.get("short_placeholder") != "Week 17 Thursday Short coming soon":
+        raise SystemExit("Week 17 Short placeholder changed")
+    if len(card17.get("games") or []) != 16 or any(g.get("predicted_score") for g in card17["games"]):
+        raise SystemExit("Week 17 card is not 16 games or invented a predicted score")
+    if [g["pick"] for g in card17["games"] if g.get("tier") == "Best Bet"] != ["DAL -3"]:
+        raise SystemExit("Week 17 Best Bet is not DAL -3")
+    if card17["games"][0]["pick"] != "BAL +10.5" or card17["games"][0]["tier"] != "Lean (downgraded)":
+        raise SystemExit("Week 17 TNF is not BAL +10.5 Lean (downgraded)")
+    if [g.get("date") for g in card17["games"] if str(g.get("date") or "").startswith("2027-")] != [
         "2027-01-02", "2027-01-02", "2027-01-03", "2027-01-03", "2027-01-03", "2027-01-03",
         "2027-01-03", "2027-01-03", "2027-01-03", "2027-01-03", "2027-01-03", "2027-01-03",
         "2027-01-03", "2027-01-03", "2027-01-04",
     ]:
         raise SystemExit("Week 17 game dates do not cross into 2027")
-    low = (home + card + ai + shorts).lower().replace("webmanifest", "")
-    for bad in ("draftkings", "fanduel", "betmgm", "bet365", "pff", "walter", "dr. bob", "dr bob", "unexpected points", "kevin cole", "lineup field", "splash", "bman"):
-        if bad in low:
-            raise SystemExit(f"a current page names a source or phrase that stays off the site: {bad}")
+    if "<title>AI Picks Week 17 2026 |" not in ai or "Grok: No answer this week." not in ai:
+        raise SystemExit("AI page is not the Week 17 board")
+    if "All 16 games are pending." not in ai or "Final:" in ai.split('id="scoreboard"', 1)[0]:
+        raise SystemExit("Week 17 AI board was graded")
+    grok_reason = "Grok was given the identical prompt (free Fast mode; its Auto, Expert and Heavy modes require a paid plan on this account). The first attempt stopped after about 11 minutes with no answer. On the one retry it answered but declined to pick any game, saying it could not verify the data the method needs. No Grok picks are shown or graded for Week 17."
+    if grok_reason not in ai:
+        raise SystemExit("AI page hid the Grok-missing notice")
+    board = json.load(open(os.path.join(DATA, "ai-picks", "2026-w17.json"), encoding="utf-8"))
+    if board.get("partial") is not True or board.get("week") != 17:
+        raise SystemExit("Week 17 AI file was rewritten")
+    if (board.get("vector") or {}).get("pick5") != ["DAL -3", "HOU +3.5", "ATL +2.5", "MIN -4.5", "DEN -2.5"]:
+        raise SystemExit("Vector Week 17 AI top 5 was rewritten")
     w17_ai = open(os.path.join(OUT, "ai-picks-2026-w17.html"), encoding="utf-8").read()
-    if "<title>AI Picks Week 17 2026 archive |" not in w17_ai or "All 16 games are pending." not in w17_ai or "Grok: No answer this week." not in w17_ai:
+    if "<title>AI Picks Week 17 2026 archive |" not in w17_ai or "All 16 games are pending." not in w17_ai:
         raise SystemExit("Week 17 AI archive was not written")
-    if grok_reason not in w17_ai or "Final:" in w17_ai:
-        raise SystemExit("Week 17 AI archive hid the Grok reason or graded a game")
     w16_ai = open(os.path.join(OUT, "ai-picks-2026-w16.html"), encoding="utf-8").read()
-    if "<title>AI Picks Week 16 2026 archive |" not in w16_ai or "All 16 games are pending." not in w16_ai or "Gemini: No answer this week." not in w16_ai:
+    if "<title>AI Picks Week 16 2026 archive |" not in w16_ai or "Gemini: No answer this week." not in w16_ai:
         raise SystemExit("Week 16 AI archive was rewritten")
-    if "Final:" in w16_ai:
-        raise SystemExit("Week 16 AI archive was graded from this package")
-    w15_ai = open(os.path.join(OUT, "ai-picks-2026-w15.html"), encoding="utf-8").read()
-    if "<title>AI Picks Week 15 2026 archive |" not in w15_ai or "All 16 games are pending." not in w15_ai:
-        raise SystemExit("Week 15 AI archive was rewritten")
-    if "Final:" in w15_ai:
-        raise SystemExit("Week 15 AI archive was graded from this package")
     for vid in ("04Y_tiJnsbM", "yyVF0iTj6NE", "0jJNacTcdY0", "BQ5B6eK55KQ", "Px97aqAy3ng", "0Xcpz2yzVew"):
         if vid not in shorts:
             raise SystemExit(f"shorts page dropped {vid}")
     if shorts.find("04Y_tiJnsbM") > shorts.find("yyVF0iTj6NE") or shorts.find("yyVF0iTj6NE") > shorts.find("0jJNacTcdY0"):
         raise SystemExit("Week 16 leaders Short is not ahead of the Saturday Short and the Wednesday-night Short")
     sitemap = open(os.path.join(OUT, "sitemap.xml"), encoding="utf-8").read()
-    if "https://www.vectorpicks.com/card-2026-w16.html" not in sitemap:
-        raise SystemExit("sitemap is missing the Week 16 archive")
-    if "https://www.vectorpicks.com/ai-picks-2026-w17.html" not in sitemap or "https://www.vectorpicks.com/ai-picks-2026-w16.html" not in sitemap:
-        raise SystemExit("sitemap is missing a Week 17 or Week 16 AI archive")
+    if "https://www.vectorpicks.com/card-2026-w17.html" not in sitemap or "https://www.vectorpicks.com/card-2026-w16.html" not in sitemap:
+        raise SystemExit("sitemap is missing a Week 17 or Week 16 card archive")
     card16 = json.load(open(os.path.join(DATA, "weeks", "2026-w16.json"), encoding="utf-8"))
-    if card16["games"][15]["pick"] != "NYG +5.5" or card16["games"][4]["tier"] != "Card" or card16["games"][13]["tier"] != "Best Bet":
+    if card16["games"][15]["pick"] != "NYG +5.5" or card16["games"][13]["tier"] != "Best Bet":
         raise SystemExit("Wednesday-night card picks or tiers were rewritten")
-    sat = card16.get("saturday_update") or {}
-    if sat.get("title") != "Saturday update (Dec 26, 2026)" or len(sat.get("card") or []) != 16:
-        raise SystemExit("Week 16 Saturday update is missing or is not 16 rows")
-    print("OK week 17: AI board posted, Grok missing, card pending, Week 16 final 10-6-0, tracked 15-12 / 22-28 / 43-44-3 / 81-85-3")
+    if "Unofficial: Week 15 result" not in ((card16.get("westgate_leaders") or {}).get("status") or ""):
+        raise SystemExit("Week 16 card lost the unofficial Week 15 leader note")
+    low = (home + card + ai + shorts).lower().replace("webmanifest", "")
+    for bad in ("draftkings", "fanduel", "betmgm", "bet365", "pff", "walter", "dr. bob", "dr bob", "unexpected points", "kevin cole", "lineup field", "splash", "bman"):
+        if bad in low:
+            raise SystemExit(f"a current page names a source or phrase that stays off the site: {bad}")
+    print("OK week 17: Thursday card of record, BAL +10.5 Lean, DAL -3 Best Bet, Week 16 final 10-6-0, 16 pending, tracked 15-12 / 22-28 / 43-44-3 / 81-85-3")
+
 
 def validate_week16():
     """Week 16 Wednesday-night card is current. Week 15 stays the graded Thursday archive."""
@@ -8389,6 +8335,12 @@ def main():
             f'<p class="note" id="card-as-of">Week {int(featured["week"])} card as of {e(featured["as_of"])}.</p>\n'
             + record_extra
         )
+    recap = ((featured or {}).get("prior_recap") or {}) if featured is not None else {}
+    if recap.get("text"):
+        record_extra = (
+            f'<p class="note" id="week-{int(recap.get("week") or 0)}-recap">{e(recap.get("text") or "")}</p>\n'
+            + record_extra
+        )
     build_record(rows, tidx, extra=record_extra)
     AI_WEEKS = load_ai_weeks()
     for aw in AI_WEEKS:
@@ -8407,6 +8359,9 @@ def main():
     official_note = ""
     if leader_week and leaders_text(leader_week):
         official_note = leaders_text(leader_week) + " The contest block below is the Sunday Nov 8, 2026 unofficial snapshot and was not rewritten."
+        prior_leaders = prior_week(WEEKS, int(leader_week["week"])) if int(leader_week.get("week") or 0) > 3 else None
+        if prior_leaders and leaders_text(prior_leaders) and leaders_text(prior_leaders) not in official_note:
+            official_note += " History, original label kept: " + leaders_text(prior_leaders)
     build_shorts(sh, official_note=official_note)
     if featured is None and rankings is not None:
         build_gap_live(current, rows, prior_week(WEEKS, current), rankings)

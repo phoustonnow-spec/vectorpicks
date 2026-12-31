@@ -91,22 +91,25 @@ def test_built_pages():
     archive_card = open(os.path.join(root, "card-2026-w09.html"), encoding="utf-8").read()
     assert build.nfl_week(build.today_pt()) == 17
     assert "Week 17" in home and build.stamp_pt(build.today_pt()) in home
-    assert "Week 17 power rankings are posted. The Week 17 card is not." in home
-    assert 'id="week-17-status"' in home and 'id="rankings"' in home
-    assert "Week 17 card pending: the Week 17 contest selection sheet was not posted as of Tue Dec 29, 2026 morning PT." in home
-    assert "No Week 17 picks, edges, or line comparisons" in home
+    assert "Week 17 power rankings are posted. The Week 17 card is not." not in home
+    assert 'id="rankings"' in home
+    assert "Week 17 card pending: the Week 17 contest selection sheet was not posted as of Tue Dec 29, 2026 morning PT." not in home
+    assert "No Week 17 picks, edges, or line comparisons" not in home
     assert "Vector power rankings entering Week 17 (2026)" in home
     assert "movement vs. Week 16 Tuesday" in home
-    assert "BAL @ CIN (Thu Dec 31, 5:15 PM PT)" in home and "HOU @ GB (Mon Jan 4, 5:15 PM PT)" in home
+    assert "BAL @ CIN" in home and "HOU @ GB" in home
     assert "No byes in Week 17." in home
-    assert 'id="week-16-final"' in home
-    assert "HOU -7" in home and "KC +3" in home and "Best Bet" in home
+    assert "Thu Dec 31, 2026 morning PT" in home
+    assert "Westgate SuperContest Week 17 sheet, PDF created Wed Dec 30 11:36 AM PT" in home
+    assert "BAL +10.5" in home and "Lean (downgraded)" in home
+    assert "DAL -3" in home and "Best Bet" in home
+    assert "HOU +3.5" in home and "ATL +2.5" in home and "DEN -2.5" in home
+    assert "TEN +2.5" in home and "ARI +5.5" in home and "PHI +17" in home
     assert "model side only, never recommended" in home
-    assert "MIA +4" in home and "DAL +3.5" in home
-    assert "Week 16 final 10-6-0 (Best Bets 1-0-0, Leans 0-0-0, Card 9-6-0)." in home
+    assert "Week 16 final 16/16 at original Westgate lines, Wednesday Dec 23 card of record: full card 10-6-0, Best Bets 1-0-0 (KC +3 won, SF 9, KC 20), Leans 0-0-0, Card 9-6-0." in home
     assert "NYG 10, DET 17" in home and "NYG +5.5 lost" in home
     assert "11-5-0" in home
-    assert "Wednesday Dec 23, 2026 night card of record" in home
+    assert "Week 17 Thursday Short coming soon" in home
     assert "{{YOUTUBE_SHORT_URL}}" not in home and "{{TIKTOK_URL}}" not in home
     box = home.split('class="panel record-box"', 1)[1].split("</section>", 1)[0]
     assert "15-12-0" in box and "22-28-0" in box and "43-44-3" in box and "81-85-3" in box
@@ -114,11 +117,11 @@ def test_built_pages():
     assert "34-38-3" not in box and "71-79-3" not in box
     assert "+3u" in box and "-6u" in box and "-1u" in box and "-4u" in box
     assert "-8u" not in box and "+2u" not in box
-    assert "&middot; 0 pending" in box
-    assert "Week 16 pending:" not in home
-    assert "Saturday update (Dec 26, 2026)" in home
-    assert "Saturday update: Best Bet KC +3; Picks NO -6.5, PIT +3, LV -3, BAL -2.5, CIN -7" in home
-    assert "HOU 17, PHI 13" in home and "SF 9, KC 20" in home
+    assert "&middot; 16 pending" in box
+    assert "Week 17 pending: 16 (1 Best Bet, 1 Lean, 14 Card)" in home
+    assert "OFFICIAL Week 16 leader results" in home
+    assert "52-25-3" in home and "48-31-1" in home
+    assert "SF 9, KC 20" in home
     assert "Vector power rankings entering Week 16" not in home
     assert "Vector power rankings entering Week 15" not in home
     assert "Vector power rankings entering Week 14" not in home
@@ -128,19 +131,15 @@ def test_built_pages():
     assert "yyVF0iTj6NE" in home and 'data-yt="yyVF0iTj6NE"' not in home
     assert "Week 16 Saturday Update: 2-2 Start, Best Bet KC +3 | Vector Picks #Shorts" in home
     assert "0jJNacTcdY0" in home
-    assert "Also this week" in home and "https://www.youtube.com/shorts/yyVF0iTj6NE" in home and "https://www.youtube.com/shorts/0jJNacTcdY0" in home
     assert 'data-yt="0jJNacTcdY0"' not in home
     assert 'data-yt="BQ5B6eK55KQ"' not in home and 'data-yt="Px97aqAy3ng"' not in home and 'data-yt="0Xcpz2yzVew"' not in home
-    short_panel = home.split('class="panel home-short"', 1)[1].split("</section>", 1)[0]
-    also = short_panel.split("Also this week", 1)[1]
-    assert also.find("yyVF0iTj6NE") < also.find("0jJNacTcdY0")
-    assert "NEOPOLITAN-1 (46-28-1)" in home and "PIT +3 and LV -3 (3 of 5 each)" in home
     assert "Contest-leader rows are not Vector picks" in home
     assert "tiktok.com" not in home.lower()
     assert 'data-yt="5N802Ns-7fI"' not in home and 'data-yt="YyUakGWw4LM"' not in home and 'data-yt="Mpd8tQDqli0"' not in home and 'data-yt="LsvJ61LLLmY"' not in home
-    assert "LAMBDA LAMBDA LAMBDA-1" in home and "ALL NEVADA TRENDS-1" in home
-    assert "JJ &amp; JF-1" in home and "WAGS45-4" in home
+    assert "LAMBDA LAMBDA LAMBDA-1" in home
+    assert "JJ &amp; JF-1" in home
     assert "These standings are not Vector picks." in home
+    assert "Week 16" in home.split('class="panel home-short"', 1)[1].split("</section>", 1)[0]
     assert 'data-yt="vrJB_xGHe2o"' not in home and 'data-yt="0NC66TPywiY"' not in home and 'data-yt="VMwVPQtbbeo"' not in home
     assert 'data-yt="aXnadwU-Z7U"' not in home and 'data-yt="Qd7DWqq_jy8"' not in home
     assert "Entertainment only, not betting advice" in home
@@ -185,10 +184,6 @@ def test_built_pages():
     for bad in ("spread", "odds", "vegas", "westgate", "best bet", "21+"):
         assert bad not in pred_card.lower()
     assert "Mpd8tQDqli0" not in card
-    assert "https://www.youtube.com/shorts/yyVF0iTj6NE" in card
-    assert "https://www.youtube.com/shorts/0jJNacTcdY0" in card
-    assert "Saturday update (Dec 26, 2026)" in card
-    assert "Wednesday-night card" in card
     assert "Saturday update (Dec 19, 2026)" not in card
     w13_card = open(os.path.join(root, "card-2026-w13.html"), encoding="utf-8").read()
     assert "5N802Ns-7fI" in w13_card and "YyUakGWw4LM" in w13_card and "LsvJ61LLLmY" in w13_card
@@ -249,30 +244,26 @@ def test_built_pages():
     assert "Week 10 Saturday update (Nov 14, 2026)" in w10_card
     assert "WAS 24, NYG 21" in w10_card and "WAS +0.3" in w10_card
     assert "Week 11" not in w10_card and "IND +12.5" not in w10_card and "WAS +6.5" not in w10_card and "LqjTjbZOWb4" not in w10_card and "aXnadwU-Z7U" not in w10_card
-    assert "Week 17 card pending: the Week 17 contest selection sheet was not posted as of Tue Dec 29, 2026 morning PT." in card
-    assert "The Week 17 card is not." not in card
-    assert "Wed Dec 23, 2026 ~9:00 PM PT" in card
-    assert 'id="tnf"' in card and "HOU -7" in card and "HOU @ PHI" in card
-    assert "KC +3" in card and "Best Bet" in card
+    assert "Week 17 card pending: the Week 17 contest selection sheet was not posted as of Tue Dec 29, 2026 morning PT." not in card
+    assert "Thu Dec 31, 2026 morning PT" in card
+    assert 'id="tnf"' in card and "BAL +10.5" in card and "BAL @ CIN" in card
+    assert "DAL -3" in card and "Best Bet" in card
     assert "model side only, never recommended" in card
-    assert "Week 16 final 10-6-0" in card
+    assert "Week 16 final 16/16" in card
     assert "Week 13 card pending" not in card and "No Week 13 picks, edges, or line comparisons" not in card
     assert "Week 13 to date" not in card and "13 games pending" not in card
     assert "Week 12 card pending" not in card and "No Week 12 picks, edges, or line comparisons" not in card
-    card_table = card.split('id="week-16-card-table"', 1)[-1].split("</section>", 1)[0]
+    card_table = card.split('id="week-17-card-table"', 1)[-1].split("</section>", 1)[0]
     assert card_table.count("<tr") == 17
-    hou_row = card_table.split("HOU @ PHI", 1)[-1].split("</tr>", 1)[0]
-    assert "HOU \u22127" in hou_row and "HOU \u22128.5" in hou_row and "1.46" in hou_row and "HOU 22, PHI 14" in hou_row
-    kc_row = card_table.split("SF @ KC", 1)[-1].split("</tr>", 1)[0]
-    assert "KC +3" in kc_row and "Best Bet" in kc_row and "6.0" in kc_row
-    nyj_row = card_table.split("NE @ NYJ", 1)[-1].split("</tr>", 1)[0]
-    assert "NYJ \u22121.5" in nyj_row
-    nyg_row = card_table.split("NYG @ DET", 1)[-1].split("</tr>", 1)[0]
-    assert "NYG +5.5" in nyg_row
-    mia_row = card_table.split("LAC @ MIA", 1)[-1].split("</tr>", 1)[0]
-    dal_row = card_table.split("JAX @ DAL", 1)[-1].split("</tr>", 1)[0]
-    assert "model side only, never recommended" in mia_row and "model side only, never recommended" in dal_row
-    assert "Week 15 final 10-6-0 (no Best Bets)" in card
+    bal_row = card_table.split("BAL @ CIN", 1)[-1].split("</tr>", 1)[0]
+    assert "BAL +10.5" in bal_row and "Lean (downgraded)" in bal_row
+    dal_row = card_table.split("NYG @ DAL", 1)[-1].split("</tr>", 1)[0]
+    assert "DAL" in dal_row and "Best Bet" in dal_row
+    phi_row = card_table.split("PHI @ SF", 1)[-1].split("</tr>", 1)[0]
+    assert "PHI +17" in phi_row and "never recommended" in phi_row
+    assert "card-2026-w16.html" in card
+    assert "Week 17 Thursday Short coming soon" in card
+    assert "yyVF0iTj6NE" not in card.split('id="tnf"', 1)[0]
     w16_card = open(os.path.join(root, "card-2026-w16.html"), encoding="utf-8").read()
     assert "Wed Dec 23, 2026 ~9:00 PM PT" in w16_card and "Saturday update (Dec 26, 2026)" in w16_card
     assert "NYG +5.5" in w16_card and "10-6-0" in w16_card and "NYG 10, DET 17" in w16_card
@@ -333,10 +324,10 @@ def test_built_pages():
     assert "Qd7DWqq_jy8" in hero and "aXnadwU-Z7U" not in hero
     assert "model side only, never recommended" in card
     hero = card.split('id="tnf"', 1)[0]
-    assert "Wed Dec 23, 2026 ~9:00 PM PT" in hero and "yyVF0iTj6NE" in hero and "0jJNacTcdY0" in hero
-    assert "04Y_tiJnsbM" not in hero and "BQ5B6eK55KQ" not in hero and "Px97aqAy3ng" not in hero
-    assert "04Y_tiJnsbM" in card and "NEOPOLITAN-1 (46-28-1)" in card and "Contest-leader rows are not Vector picks" in card
-    assert "Unofficial" in card and "LAMBDA LAMBDA LAMBDA-1" in card
+    assert "Thu Dec 31, 2026 morning PT" in hero
+    assert "yyVF0iTj6NE" not in hero and "0jJNacTcdY0" not in hero and "04Y_tiJnsbM" not in hero
+    assert "LAMBDA LAMBDA LAMBDA-1" in card and "OFFICIAL Week 16 leader results" in card
+    assert "Contest-leader rows are not Vector picks" in card
     assert "K7FP7elGkwE" in w14_card and "HIPPOBOY320-1 41-22-2" in w14_card and "45-17-3" in w14_card
     w13_hero = w13_card.split('id="tnf"', 1)[0]
     assert "YyUakGWw4LM" in w13_hero and "Thu Dec 3, 2026 8:35 AM PT" in w13_hero
