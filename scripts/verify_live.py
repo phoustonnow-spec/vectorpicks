@@ -5,7 +5,7 @@ Exit 0 only when https://www.vectorpicks.com serves the Week 17 Saturday update
 plus the Thursday Dec 31 Week 17 card of record and the Wednesday Dec 30 Week 17 AI board:
 Saturday update (Jan 2, 2027), BAL +10.5 WIN, DAL -3 Best Bet, Week 16 final 10-6-0,
 tracked weeks 15-12 / 23-28 / 43-44-3 / 82-85-3 with 15 Week 17 rows pending,
-the Week 17 Saturday Short placeholder, the Week 17 Thursday Short kept and labeled Thursday,
+the Week 17 Saturday Short gHK5NDh6XWg, the Week 17 Thursday Short kept and labeled Thursday,
 the Week 17 AI board current with Grok missing, the Week 16 AI board archived unchanged,
 and the Week 15 AI board archived unchanged.
 The home date line is Saturday, Jan 2, 2027 PT.
@@ -38,7 +38,9 @@ HOME_MARKERS = (
     "Saturday update (Jan 2, 2027)",
     "Thursday Dec 31 card of record",
     "BAL 30, CIN 37",
-    "Week 17 Saturday Short coming soon",
+    "gHK5NDh6XWg",
+    'data-yt="gHK5NDh6XWg"',
+    "Week 17 Saturday Update: BAL +10.5 Covered, Best Bet DAL -3 | Vector Picks #Shorts",
     "Thu Dec 31, 2026 morning PT",
     "Westgate SuperContest Week 17 sheet, PDF created Wed Dec 30 11:36 AM PT",
     "BAL +10.5",
@@ -68,7 +70,6 @@ HOME_MARKERS = (
     "-3u",
     "Tracked weeks",
     "jeLX5LlkPlI",
-    'data-yt="jeLX5LlkPlI"',
     "Week 17 NFL AI Picks: BAL +10.5 Thursday (BAL @ CIN) | Week 16 Recap 10-6 #Shorts",
     "OFFICIAL Week 16 leader results",
     "52-25-3",
@@ -77,7 +78,9 @@ HOME_MARKERS = (
     "Entertainment and opinion only. Not betting advice.",
 )
 SHORTS_MARKERS = (
-    "Week 17 Saturday Short coming soon",
+    "gHK5NDh6XWg",
+    "youtube-nocookie.com/embed/gHK5NDh6XWg",
+    "Week 17 Saturday Update: BAL +10.5 Covered, Best Bet DAL -3 | Vector Picks #Shorts",
     "jeLX5LlkPlI",
     "youtube-nocookie.com/embed/jeLX5LlkPlI",
     "Week 17 NFL AI Picks: BAL +10.5 Thursday (BAL @ CIN) | Week 16 Recap 10-6 #Shorts",
@@ -240,7 +243,9 @@ CARD_MARKERS = (
     "Saturday update (Jan 2, 2027)",
     "Thursday Dec 31 card of record",
     "BAL 30, CIN 37",
-    "Week 17 Saturday Short coming soon",
+    "gHK5NDh6XWg",
+    'data-yt="gHK5NDh6XWg"',
+    "Week 17 Saturday Update: BAL +10.5 Covered, Best Bet DAL -3 | Vector Picks #Shorts",
     "jeLX5LlkPlI",
     "https://www.youtube.com/shorts/jeLX5LlkPlI",
     "card-2026-w16.html",
@@ -637,17 +642,19 @@ def check(name, status, body, markers):
         or "model side only, never recommended" not in card_table
     ):
         present.append("Week 17 Thursday card table is incomplete")
-    if name == "homepage" and ('data-yt="jeLX5LlkPlI"' not in body or 'data-yt="04Y_tiJnsbM"' in body or 'data-yt="yyVF0iTj6NE"' in body or 'data-yt="0jJNacTcdY0"' in body or 'data-yt="BQ5B6eK55KQ"' in body or 'data-yt="Px97aqAy3ng"' in body or 'data-yt="0Xcpz2yzVew"' in body):
-        present.append("home latest Short is not the Week 17 Thursday Short")
+    if name == "homepage" and ('data-yt="gHK5NDh6XWg"' not in body or 'data-yt="jeLX5LlkPlI"' in body or 'data-yt="04Y_tiJnsbM"' in body or 'data-yt="yyVF0iTj6NE"' in body or 'data-yt="0jJNacTcdY0"' in body or 'data-yt="BQ5B6eK55KQ"' in body or 'data-yt="Px97aqAy3ng"' in body or 'data-yt="0Xcpz2yzVew"' in body):
+        present.append("home latest Short is not the Week 17 Saturday Short")
     if name in ("homepage", "card", "shorts") and "Week 17 Thursday Short coming soon" in body:
         present.append("Week 17 Thursday Short placeholder is still on the page")
-    if name in ("homepage", "card", "shorts") and "Week 17 Saturday Short coming soon" not in body:
-        present.append("Week 17 Saturday Short placeholder is missing")
+    if name in ("homepage", "card", "shorts") and "Week 17 Saturday Short coming soon" in body:
+        present.append("Week 17 Saturday Short placeholder is still on the page")
+    if name in ("homepage", "card", "shorts") and "gHK5NDh6XWg" not in body:
+        present.append("Week 17 Saturday Short is missing")
     if name in ("homepage", "card") and ("Saturday update (Jan 2, 2027)" not in body or "Thursday Dec 31 card of record" not in body):
         present.append("Saturday update or Thursday card of record label is missing")
     if name == "card":
         hero = body.split('id="tnf"', 1)[0]
-        if "Thu Dec 31, 2026 morning PT" not in hero or "jeLX5LlkPlI" not in hero or "yyVF0iTj6NE" in hero or "0jJNacTcdY0" in hero:
+        if "Thu Dec 31, 2026 morning PT" not in hero or "gHK5NDh6XWg" not in hero or "jeLX5LlkPlI" not in hero or "yyVF0iTj6NE" in hero or "0jJNacTcdY0" in hero:
             present.append("Week 17 card is missing the Thursday stamp or Short, or still shows a Week 16 Short as the Week 17 video")
     if name == "live" and ("Our Spread is the Week 17" not in body or "assets/live.js" not in body or "Week 17 has no card in the repo" in body):
         present.append("live board is not the Week 17 card")
@@ -737,7 +744,8 @@ def check(name, status, body, markers):
     if name == "week10-card" and ("Week 11" in body or "IND +12.5" in body or "WAS +6.5" in body or "LqjTjbZOWb4" in body or "aXnadwU-Z7U" in body):
         present.append("week 11 card leaked into the week 10 archive")
     order_bad = name == "shorts" and (
-        body.find("jeLX5LlkPlI") > body.find("04Y_tiJnsbM")
+        body.find("gHK5NDh6XWg") > body.find("jeLX5LlkPlI")
+        or body.find("jeLX5LlkPlI") > body.find("04Y_tiJnsbM")
         or body.find("04Y_tiJnsbM") > body.find("yyVF0iTj6NE")
         or body.find("yyVF0iTj6NE") > body.find("0jJNacTcdY0")
         or body.find("0jJNacTcdY0") > body.find("BQ5B6eK55KQ")

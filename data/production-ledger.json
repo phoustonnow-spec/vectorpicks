@@ -1154,6 +1154,29 @@
         "The AI board stays its own board and is not graded here",
         "Entertainment only, not betting advice"
       ]
+    },
+    {
+      "week": 17,
+      "season": 2026,
+      "published_at_pt": "2027-01-02",
+      "dedup_key": "2026-w17-saturday-short",
+      "source": "Public YouTube Short https://www.youtube.com/shorts/gHK5NDh6XWg on Vector Picks, title Week 17 Saturday Update: BAL +10.5 Covered, Best Bet DAL -3 | Vector Picks #Shorts. Verified public Sat Jan 2, 2027. The Thursday Short and earlier Shorts stay listed.",
+      "included": [
+        "Week 17 Saturday YouTube Short on the home Latest Short",
+        "Same Short on the Week 17 card",
+        "Same Short listed first on the Shorts page",
+        "Week 17 Thursday Short kept and labeled Thursday"
+      ],
+      "public_video_ids": [
+        "gHK5NDh6XWg"
+      ],
+      "never_embed": [
+        "cXnzFQPN7mE"
+      ],
+      "gaps": [
+        "The Short is the Saturday update. It is not a line change.",
+        "Entertainment only, not betting advice"
+      ]
     }
   ]
 }
