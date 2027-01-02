@@ -362,5 +362,429 @@
     "Week 4's 13 unpublished model sides stay off the record.",
     "The Week 17 Thursday Short is https://www.youtube.com/shorts/jeLX5LlkPlI. It is the published Thursday card. It is not a line change. Previous Shorts stay labeled with their own weeks.",
     "OFFICIAL Week 16 leader results are contest-leader rows, not Vector picks."
-  ]
+  ],
+  "saturday_update": {
+    "as_of": "Sat Jan 2, 2027 morning PT",
+    "title": "Saturday update (Jan 2, 2027)",
+    "folded_into_grades": false,
+    "latest_on_card": true,
+    "embed_on_card": false,
+    "preserve_label": true,
+    "prior_card": "Thursday",
+    "preserve_heading": "Thursday Dec 31 card of record",
+    "prior_short_label": "Thursday Short",
+    "line_of_record": "Westgate SuperContest Week 17 sheet, PDF created Wed Dec 30 11:36 AM PT",
+    "model_note": "Vector v3 Saturday rerun: Tuesday Dec 29 model base with each player's injury charge recomputed from the Friday final injury report and Saturday morning injury updates. Only the injury layer changed. Monday's HOU @ GB uses Friday practice reports only (provisional). Game-day inactives were not yet available. Every game has a side; no passes. The Thursday Dec 31 card remains the Week 17 card of record; this Saturday update is separate and informational.",
+    "disclaimer": "Entertainment only. Not betting advice. AI-generated voice and opinions.",
+    "early_results_source": "ESPN final score, checked Sat Jan 2, 2027 morning PT",
+    "early_results": [
+      {
+        "game": "BAL @ CIN",
+        "final": "BAL 30, CIN 37 (OT)",
+        "thursday_pick": "BAL +10.5",
+        "tier": "Lean (downgraded)",
+        "result": "WIN",
+        "note": "BAL +10.5 lost by 7 and covered."
+      }
+    ],
+    "tnf_result": {
+      "game": "BAL @ CIN",
+      "final": "BAL 30, CIN 37 (OT)",
+      "thursday_pick": "BAL +10.5",
+      "westgate": "CIN -10.5 (BAL +10.5)",
+      "tier": "Lean (downgraded)",
+      "result": "WIN",
+      "note": "BAL +10.5 lost by 7 and covered.",
+      "source": "ESPN final score, checked Sat Jan 2, 2027 morning PT"
+    },
+    "best_bets": [
+      "DAL -3 (NYG @ DAL, edge 3.69)"
+    ],
+    "best_bets_heading": "Saturday update: Best Bet DAL -3; Picks HOU +3.5, DET +5.5, ATL +2.5, DEN -2.5, LAR -3.5",
+    "best_bets_note": "Only Best Bet: DAL -3 (NYG @ DAL, edge 3.69). ATL +2.5 is a backup QB side and never a Best Bet.",
+    "picks": [
+      "HOU +3.5 (HOU @ GB, edge 3.52)",
+      "DET +5.5 (DET @ CHI, edge 2.89)",
+      "ATL +2.5 (NO @ ATL, edge 2.79)",
+      "DEN -2.5 (DEN @ NE, edge 1.64)",
+      "LAR -3.5 (LAR @ TB, edge 1.36)"
+    ],
+    "leans": [],
+    "leans_note": "No Saturday Leans. The Thursday Lean BAL +10.5 is graded WIN and stays on the Thursday card of record.",
+    "top_plays": [
+      "DAL -3",
+      "HOU +3.5",
+      "DET +5.5",
+      "ATL +2.5",
+      "DEN -2.5"
+    ],
+    "model_only_not_recommended": [
+      "MIA +16.5 \u2014 Card (model side only, never recommended)",
+      "ARI +5.5 \u2014 Card (model side only, coin flip)",
+      "PHI +17 \u2014 Card (model side only, never recommended)"
+    ],
+    "card_columns": [
+      "game",
+      "kickoff",
+      "westgate_line",
+      "our_spread",
+      "pick",
+      "gap",
+      "tier",
+      "thursday_pick",
+      "thursday_tier",
+      "thursday_gap",
+      "note",
+      "result"
+    ],
+    "card": [
+      [
+        "BAL @ CIN",
+        "CIN -10.5",
+        "~CIN -9.5",
+        "BAL +10.5",
+        1.0,
+        "Lean (downgraded)",
+        "BAL +10.5",
+        "Lean (downgraded)",
+        1.0,
+        "Thursday selection preserved. Original Thursday pick graded.",
+        "Thu Dec 31, 5:15 PM PT",
+        "WIN",
+        "BAL 30, CIN 37 (OT)"
+      ],
+      [
+        "WAS @ JAX",
+        "JAX -6.5",
+        "JAX -7.1",
+        "JAX -6.5",
+        0.62,
+        "Card (coin flip)",
+        "WAS +6.5",
+        "Card (coin flip)",
+        0.2,
+        "Edge under 1.0; model side, not a recommendation.",
+        "Sat Jan 2, 1:30 PM PT",
+        "PENDING",
+        ""
+      ],
+      [
+        "KC @ LAC",
+        "LAC +7.5",
+        "LAC +8.0",
+        "KC -7.5",
+        0.51,
+        "Card (coin flip)",
+        "KC -7.5",
+        "Card (coin flip)",
+        0.5,
+        "Edge under 1.0; model side, not a recommendation.",
+        "Sat Jan 2, 5:00 PM PT",
+        "PENDING",
+        ""
+      ],
+      [
+        "LAR @ TB",
+        "TB +3.5",
+        "TB +4.9",
+        "LAR -3.5",
+        1.36,
+        "Pick",
+        "TB +3.5",
+        "Card (coin flip)",
+        0.44,
+        "Pick.",
+        "Sun Jan 3, 10:00 AM PT",
+        "PENDING",
+        ""
+      ],
+      [
+        "MIN @ NYJ",
+        "NYJ +4.5",
+        "NYJ +4.4",
+        "NYJ +4.5",
+        0.13,
+        "Card (coin flip)",
+        "MIN -4.5",
+        "Card (coin flip)",
+        0.8,
+        "Edge under 1.0; model side, not a recommendation. Near coin flip. NYJ QB Geno Smith is questionable (game-time decision); rookie Cade Klubnik starts only if Smith cannot play. MIN supported only if Smith sits.",
+        "Sun Jan 3, 10:00 AM PT",
+        "PENDING",
+        ""
+      ],
+      [
+        "PIT @ TEN",
+        "TEN +2.5",
+        "TEN +3.5",
+        "PIT -2.5",
+        0.96,
+        "Card (coin flip)",
+        "TEN +2.5",
+        "Card (model side only)",
+        1.33,
+        "Edge under 1.0; model side, not a recommendation. PIT starts rookie QB Drew Allar; never a Best Bet.",
+        "Sun Jan 3, 10:00 AM PT",
+        "PENDING",
+        ""
+      ],
+      [
+        "NYG @ DAL",
+        "DAL -3",
+        "DAL -6.7",
+        "DAL -3",
+        3.69,
+        "Best Bet",
+        "DAL -3",
+        "Best Bet",
+        3.7,
+        "Only Best Bet. Faces NYG backup/rookie QB. DAL WR CeeDee Lamb doubtful.",
+        "Sun Jan 3, 10:00 AM PT",
+        "PENDING",
+        ""
+      ],
+      [
+        "BUF @ MIA",
+        "MIA +16.5",
+        "MIA +15.5",
+        "MIA +16.5",
+        1.01,
+        "Card (model side only, never recommended)",
+        "BUF -16.5",
+        "Card (coin flip)",
+        0,
+        "Model side only, never recommended; excluded from Best Bets and top picks. MIA starts backup QB Kyle McCord; never a Best Bet.",
+        "Sun Jan 3, 10:00 AM PT",
+        "PENDING",
+        ""
+      ],
+      [
+        "IND @ CLE",
+        "CLE -4.5",
+        "CLE -4.7",
+        "CLE -4.5",
+        0.17,
+        "Card (coin flip)",
+        "CLE -4.5",
+        "Card (coin flip)",
+        0.4,
+        "Edge under 1.0; model side, not a recommendation. CLE used backup QB Shedeur Sanders in Week 16; never a Best Bet.",
+        "Sun Jan 3, 10:00 AM PT",
+        "PENDING",
+        ""
+      ],
+      [
+        "NO @ ATL",
+        "ATL +2.5",
+        "ATL -0.3",
+        "ATL +2.5",
+        2.79,
+        "Pick",
+        "ATL +2.5",
+        "Pick",
+        2.5,
+        "Pick. ATL starts backup QB Daniel Jones; never a Best Bet. Faces NO backup/rookie QB. Home underdog; treat with caution.",
+        "Sun Jan 3, 10:00 AM PT",
+        "PENDING",
+        ""
+      ],
+      [
+        "SEA @ CAR",
+        "CAR +3.5",
+        "CAR +4.2",
+        "SEA -3.5",
+        0.68,
+        "Card (coin flip)",
+        "SEA -3.5",
+        "Card (coin flip)",
+        0.48,
+        "Edge under 1.0; model side, not a recommendation.",
+        "Sun Jan 3, 10:00 AM PT",
+        "PENDING",
+        ""
+      ],
+      [
+        "LV @ ARI",
+        "ARI +5.5",
+        "ARI +4.8",
+        "ARI +5.5",
+        0.73,
+        "Card (model side only, coin flip)",
+        "ARI +5.5",
+        "Card (model side only, coin flip)",
+        0.93,
+        "Edge under 1.0; model side, not a recommendation. ARI starts rookie QB Carson Beck; never a Best Bet.",
+        "Sun Jan 3, 1:05 PM PT",
+        "PENDING",
+        ""
+      ],
+      [
+        "DET @ CHI",
+        "CHI -5.5",
+        "CHI -2.6",
+        "DET +5.5",
+        2.89,
+        "Pick",
+        "DET +5.5",
+        "Card (coin flip)",
+        0.7,
+        "Pick.",
+        "Sun Jan 3, 1:25 PM PT",
+        "PENDING",
+        ""
+      ],
+      [
+        "PHI @ SF",
+        "SF -17",
+        "SF -16.7",
+        "PHI +17",
+        0.29,
+        "Card (model side only, never recommended)",
+        "PHI +17",
+        "Card (model side only, never recommended)",
+        1.56,
+        "Model side only, never recommended; excluded from Best Bets and top picks. PHI starts backup QB Tanner McKee; never a Best Bet.",
+        "Sun Jan 3, 1:25 PM PT",
+        "PENDING",
+        ""
+      ],
+      [
+        "DEN @ NE",
+        "NE +2.5",
+        "NE +4.1",
+        "DEN -2.5",
+        1.64,
+        "Pick",
+        "DEN -2.5",
+        "Pick",
+        1.14,
+        "Pick. Faces NE backup/rookie QB.",
+        "Sun Jan 3, 5:20 PM PT",
+        "PENDING",
+        ""
+      ],
+      [
+        "HOU @ GB",
+        "GB -3.5",
+        "GB PK",
+        "HOU +3.5",
+        3.52,
+        "Pick",
+        "HOU +3.5",
+        "Pick",
+        3.05,
+        "Pick. Not a Best Bet at this line. Monday night: Friday practice reports only; provisional.",
+        "Mon Jan 4, 5:15 PM PT",
+        "PENDING",
+        ""
+      ]
+    ],
+    "changes": {
+      "side_changes": [
+        {
+          "game": "WAS @ JAX",
+          "from": "WAS +6.5",
+          "to": "JAX -6.5",
+          "tier": "Card (coin flip)",
+          "reason": "Saturday side change. Thursday pick stays WAS +6.5."
+        },
+        {
+          "game": "LAR @ TB",
+          "from": "TB +3.5",
+          "to": "LAR -3.5",
+          "tier": "Pick",
+          "reason": "Saturday side change. Thursday pick stays TB +3.5."
+        },
+        {
+          "game": "MIN @ NYJ",
+          "from": "MIN -4.5",
+          "to": "NYJ +4.5",
+          "tier": "Card (coin flip)",
+          "reason": "Saturday side change. Thursday pick stays MIN -4.5."
+        },
+        {
+          "game": "PIT @ TEN",
+          "from": "TEN +2.5",
+          "to": "PIT -2.5",
+          "tier": "Card (coin flip)",
+          "reason": "Saturday side change. Thursday pick stays TEN +2.5."
+        },
+        {
+          "game": "BUF @ MIA",
+          "from": "BUF -16.5",
+          "to": "MIA +16.5",
+          "tier": "Card (model side only, never recommended)",
+          "reason": "Saturday side change. Model side only, never recommended. Thursday pick stays BUF -16.5."
+        }
+      ],
+      "tier_changes": [
+        {
+          "game": "DET @ CHI",
+          "from": "Card (coin flip)",
+          "to": "Pick",
+          "reason": "DET +5.5 moves from Card (coin flip) to Pick. Edge 2.89."
+        }
+      ],
+      "note": "Thursday Dec 31 card of record preserved unchanged. Graded results use the Thursday picks. Saturday side and tier changes are not folded into the graded rows. The Saturday update is informational and is not added to the record."
+    },
+    "flags": [
+      "Best Bet: DAL -3 (NYG @ DAL, edge 3.69).",
+      "Picks: HOU +3.5, DET +5.5, ATL +2.5, DEN -2.5, LAR -3.5.",
+      "Top 5 remaining: DAL -3, HOU +3.5, DET +5.5, ATL +2.5, DEN -2.5.",
+      "Side changes: WAS @ JAX JAX -6.5; LAR @ TB LAR -3.5; MIN @ NYJ NYJ +4.5; PIT @ TEN PIT -2.5; BUF @ MIA MIA +16.5.",
+      "Tier change: DET @ CHI DET +5.5 Card (coin flip) to Pick.",
+      "PHI +17, MIA +16.5, and ARI +5.5 are model sides only. PHI +17 and MIA +16.5 are never recommended. They are not Best Bets, Picks, top 5, or highlights.",
+      "ATL +2.5 is a backup QB side and never a Best Bet.",
+      "Saturday kickoffs: WAS @ JAX 1:30 PM PT, KC @ LAC 5:00 PM PT.",
+      "Thursday night: BAL +10.5 WIN, BAL 30, CIN 37 (OT).",
+      "Tiers are confidence labels, not proven probabilities."
+    ],
+    "key_injuries_official": [
+      "NYJ QB Geno Smith (knee): questionable; game-time decision.",
+      "DAL WR CeeDee Lamb (Concussion): doubtful.",
+      "LAR LB Myles Garrett (Knee): out.",
+      "SF RB Christian McCaffrey (kidney): out.",
+      "SF WR Mike Evans (Achilles): out.",
+      "SF WR Deebo Samuel Sr. (Shoulder): out.",
+      "TEN WR Carnell Tate (Ankle): out.",
+      "BUF WR DJ Moore (Knee): out.",
+      "ATL RB Bijan Robinson: no game designation.",
+      "ATL WR Drake London: no game designation.",
+      "NE QB Drake Maye (Fibula): out."
+    ],
+    "schedule_kickoffs_pt": {
+      "saturday": [
+        "WAS @ JAX Sat Jan 2, 1:30 PM PT",
+        "KC @ LAC Sat Jan 2, 5:00 PM PT"
+      ],
+      "sunday": [
+        "LAR @ TB, MIN @ NYJ, PIT @ TEN, NYG @ DAL, BUF @ MIA, IND @ CLE, NO @ ATL, SEA @ CAR 10:00 AM PT",
+        "LV @ ARI 1:05 PM PT",
+        "DET @ CHI, PHI @ SF 1:25 PM PT",
+        "DEN @ NE 5:20 PM PT"
+      ],
+      "monday": [
+        "HOU @ GB Mon Jan 4, 5:15 PM PT"
+      ]
+    },
+    "week_to_date": {
+      "graded": "1 of 16",
+      "pending": 15,
+      "full_card": "1-0-0",
+      "best_bets": "0-0-0",
+      "leans": "1-0-0",
+      "card": "0-0-0"
+    },
+    "season_tracker": {
+      "best_bets": "15-12-0",
+      "leans": "23-28-0",
+      "card_tier": "43-44-3",
+      "full_card": "82-85-3",
+      "note": "Weeks 3-17 through Thursday Dec 31; passes excluded; Week 5 Hold 1-0-0; Week 5 Provisional 0-1-0. The informational Saturday update is not added to the record."
+    },
+    "video_url": null,
+    "video_placeholder": "Week 17 Saturday Short coming soon",
+    "prior_video_url": "https://www.youtube.com/shorts/jeLX5LlkPlI",
+    "thursday_video_url": "https://www.youtube.com/shorts/jeLX5LlkPlI"
+  }
 }

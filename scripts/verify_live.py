@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Check the live site after a merge. A local build is not a publish.
 
-Exit 0 only when https://www.vectorpicks.com serves the Thursday Dec 31 Week 17 card
-plus the Wednesday Dec 30 Week 17 AI board:
-Week 17 Thursday card of record, BAL +10.5 Lean, DAL -3 Best Bet, Week 16 final 10-6-0,
-tracked weeks 15-12 / 22-28 / 43-44-3 / 81-85-3 with 16 Week 17 rows pending,
-the Week 17 Thursday Short first, the Week 16 leaders Short, the Saturday Short and the Wednesday-night Short kept,
+Exit 0 only when https://www.vectorpicks.com serves the Week 17 Saturday update
+plus the Thursday Dec 31 Week 17 card of record and the Wednesday Dec 30 Week 17 AI board:
+Saturday update (Jan 2, 2027), BAL +10.5 WIN, DAL -3 Best Bet, Week 16 final 10-6-0,
+tracked weeks 15-12 / 23-28 / 43-44-3 / 82-85-3 with 15 Week 17 rows pending,
+the Week 17 Saturday Short placeholder, the Week 17 Thursday Short kept and labeled Thursday,
 the Week 17 AI board current with Grok missing, the Week 16 AI board archived unchanged,
 and the Week 15 AI board archived unchanged.
-The home date line is Thursday, Dec 31, 2026 PT.
+The home date line is Saturday, Jan 2, 2027 PT.
 Exit 1 when production is still an older card or is missing a marker.
 
   python3 scripts/verify_live.py
@@ -34,7 +34,11 @@ LIVE_MARKERS = (
 )
 HOME_MARKERS = (
     "Week 17",
-    "Thursday, Dec 31, 2026 PT",
+    "Saturday, Jan 2, 2027 PT",
+    "Saturday update (Jan 2, 2027)",
+    "Thursday Dec 31 card of record",
+    "BAL 30, CIN 37",
+    "Week 17 Saturday Short coming soon",
     "Thu Dec 31, 2026 morning PT",
     "Westgate SuperContest Week 17 sheet, PDF created Wed Dec 30 11:36 AM PT",
     "BAL +10.5",
@@ -55,13 +59,13 @@ HOME_MARKERS = (
     "SF 9, KC 20",
     "11-5-0",
     "15-12-0",
-    "22-28-0",
+    "23-28-0",
     "43-44-3",
-    "81-85-3",
+    "82-85-3",
     "+3u",
-    "-6u",
+    "-5u",
     "-1u",
-    "-4u",
+    "-3u",
     "Tracked weeks",
     "jeLX5LlkPlI",
     'data-yt="jeLX5LlkPlI"',
@@ -73,6 +77,7 @@ HOME_MARKERS = (
     "Entertainment and opinion only. Not betting advice.",
 )
 SHORTS_MARKERS = (
+    "Week 17 Saturday Short coming soon",
     "jeLX5LlkPlI",
     "youtube-nocookie.com/embed/jeLX5LlkPlI",
     "Week 17 NFL AI Picks: BAL +10.5 Thursday (BAL @ CIN) | Week 16 Recap 10-6 #Shorts",
@@ -232,6 +237,10 @@ CARD_MARKERS = (
     "PHI +17",
     "model side only, never recommended",
     "NYG 10, DET 17",
+    "Saturday update (Jan 2, 2027)",
+    "Thursday Dec 31 card of record",
+    "BAL 30, CIN 37",
+    "Week 17 Saturday Short coming soon",
     "jeLX5LlkPlI",
     "https://www.youtube.com/shorts/jeLX5LlkPlI",
     "card-2026-w16.html",
@@ -453,14 +462,16 @@ RECORD_MARKERS = (
     "MIN@NE",
     "NE +4.5",
     "Thu Dec 10, 2026 8:30 AM PT",
-    "&middot; 16 pending",
+    "&middot; 15 pending",
     "15-12-0",
-    "22-28-0",
+    "23-28-0",
     "43-44-3",
+    "82-85-3",
     "81-85-3",
+    "BAL 30, CIN 37",
     "Week 15 final 10-6",
     "Week 16 final 10-6",
-    "Week 17 pending: 16",
+    "Week 17 pending: 15",
     "BAL@CIN",
     "DAL -3",
     "HOU 17, PHI 13",
@@ -629,7 +640,11 @@ def check(name, status, body, markers):
     if name == "homepage" and ('data-yt="jeLX5LlkPlI"' not in body or 'data-yt="04Y_tiJnsbM"' in body or 'data-yt="yyVF0iTj6NE"' in body or 'data-yt="0jJNacTcdY0"' in body or 'data-yt="BQ5B6eK55KQ"' in body or 'data-yt="Px97aqAy3ng"' in body or 'data-yt="0Xcpz2yzVew"' in body):
         present.append("home latest Short is not the Week 17 Thursday Short")
     if name in ("homepage", "card", "shorts") and "Week 17 Thursday Short coming soon" in body:
-        present.append("Week 17 Short placeholder is still on the page")
+        present.append("Week 17 Thursday Short placeholder is still on the page")
+    if name in ("homepage", "card", "shorts") and "Week 17 Saturday Short coming soon" not in body:
+        present.append("Week 17 Saturday Short placeholder is missing")
+    if name in ("homepage", "card") and ("Saturday update (Jan 2, 2027)" not in body or "Thursday Dec 31 card of record" not in body):
+        present.append("Saturday update or Thursday card of record label is missing")
     if name == "card":
         hero = body.split('id="tnf"', 1)[0]
         if "Thu Dec 31, 2026 morning PT" not in hero or "jeLX5LlkPlI" not in hero or "yyVF0iTj6NE" in hero or "0jJNacTcdY0" in hero:

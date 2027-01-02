@@ -1129,6 +1129,31 @@
         "The Short is the published Thursday card. It is not a line change.",
         "Entertainment only, not betting advice"
       ]
+    },
+    {
+      "week": 17,
+      "season": 2026,
+      "published_at_pt": "2027-01-02",
+      "dedup_key": "2026-w17-saturday-site",
+      "source": "Saturday Jan 2, 2027 update. ESPN final checked Sat Jan 2, 2027 morning PT: BAL 30, CIN 37 (OT). Contest lines stay the Week 17 sheet. Saturday sides are a separate note and are not folded into the graded rows. The Week 17 Saturday Short is not uploaded yet.",
+      "included": [
+        "BAL +10.5 graded WIN at the Thursday card, BAL 30, CIN 37 (OT)",
+        "Saturday update section, separate from the Thursday Dec 31 card of record",
+        "Week 17 Saturday Short placeholder",
+        "Week 17 Thursday Short kept and labeled Thursday"
+      ],
+      "public_video_ids": [],
+      "never_embed": [
+        "cXnzFQPN7mE"
+      ],
+      "gaps": [
+        "15 Week 17 games are still pending",
+        "Saturday card is not folded into the graded rows",
+        "Week 17 Saturday Short is not uploaded yet, so no Saturday video URL is shown",
+        "PHI +17 and MIA +16.5 stay model side only, never recommended",
+        "The AI board stays its own board and is not graded here",
+        "Entertainment only, not betting advice"
+      ]
     }
   ]
 }

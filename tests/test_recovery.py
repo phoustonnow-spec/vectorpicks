@@ -114,13 +114,18 @@ def test_built_pages():
     assert "Week 17 NFL AI Picks: BAL +10.5 Thursday (BAL @ CIN) | Week 16 Recap 10-6 #Shorts" in home
     assert "{{YOUTUBE_SHORT_URL}}" not in home and "{{TIKTOK_URL}}" not in home
     box = home.split('class="panel record-box"', 1)[1].split("</section>", 1)[0]
-    assert "15-12-0" in box and "22-28-0" in box and "43-44-3" in box and "81-85-3" in box
+    assert "15-12-0" in box and "23-28-0" in box and "43-44-3" in box and "82-85-3" in box
+    assert "22-28-0" not in box and "81-85-3" not in box
     assert "14-12-0" not in box and "36-40-3" not in box and "73-81-3" not in box
     assert "34-38-3" not in box and "71-79-3" not in box
-    assert "+3u" in box and "-6u" in box and "-1u" in box and "-4u" in box
-    assert "-8u" not in box and "+2u" not in box
-    assert "&middot; 16 pending" in box
-    assert "Week 17 pending: 16 (1 Best Bet, 1 Lean, 14 Card)" in home
+    assert "+3u" in box and "-5u" in box and "-1u" in box and "-3u" in box
+    assert "-8u" not in box and "+2u" not in box and "-6u" not in box and "-4u" not in box
+    assert "&middot; 15 pending" in box
+    assert "Week 17 pending: 15 (1 Best Bet, 0 Lean, 14 Card)" in home
+    assert "Saturday update (Jan 2, 2027)" in home
+    assert "Thursday Dec 31 card of record" in home
+    assert "BAL 30, CIN 37" in home
+    assert "Week 17 Saturday Short coming soon" in home
     assert "OFFICIAL Week 16 leader results" in home
     assert "52-25-3" in home and "48-31-1" in home
     assert "SF 9, KC 20" in home
@@ -140,6 +145,7 @@ def test_built_pages():
     assert "JJ &amp; JF-1" in home
     assert "These standings are not Vector picks." in home
     assert "Week 17" in home.split('class="panel home-short"', 1)[1].split("</section>", 1)[0]
+    assert "Week 17 Saturday Short coming soon" in shorts
     assert "jeLX5LlkPlI" in shorts and shorts.find("jeLX5LlkPlI") < shorts.find("04Y_tiJnsbM")
     assert "youtube-nocookie.com/embed/jeLX5LlkPlI" in shorts
     assert "Week 17 NFL AI Picks: BAL +10.5 Thursday (BAL @ CIN) | Week 16 Recap 10-6 #Shorts" in shorts
@@ -266,8 +272,14 @@ def test_built_pages():
     assert "PHI +17" in phi_row and "never recommended" in phi_row
     assert "card-2026-w16.html" in card
     assert "Week 17 Thursday Short coming soon" not in card
+    assert "Week 17 Saturday Short coming soon" in card
+    assert "Saturday update (Jan 2, 2027)" in card
+    assert "Thursday Dec 31 card of record" in card
     assert "jeLX5LlkPlI" in card
     assert "https://www.youtube.com/shorts/jeLX5LlkPlI" in card
+    sat = card.split('id="week-17-saturday"', 1)[-1].split("</section>", 1)[0]
+    assert sat.split("<tbody>", 1)[-1].split("</tbody>", 1)[0].count("<tr") == 16
+    assert "WAS +6.5" in card
     assert "yyVF0iTj6NE" not in card.split('id="tnf"', 1)[0]
     w16_card = open(os.path.join(root, "card-2026-w16.html"), encoding="utf-8").read()
     assert "Wed Dec 23, 2026 ~9:00 PM PT" in w16_card and "Saturday update (Dec 26, 2026)" in w16_card
@@ -334,6 +346,8 @@ def test_built_pages():
     assert "yyVF0iTj6NE" not in hero and "0jJNacTcdY0" not in hero and "04Y_tiJnsbM" not in hero
     w17_card = open(os.path.join(root, "card-2026-w17.html"), encoding="utf-8").read()
     assert "jeLX5LlkPlI" in w17_card and "Week 17 Thursday Short coming soon" not in w17_card
+    assert "Week 17 Saturday Short coming soon" in w17_card
+    assert "Saturday update (Jan 2, 2027)" in w17_card
     assert "LAMBDA LAMBDA LAMBDA-1" in card and "OFFICIAL Week 16 leader results" in card
     assert "Contest-leader rows are not Vector picks" in card
     assert "K7FP7elGkwE" in w14_card and "HIPPOBOY320-1 41-22-2" in w14_card and "45-17-3" in w14_card
