@@ -584,17 +584,21 @@ def stated_record(text):
         return f"{parts[0]}-{parts[1]}-0"
     return str(text or "")
 
-def tracker_mismatch_note(rows, saturday):
+def tracker_mismatch_note(rows, saturday, week=None):
     """Say when the audited box differs from the Saturday statement. Do not rewrite the box.
 
     A statement labeled through Thursday or TNF is that morning's record, not a
     competing full-week tally, so a later grade does not print a mismatch.
+    Archived weeks keep the mismatch note they already published.
     """
     stated = (saturday or {}).get("season_tracker") or {}
     if not rows or not stated:
         return ""
     if re.search(r"through thursday|through tnf", stated.get("note") or "", re.I):
         return ""
+    current = nfl_week(today_pt())
+    if week is not None and current and int(week) != int(current):
+        return None
     pairs = (
         ("Best Bets", "Best Bet", stated.get("best_bets")),
         ("Leans", "Lean", stated.get("leans")),
@@ -642,8 +646,10 @@ def saturday_row_kickoff(raw):
 
 def saturday_row_result(raw):
     """Optional result and final appended after the Saturday row. Empty when absent."""
-    if len(raw) >= 13 and str(raw[11]).strip() in ("WIN", "LOSS", "PUSH"):
-        return str(raw[11]).strip(), str(raw[12]).strip()
+    if len(raw) >= 12 and str(raw[11]).strip().upper() in ("WIN", "LOSS", "PUSH", "PENDING"):
+        res = str(raw[11]).strip().upper()
+        final = str(raw[12]).strip() if len(raw) > 12 else ""
+        return res, final
     return "", ""
 
 def saturday_shows_results(saturday):
@@ -907,7 +913,7 @@ def saturday_section_html(w, rows=None):
 <div class="table-wrap"><table class="card-table"><thead><tr>{head}</tr></thead><tbody>{saturday_card_rows(saturday)}</tbody></table></div>
 <h3>Flags</h3><ul class="picks">{flag_html}</ul>
 <h3>Key injuries, official</h3><ul class="picks">{injuries}</ul>
-{rec_html}{tracker_mismatch_note(rows, saturday)}{video_html}<p class="note">{e(saturday.get("disclaimer",""))}</p>
+{rec_html}{(tracker_mismatch_note(rows, saturday, week) or "")}{video_html}<p class="note">{e(saturday.get("disclaimer",""))}</p>
 </section>'''
 
 def leaders_text(w):
@@ -998,6 +1004,10 @@ def prior_recap_html(w):
 
 def short_placeholder_html(w):
     """Visible placeholder when this week's Short is built but not uploaded."""
+    saturday = (w or {}).get("saturday_update") or {}
+    sat_text = (saturday.get("video_placeholder") or "").strip()
+    if sat_text and not yt_id(saturday.get("video_url") or ""):
+        return f'<p class="note" id="week-short-placeholder">{e(sat_text)}</p>\n'
     text = ((w or {}).get("short_placeholder") or "").strip()
     url = (w or {}).get("video_url") or ((w or {}).get("short") or {}).get("youtube_url") or (w or {}).get("youtube_short_url")
     if text and not yt_id(url or ""):
@@ -1025,6 +1035,14 @@ def card_short_html(w):
             html += yt_facade({"youtube_url": sat_url, "title": title})
         html += f'<p class="note">Latest Short: <a href="{e(sat_url)}" target="_blank" rel="noopener">{e(title)}</a>.</p>\n'
         if vid and vid != sat_vid:
+            assert_public_video(vid, f"week {w.get('week')} card")
+            prior_short_label = saturday.get("prior_short_label") or "Thursday Short"
+            thu_title = short.get("title") or prior_short_label
+            html += f'<p class="note">{e(prior_short_label)}: <a href="{e(url)}" target="_blank" rel="noopener">{e(thu_title)}</a>.</p>\n'
+        return html
+    if saturday.get("latest_on_card") and placeholder:
+        html = placeholder
+        if vid:
             assert_public_video(vid, f"week {w.get('week')} card")
             prior_short_label = saturday.get("prior_short_label") or "Thursday Short"
             thu_title = short.get("title") or prior_short_label
@@ -1183,9 +1201,10 @@ def build_card(w, tidx, fname, preface=""):
     prior_banner = ""
     if (w.get("saturday_update") or {}).get("preserve_label"):
         prior_name = saturday_prior_name(w.get("saturday_update") or {})
+        preserve_heading = ((w.get("saturday_update") or {}).get("preserve_heading") or f"{prior_name} card").strip()
         prior_banner = (
-            f'<h2 id="thursday-card">{e(prior_name)} card</h2>\n'
-            f'<p class="note">{e(prior_name)} card. Preserved unchanged. '
+            f'<h2 id="thursday-card">{e(preserve_heading)}</h2>\n'
+            f'<p class="note">{e(preserve_heading)}. Preserved unchanged. '
             f'Graded results use the {e(prior_name)} picks.</p>\n'
         )
     changes_html = changes_since_tuesday_html(w)
@@ -1582,8 +1601,13 @@ def build_shorts(sh, official_note=""):
 <div><h3>{e(lt['title'])}</h3><p class="muted">Vertical 9:16 recap. {'<a href="'+e(lt['youtube_url'])+'" target="_blank" rel="noopener">Watch on YouTube</a>' if lt.get('youtube_url') else 'Follow <a href="'+e(CFG.get('youtube_url',''))+'" target="_blank" rel="noopener">'+e(CFG.get('youtube_handle',''))+'</a> on YouTube for every Short.'}</p></div></div></section>"""
     results = leader_results_html(sh["leader_results"]) if sh.get("leader_results") else ""
     official = f'<section class="panel"><p class="note" id="official-standings">{e(official_note)}</p></section>' if official_note else ""
+    placeholder = ""
+    current_week = nfl_week(today_pt())
+    featured_week = next((item for item in (globals().get("WEEKS") or []) if int(item.get("week") or 0) == int(current_week or 0)), None)
+    if featured_week:
+        placeholder = short_placeholder_html(featured_week)
     body = f"""<section class="hero hero-sm"><p class="kicker">60 seconds, every week</p><h1><span class="g">Shorts</span></h1></section>
-{latest}{official}{results}<section class="panel"><h2>On YouTube</h2><div class="shorts-grid">{cards}</div></section>"""
+{placeholder}{latest}{official}{results}<section class="panel"><h2>On YouTube</h2><div class="shorts-grid">{cards}</div></section>"""
     page("shorts.html", "Shorts", body, desc="Weekly NFL Shorts from Vector Picks: the card and power ratings in about a minute, on YouTube.")
 
 def result_lines(wk_rows):
@@ -1717,6 +1741,10 @@ def home_short_section(sh, week_no):
     featured_week = next((item for item in (globals().get("WEEKS") or []) if int(item.get("week") or 0) == int(week_no or 0)), None)
     if featured_week:
         placeholder = short_placeholder_html(featured_week)
+    saturday = ((featured_week or {}).get("saturday_update") or {})
+    thu_label = ""
+    if placeholder and saturday.get("video_placeholder") and short:
+        thu_label = f'<p class="note">Thursday Short: {e(short_title)}</p>'
     if not facade:
         return (
             '<section class="panel"><h2>Latest Short</h2>'
@@ -1726,6 +1754,7 @@ def home_short_section(sh, week_no):
     return (
         f'<section class="panel home-short"><h2>Latest Short</h2>{placeholder}{facade}'
         f'<p class="muted">{e(short_title)}</p>'
+        f'{thu_label}'
         f'{also_html}'
         f'{results_note}'
         f'<p><a href="shorts.html">All Shorts &rarr;</a></p></section>'
@@ -3941,6 +3970,7 @@ def load_finals_index():
     apply_final_games(out, os.path.join(DATA, "verified-finals-2026-12-26.json"), 16)
     apply_final_games(out, os.path.join(DATA, "verified-finals-2026-12-29.json"), 16)
     apply_unplayed_week(out, os.path.join(DATA, "verified-finals-2026-12-30.json"), 17)
+    apply_final_games(out, os.path.join(DATA, "verified-finals-2027-01-02.json"), 17)
     buf = out.get((9, "BUF@MIN")) or {}
     if buf.get("state") != "post" or buf.get("away_score") != 23 or buf.get("home_score") != 6:
         raise SystemExit("BUF@MIN verified final is not BUF 23, MIN 6")
@@ -4117,6 +4147,18 @@ def load_finals_index():
         row = out.get((16, gid)) or {}
         if row.get("state") != "post" or row.get("away_score") != away_score or row.get("home_score") != home_score:
             raise SystemExit(f"week 16 {gid} verified final is not {away_score}-{home_score}")
+    week17_ids = {gid for (week, gid) in out if week == 17}
+    if len(week17_ids) != 16 or "BAL@CIN" not in week17_ids:
+        raise SystemExit(f"week 17 verified board is {sorted(week17_ids)}")
+    bal = out.get((17, "BAL@CIN")) or {}
+    if bal.get("state") != "post" or bal.get("away_score") != 30 or bal.get("home_score") != 37:
+        raise SystemExit("week 17 BAL@CIN verified final is not 30-37")
+    for gid in week17_ids:
+        if gid == "BAL@CIN":
+            continue
+        row = out.get((17, gid)) or {}
+        if row.get("state") != "pre":
+            raise SystemExit(f"week 17 {gid} is marked final before that game is graded")
     return out
 
 def validate_sources(weeks, rows, shorts):
@@ -4226,7 +4268,7 @@ def validate_sources(weeks, rows, shorts):
             raise SystemExit(f"week 10 full card is {full['rec']}, expected 7-7-0")
         tracked = (
             ("Best Bets", "Best Bet", (15, 12, 0)),
-            ("Leans", "Lean", (22, 28, 0)),
+            ("Leans", "Lean", (23, 28, 0)),
             ("Card tier", "Card", (43, 44, 3)),
             ("Hold", "Hold", (1, 0, 0)),
             ("Provisional", "Provisional", (0, 1, 0)),
@@ -4236,9 +4278,9 @@ def validate_sources(weeks, rows, shorts):
             if (got["W"], got["L"], got["P"]) != want:
                 raise SystemExit(f"tracked {label} are {got['rec']}, expected {want[0]}-{want[1]}-{want[2]}")
         full_tracked = tally(rows)
-        if (full_tracked["W"], full_tracked["L"], full_tracked["P"]) != (81, 85, 3):
-            raise SystemExit(f"tracked full card is {full_tracked['rec']}, expected 81-85-3")
-        if full_tracked["units"] != -4 or tally(rows, "Best Bet")["units"] != 3 or tally(rows, "Lean")["units"] != -6 or tally(rows, "Card")["units"] != -1:
+        if (full_tracked["W"], full_tracked["L"], full_tracked["P"]) != (82, 85, 3):
+            raise SystemExit(f"tracked full card is {full_tracked['rec']}, expected 82-85-3")
+        if full_tracked["units"] != -3 or tally(rows, "Best Bet")["units"] != 3 or tally(rows, "Lean")["units"] != -5 or tally(rows, "Card")["units"] != -1:
             raise SystemExit("tracked units do not match wins minus losses")
     week11_rows = [r for r in rows if int(r["Week"]) == 11]
     if week11_rows:
@@ -4636,8 +4678,8 @@ def validate_sources(weeks, rows, shorts):
         if (tally(week15_rows)["W"], tally(week15_rows)["L"], tally(week15_rows)["P"]) != (10, 6, 0):
             raise SystemExit("week 15 full card is not 10-6-0")
         graded_rows = [r for r in rows if r["_res"] in ("W", "L", "P")]
-        if (tally(graded_rows, "Lean")["W"], tally(graded_rows, "Lean")["L"], tally(graded_rows, "Lean")["P"]) != (22, 28, 0):
-            raise SystemExit("tracked Leans are not 22-28-0")
+        if (tally(graded_rows, "Lean")["W"], tally(graded_rows, "Lean")["L"], tally(graded_rows, "Lean")["P"]) != (23, 28, 0):
+            raise SystemExit("tracked Leans are not 23-28-0")
         week16_rows = [r for r in rows if int(r["Week"]) == 16]
         week16_graded = [r for r in week16_rows if r["_res"] in ("W", "L", "P")]
         week16_complete = len(week16_graded) == 16
@@ -4647,8 +4689,8 @@ def validate_sources(weeks, rows, shorts):
             if (tally(graded_rows, "Card")["W"], tally(graded_rows, "Card")["L"], tally(graded_rows, "Card")["P"]) != (43, 44, 3):
                 raise SystemExit("tracked Card tier is not 43-44-3")
             full16 = tally(graded_rows)
-            if (full16["W"], full16["L"], full16["P"]) != (81, 85, 3) or full16["units"] != -4:
-                raise SystemExit(f"tracked full card is {full16['rec']} {full16['units']}u, expected 81-85-3 and -4u")
+            if (full16["W"], full16["L"], full16["P"]) != (82, 85, 3) or full16["units"] != -3:
+                raise SystemExit(f"tracked full card is {full16['rec']} {full16['units']}u, expected 82-85-3 and -3u")
         elif week16_graded:
             if (tally(graded_rows, "Best Bet")["W"], tally(graded_rows, "Best Bet")["L"], tally(graded_rows, "Best Bet")["P"]) != (14, 12, 0):
                 raise SystemExit("tracked Best Bets are not 14-12-0")
@@ -4727,10 +4769,21 @@ def validate_sources(weeks, rows, shorts):
                 raise SystemExit("week 17 tracker is not 16 rows")
             if sum(1 for r in week17_rows if r["Tier"] == "Best Bet") != 1 or sum(1 for r in week17_rows if r["Tier"] == "Lean") != 1 or sum(1 for r in week17_rows if r["Tier"] == "Card") != 14:
                 raise SystemExit("week 17 tracker tiers are not 1 Best Bet, 1 Lean, and 14 Card")
-            if any(r["_res"] != "pending" for r in week17_rows):
-                raise SystemExit("week 17 tracker is not 16 pending rows")
-            if any((r.get("Final Score") or "").strip() or (r.get("Units") or "").strip() for r in week17_rows):
-                raise SystemExit("week 17 tracker has a result or units before a grade")
+            bal17_now = next(r for r in week17_rows if r["Game"] == "BAL@CIN")
+            if bal17_now["_res"] == "pending":
+                if any(r["_res"] != "pending" for r in week17_rows):
+                    raise SystemExit("week 17 tracker is not 16 pending rows")
+                if any((r.get("Final Score") or "").strip() or (r.get("Units") or "").strip() for r in week17_rows):
+                    raise SystemExit("week 17 tracker has a result or units before a grade")
+            else:
+                if bal17_now["_res"] != "W" or (bal17_now.get("Final Score") or "") != "BAL 30, CIN 37 (OT)":
+                    raise SystemExit("week 17 BAL@CIN is not BAL 30, CIN 37 (OT), win")
+                if str(bal17_now.get("Units") or "") not in ("1", "+1"):
+                    raise SystemExit("week 17 BAL@CIN units are not +1")
+                if any(r["_res"] != "pending" for r in week17_rows if r["Game"] != "BAL@CIN"):
+                    raise SystemExit("a Week 17 game after Thursday was graded")
+                if any((r.get("Final Score") or "").strip() or (r.get("Units") or "").strip() for r in week17_rows if r["Game"] != "BAL@CIN"):
+                    raise SystemExit("a Week 17 game after Thursday has a score or units")
             dal17 = next(r for r in week17_rows if r["Game"] == "NYG@DAL")
             bal17 = next(r for r in week17_rows if r["Game"] == "BAL@CIN")
             if dal17["Pick"] != "DAL" or str(dal17["Line"]) != "-3" or dal17["Tier"] != "Best Bet":
@@ -7087,8 +7140,10 @@ def validate_week17():
         "NYG +5.5 lost",
         "11-5-0",
         "81-85-3",
+        "82-85-3",
         "15-12-0",
         "22-28-0",
+        "23-28-0",
         "43-44-3",
         "OFFICIAL Week 16 leader results",
         "LAMBDA LAMBDA LAMBDA-1",
@@ -7118,6 +7173,8 @@ def validate_week17():
     tnf = home.split('id="tnf"', 1)[-1].split("</div>", 1)[0]
     if "BAL +10.5" not in tnf or "BAL @ CIN" not in tnf or "Lean (downgraded)" not in tnf or "approximately" not in tnf:
         raise SystemExit("home TNF block is not the BAL +10.5 Lean")
+    if "WIN" not in tnf or "BAL 30, CIN 37" not in tnf:
+        raise SystemExit("home TNF block is not the graded BAL +10.5 win")
     if "DAL -3" not in home or "Best Bet" not in home:
         raise SystemExit("home is missing the DAL -3 Best Bet")
     top = home.split('id="week-17-top5"', 1)[-1].split("</ol>", 1)[0]
@@ -7149,14 +7206,34 @@ def validate_week17():
     box = home.split('class="panel record-box"', 1)[1].split("</section>", 1)[0]
     for needle in (
         ">15-12-0</div><div class=\"rec-sub\">+3u &middot; 1 pending</div>",
-        ">22-28-0</div><div class=\"rec-sub\">-6u &middot; 1 pending</div>",
+        ">23-28-0</div><div class=\"rec-sub\">-5u &middot; 0 pending</div>",
         ">43-44-3</div><div class=\"rec-sub\">-1u &middot; 14 pending</div>",
-        ">81-85-3</div><div class=\"rec-sub\">-4u &middot; 16 pending</div>",
+        ">82-85-3</div><div class=\"rec-sub\">-3u &middot; 15 pending</div>",
     ):
         if needle not in box:
             raise SystemExit(f"home record box is missing {needle}")
-    if "Week 17 pending: 16 (1 Best Bet, 1 Lean, 14 Card)" not in home or "Week 17 pending: 16 (1 Best Bet, 1 Lean, 14 Card)" not in record:
+    if "Week 17 pending: 15 (1 Best Bet, 0 Lean, 14 Card)" not in home or "Week 17 pending: 15 (1 Best Bet, 0 Lean, 14 Card)" not in record:
         raise SystemExit("Week 17 pending count is missing")
+    for doc, name in ((home, "home"), (card, "card"), (w17, "week 17 archive")):
+        if "Saturday update (Jan 2, 2027)" not in doc or "Thursday Dec 31 card of record" not in doc:
+            raise SystemExit(f"{name} is missing the Saturday update or the Thursday card of record label")
+        sat = doc.split('id="week-17-saturday"', 1)[-1].split("</section>", 1)[0]
+        sat_body = sat.split("<tbody>", 1)[-1].split("</tbody>", 1)[0]
+        if sat_body.count("<tr") != 16:
+            raise SystemExit(f"{name} Saturday card is not 16 rows")
+        if "JAX -6.5" not in sat_body and "JAX \u22126.5" not in sat_body:
+            raise SystemExit(f"{name} Saturday card is missing the JAX -6.5 side change")
+        if "LAR -3.5" not in sat_body and "LAR \u22123.5" not in sat_body:
+            raise SystemExit(f"{name} Saturday card is missing LAR -3.5")
+        if "MIA +16.5" not in sat or "PHI +17" not in sat or "never recommended" not in sat:
+            raise SystemExit(f"{name} Saturday card dropped a never-recommended model side")
+        top_sat = sat.split("Top plays", 1)[-1].split("</ul>", 1)[0] if "Top plays" in sat else ""
+        if "PHI" in top_sat or "MIA" in top_sat or "ARI" in top_sat:
+            raise SystemExit(f"{name} Saturday top 5 recommends a model-only side")
+    if "Week 17 Saturday Short coming soon" not in home or "Week 17 Saturday Short coming soon" not in card or "Week 17 Saturday Short coming soon" not in shorts:
+        raise SystemExit("Week 17 Saturday Short placeholder is missing")
+    if "BAL 30, CIN 37" not in record or "82-85-3" not in record or "23-28-0" not in record:
+        raise SystemExit("record is missing the BAL final or the updated tracked totals")
     if provenance not in card or "Thu Dec 31, 2026 morning PT" not in card:
         raise SystemExit("weekly card lost the Thursday stamp or the line provenance")
     if "yyVF0iTj6NE" in card.split('id="tnf"', 1)[0] or "0jJNacTcdY0" in card.split('id="tnf"', 1)[0]:
@@ -7178,8 +7255,8 @@ def validate_week17():
     if recap16 not in record or "81-85-3" not in record or "43-44-3" not in record:
         raise SystemExit("record is missing the Week 16 recap or the tracked totals")
     pending_tbl = record.split("<h2>Pending</h2>", 1)[-1].split("</section>", 1)[0]
-    if pending_tbl.count("PENDING") != 16 or "BAL@CIN" not in pending_tbl or "HOU@GB" not in pending_tbl:
-        raise SystemExit("record pending table is not the 16 Week 17 rows")
+    if pending_tbl.count("PENDING") != 15 or "BAL@CIN" in pending_tbl or "HOU@GB" not in pending_tbl:
+        raise SystemExit("record pending table is not the 15 remaining Week 17 rows")
     if "NYG@DET" in pending_tbl:
         raise SystemExit("record pending table still lists a Week 16 row")
     if "Our Spread is the Week 17" not in live or "assets/live.js" not in live:
@@ -7198,6 +7275,11 @@ def validate_week17():
         raise SystemExit("Week 17 card Short title slot is not the Thursday Short")
     if card17.get("short_placeholder"):
         raise SystemExit("Week 17 Short placeholder is still set")
+    saturday = card17.get("saturday_update") or {}
+    if saturday.get("title") != "Saturday update (Jan 2, 2027)" or saturday.get("video_url") or saturday.get("video_placeholder") != "Week 17 Saturday Short coming soon":
+        raise SystemExit("Week 17 Saturday update title or video placeholder changed")
+    if [g["pick"] for g in card17["games"]] != ["BAL +10.5", "WAS +6.5", "KC -7.5", "TB +3.5", "MIN -4.5", "TEN +2.5", "DAL -3", "BUF -16.5", "CLE -4.5", "ATL +2.5", "SEA -3.5", "ARI +5.5", "DET +5.5", "PHI +17", "DEN -2.5", "HOU +3.5"]:
+        raise SystemExit("Week 17 Thursday picks were rewritten")
     if len(card17.get("games") or []) != 16 or any(g.get("predicted_score") for g in card17["games"]):
         raise SystemExit("Week 17 card is not 16 games or invented a predicted score")
     if [g["pick"] for g in card17["games"] if g.get("tier") == "Best Bet"] != ["DAL -3"]:
@@ -7252,7 +7334,7 @@ def validate_week17():
     for bad in ("draftkings", "fanduel", "betmgm", "bet365", "pff", "walter", "dr. bob", "dr bob", "unexpected points", "kevin cole", "lineup field", "splash", "bman"):
         if bad in low:
             raise SystemExit(f"a current page names a source or phrase that stays off the site: {bad}")
-    print("OK week 17: Thursday card of record, BAL +10.5 Lean, DAL -3 Best Bet, Week 16 final 10-6-0, 16 pending, tracked 15-12 / 22-28 / 43-44-3 / 81-85-3")
+    print("OK week 17: Saturday update separate, TNF BAL +10.5 win, Thursday card unchanged, 15 pending, tracked 15-12 / 23-28 / 43-44-3 / 82-85-3")
 
 
 def validate_week16():
