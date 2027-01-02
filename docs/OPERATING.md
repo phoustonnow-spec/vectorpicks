@@ -51,9 +51,9 @@ Keep the week's source files in the repo. A copy in Google Drive is a backup, no
 
 ## What failed this week
 
-Report it in the pull request. For Jan 2, 2027 the Saturday update is separate from the Thursday Dec 31 Week 17 card of record. ESPN final checked Sat Jan 2, 2027 morning PT: BAL 30, CIN 37 (OT). BAL +10.5 wins, Lean. Week 17 to date is 1-0-0 with 15 pending. Tracked weeks are Best Bets 15-12-0, Leans 23-28-0, Card 43-44-3, full card 82-85-3. Saturday Best Bet: DAL -3. Saturday Picks: HOU +3.5, DET +5.5, ATL +2.5, DEN -2.5, LAR -3.5. Saturday side and tier changes are not folded into the graded rows. PHI +17 and MIA +16.5 stay model side only, never recommended. The Week 17 Saturday Short is not uploaded yet. The Thursday Short https://www.youtube.com/shorts/jeLX5LlkPlI stays labeled Thursday. Entertainment only, not betting advice. Open gaps:
+Report it in the pull request. For Jan 2, 2027 the Saturday update is separate from the Thursday Dec 31 Week 17 card of record. ESPN final checked Sat Jan 2, 2027 morning PT: BAL 30, CIN 37 (OT). BAL +10.5 wins, Lean. Week 17 to date is 1-0-0 with 15 pending. Tracked weeks are Best Bets 15-12-0, Leans 23-28-0, Card 43-44-3, full card 82-85-3. Saturday Best Bet: DAL -3. Saturday Picks: HOU +3.5, DET +5.5, ATL +2.5, DEN -2.5, LAR -3.5. Saturday side and tier changes are not folded into the graded rows. PHI +17 and MIA +16.5 stay model side only, never recommended. The Week 17 Saturday Short is https://www.youtube.com/shorts/gHK5NDh6XWg. The Thursday Short https://www.youtube.com/shorts/jeLX5LlkPlI stays labeled Thursday. Entertainment only, not betting advice. Open gaps:
 
-- The Week 17 Saturday Short is not uploaded yet. No Saturday video URL is shown.
+- The Week 17 Saturday Short is the Saturday update and is not a line change.
 - Saturday card is not folded into the graded rows.
 - PHI +17 and MIA +16.5 stay model side only, never recommended. ARI +5.5 stays model side only.
 - The Week 17 AI board stays its own board and is not graded from this card.

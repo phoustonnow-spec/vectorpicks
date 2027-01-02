@@ -7230,8 +7230,10 @@ def validate_week17():
         top_sat = sat.split("Top plays", 1)[-1].split("</ul>", 1)[0] if "Top plays" in sat else ""
         if "PHI" in top_sat or "MIA" in top_sat or "ARI" in top_sat:
             raise SystemExit(f"{name} Saturday top 5 recommends a model-only side")
-    if "Week 17 Saturday Short coming soon" not in home or "Week 17 Saturday Short coming soon" not in card or "Week 17 Saturday Short coming soon" not in shorts:
-        raise SystemExit("Week 17 Saturday Short placeholder is missing")
+    if "gHK5NDh6XWg" not in home or "gHK5NDh6XWg" not in card or "gHK5NDh6XWg" not in shorts:
+        raise SystemExit("Week 17 Saturday Short is missing")
+    if "Week 17 Saturday Short coming soon" in home or "Week 17 Saturday Short coming soon" in card or "Week 17 Saturday Short coming soon" in shorts:
+        raise SystemExit("Week 17 Saturday Short placeholder is still on a current page")
     if "BAL 30, CIN 37" not in record or "82-85-3" not in record or "23-28-0" not in record:
         raise SystemExit("record is missing the BAL final or the updated tracked totals")
     if provenance not in card or "Thu Dec 31, 2026 morning PT" not in card:
@@ -7276,8 +7278,8 @@ def validate_week17():
     if card17.get("short_placeholder"):
         raise SystemExit("Week 17 Short placeholder is still set")
     saturday = card17.get("saturday_update") or {}
-    if saturday.get("title") != "Saturday update (Jan 2, 2027)" or saturday.get("video_url") or saturday.get("video_placeholder") != "Week 17 Saturday Short coming soon":
-        raise SystemExit("Week 17 Saturday update title or video placeholder changed")
+    if saturday.get("title") != "Saturday update (Jan 2, 2027)" or saturday.get("video_url") != "https://www.youtube.com/shorts/gHK5NDh6XWg" or saturday.get("video_placeholder"):
+        raise SystemExit("Week 17 Saturday update title or Saturday Short changed")
     if [g["pick"] for g in card17["games"]] != ["BAL +10.5", "WAS +6.5", "KC -7.5", "TB +3.5", "MIN -4.5", "TEN +2.5", "DAL -3", "BUF -16.5", "CLE -4.5", "ATL +2.5", "SEA -3.5", "ARI +5.5", "DET +5.5", "PHI +17", "DEN -2.5", "HOU +3.5"]:
         raise SystemExit("Week 17 Thursday picks were rewritten")
     if len(card17.get("games") or []) != 16 or any(g.get("predicted_score") for g in card17["games"]):
@@ -7313,15 +7315,17 @@ def validate_week17():
     for vid in ("jeLX5LlkPlI", "04Y_tiJnsbM", "yyVF0iTj6NE", "0jJNacTcdY0", "BQ5B6eK55KQ", "Px97aqAy3ng", "0Xcpz2yzVew"):
         if vid not in shorts:
             raise SystemExit(f"shorts page dropped {vid}")
-    if shorts.find("jeLX5LlkPlI") > shorts.find("04Y_tiJnsbM") or shorts.find("04Y_tiJnsbM") > shorts.find("yyVF0iTj6NE") or shorts.find("yyVF0iTj6NE") > shorts.find("0jJNacTcdY0"):
-        raise SystemExit("Week 17 Thursday Short is not ahead of the Week 16 Shorts")
-    if 'data-yt="jeLX5LlkPlI"' not in home or 'data-yt="04Y_tiJnsbM"' in home:
-        raise SystemExit("home Latest Short is not the Week 17 Thursday Short")
+    if shorts.find("gHK5NDh6XWg") > shorts.find("jeLX5LlkPlI") or shorts.find("jeLX5LlkPlI") > shorts.find("04Y_tiJnsbM") or shorts.find("04Y_tiJnsbM") > shorts.find("yyVF0iTj6NE") or shorts.find("yyVF0iTj6NE") > shorts.find("0jJNacTcdY0"):
+        raise SystemExit("Week 17 Saturday Short is not ahead of the Thursday Short and the Week 16 Shorts")
+    if 'data-yt="gHK5NDh6XWg"' not in home or 'data-yt="jeLX5LlkPlI"' in home or 'data-yt="04Y_tiJnsbM"' in home:
+        raise SystemExit("home Latest Short is not the Week 17 Saturday Short")
     if "Week 17 Thursday Short coming soon" in home or "Week 17 Thursday Short coming soon" in card or "Week 17 Thursday Short coming soon" in shorts:
         raise SystemExit("Week 17 Short placeholder is still on a current page")
     listed = json.load(open(os.path.join(DATA, "shorts.json"), encoding="utf-8"))["shorts"]
-    if "jeLX5LlkPlI" not in (listed[0].get("youtube_url") or "") or listed[0].get("date") != "2026-12-31" or int(listed[0].get("week") or 0) != 17:
-        raise SystemExit("shorts.json does not lead with the Week 17 Thursday Short")
+    if "gHK5NDh6XWg" not in (listed[0].get("youtube_url") or "") or listed[0].get("date") != "2027-01-02" or int(listed[0].get("week") or 0) != 17:
+        raise SystemExit("shorts.json does not lead with the Week 17 Saturday Short")
+    if "jeLX5LlkPlI" not in (listed[1].get("youtube_url") or "") or listed[1].get("date") != "2026-12-31":
+        raise SystemExit("shorts.json dropped the Week 17 Thursday Short")
     sitemap = open(os.path.join(OUT, "sitemap.xml"), encoding="utf-8").read()
     if "https://www.vectorpicks.com/card-2026-w17.html" not in sitemap or "https://www.vectorpicks.com/card-2026-w16.html" not in sitemap:
         raise SystemExit("sitemap is missing a Week 17 or Week 16 card archive")

@@ -361,6 +361,7 @@
     "The Week 17 AI board stays its own board and is not graded from this card.",
     "Week 4's 13 unpublished model sides stay off the record.",
     "The Week 17 Thursday Short is https://www.youtube.com/shorts/jeLX5LlkPlI. It is the published Thursday card. It is not a line change. Previous Shorts stay labeled with their own weeks.",
+    "The Week 17 Saturday Short is https://www.youtube.com/shorts/gHK5NDh6XWg. It is the Saturday update. It is not a line change. The Thursday Short stays labeled Thursday.",
     "OFFICIAL Week 16 leader results are contest-leader rows, not Vector picks."
   ],
   "saturday_update": {
@@ -782,8 +783,10 @@
       "full_card": "82-85-3",
       "note": "Weeks 3-17 through Thursday Dec 31; passes excluded; Week 5 Hold 1-0-0; Week 5 Provisional 0-1-0. The informational Saturday update is not added to the record."
     },
-    "video_url": null,
-    "video_placeholder": "Week 17 Saturday Short coming soon",
+    "video_url": "https://www.youtube.com/shorts/gHK5NDh6XWg",
+    "video_title": "Week 17 Saturday Update: BAL +10.5 Covered, Best Bet DAL -3 | Vector Picks #Shorts",
+    "video_note": "Verified public YouTube Short on @VectorPicks, published Sat Jan 2, 2027.",
+    "embed_on_card": true,
     "prior_video_url": "https://www.youtube.com/shorts/jeLX5LlkPlI",
     "thursday_video_url": "https://www.youtube.com/shorts/jeLX5LlkPlI"
   }
